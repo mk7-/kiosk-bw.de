@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Label („— KI um die Ecke“) + Überschrift. Ebene aus header_layout (Standard h2, 100 = nur für Screenreader).</f:comment>
+<f:if condition="{data.header} || {data.mk7_label}">
+	<f:variable name="level" value="{data.header_layout -> mk7:or(alternative: '2')}" />
+	<f:if condition="{level} > 6"><f:variable name="level" value="2" /><f:variable name="srOnly" value="1" /></f:if>
+	<hgroup class="head{f:if(condition: srOnly, then: ' visually-hidden')}{f:if(condition: class, then: ' {class}')}">
+		<f:if condition="{data.mk7_label}"><p class="label">{data.mk7_label}</p></f:if>
+		<f:if condition="{data.header}">
+			<f:switch expression="{level}">
+				<f:case value="1"><h1 id="h{data.uid}"{f:if(condition: itemprop, then: ' itemprop="{itemprop}"')}><mk7:headline value="{data.header}" /></h1></f:case>
+				<f:case value="3"><h3 id="h{data.uid}"{f:if(condition: itemprop, then: ' itemprop="{itemprop}"')}><mk7:headline value="{data.header}" /></h3></f:case>
+				<f:case value="4"><h4 id="h{data.uid}"{f:if(condition: itemprop, then: ' itemprop="{itemprop}"')}><mk7:headline value="{data.header}" /></h4></f:case>
+				<f:case value="5"><h5 id="h{data.uid}"{f:if(condition: itemprop, then: ' itemprop="{itemprop}"')}><mk7:headline value="{data.header}" /></h5></f:case>
+				<f:defaultCase><h2 id="h{data.uid}"{f:if(condition: itemprop, then: ' itemprop="{itemprop}"')}><mk7:headline value="{data.header}" /></h2></f:defaultCase>
+			</f:switch>
+		</f:if>
+		<f:if condition="{data.subheader}"><p class="sub">{data.subheader}</p></f:if>
+	</hgroup>
+</f:if>
+</html>

@@ -1,0 +1,50 @@
+@use '../mixins' as *;
+
+// Gemeinsame Gestaltungsoptionen aller Content Blocks (Basic „mk7/design“)
+main > section {
+  background: var(--bg);
+  color: var(--fg);
+  row-gap: clamp(1.25rem, 3vh, 2.25rem);
+}
+
+@each $size in (0, xs, s, m, l, xl) {
+  .pt-#{$size} { padding-top: var(--space-#{$size}); }
+  .pb-#{$size} { padding-bottom: var(--space-#{$size}); }
+}
+// Der erste Block schiebt sich unter den fixen Header
+main > section:first-child { padding-top: calc(var(--header-h) + var(--space-m)); }
+main > section:first-child.hero { padding-top: var(--header-h); }
+
+.h-half { min-height: 50svh; align-content: center; }
+.h-screen { min-height: 100svh; align-content: center; }
+
+// Farbschemata pro Section — funktionieren in Hell und Dunkel
+.theme-muted { --bg: var(--surface); }
+.theme-invert {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --surface: color-mix(in srgb, var(--paper) 8%, var(--ink));
+  --muted: color-mix(in srgb, var(--paper) 62%, var(--ink));
+  --line: color-mix(in srgb, var(--paper) 18%, transparent);
+  color-scheme: dark;
+}
+:root[data-theme='dark'] .theme-invert { color-scheme: light; }
+.theme-accent {
+  --bg: var(--accent);
+  --fg: var(--on-accent);
+  --muted: color-mix(in srgb, var(--on-accent) 70%, var(--accent));
+  --line: color-mix(in srgb, var(--on-accent) 22%, transparent);
+  --surface: color-mix(in srgb, var(--on-accent) 8%, var(--accent));
+}
+
+// Trennlinie zwischen zwei Sections gleicher Farbe — dezent wie kisss
+main > section:not([class*='theme-']) + section:not([class*='theme-']):not(.marquee) {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+// Sichtbarkeit
+@include down(m) { .hide-mobile { display: none !important; } }
+@include up(m) { .hide-desktop { display: none !important; } }
+
+// Abschnittsanker
+.anchor { display: block; height: 0; grid-column: full; }

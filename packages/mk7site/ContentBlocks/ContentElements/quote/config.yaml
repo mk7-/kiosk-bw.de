@@ -1,0 +1,30 @@
+name: mk7/quote
+title: 'Zitat'
+description: 'Großes Zitat mit Person, Rolle und optional Porträt.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Zitat'
+    enableRichtext: false
+    rows: 4
+    required: true
+  - identifier: palette_quote
+    type: Palette
+    label: 'Quelle'
+    fields:
+      - identifier: author
+        type: Text
+        label: 'Name'
+      - identifier: role
+        type: Text
+        label: 'Rolle / Organisation'
+  - identifier: assets
+    useExistingField: true
+    label: 'Porträt (optional)'
+    maxitems: 1
+    allowed: common-image-types

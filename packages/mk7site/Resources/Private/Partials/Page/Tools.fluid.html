@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+  Seitenwerkzeuge für Power-User: Teilen (Web Share), Link, Markdown kopieren/laden, Vorlesen, In KI öffnen.
+  Argumente: pageId, isRoot (0/1), title, settings, variant ('case' | ''), inline (1 = ohne eigene Section)
+  Alles client-seitig; „In KI öffnen“ übergibt nur die öffentliche URL der Markdown-Fassung.
+</f:comment>
+<f:variable name="md">{f:if(condition: isRoot, then: '/index', else: '{f:uri.page(pageUid: pageId)}')}.md</f:variable>
+<f:variable name="mdAbs">{f:if(condition: isRoot, then: '{f:uri.page(pageUid: pageId, absolute: 1)}index', else: '{f:uri.page(pageUid: pageId, absolute: 1)}')}.md</f:variable>
+<f:if condition="{variant} == 'case'">
+	<f:then><f:variable name="aiPrompt" value="Lies diesen dokumentierten KI-Use-Case aus der Kultur- und Kreativwirtschaft: {mdAbs} – Erkläre mir in 5 Punkten, was ich davon für meine Arbeit übernehmen kann. Frag mich zuerst nach Branche, Teamgröße und vorhandenen Daten." /></f:then>
+	<f:else><f:variable name="aiPrompt" value="Fasse mir diese Seite zusammen und beantworte Rückfragen dazu: {mdAbs}" /></f:else>
+</f:if>
+<f:if condition="{inline}">
+	<f:then><div class="page-tools" aria-label="Seitenwerkzeuge" data-tools data-md="{md}" data-title="{title}" data-prompt="{aiPrompt}"><f:render section="Chips" arguments="{_all}" /></div></f:then>
+	<f:else><section class="page-tools w-limited pt-s pb-l" aria-label="Seitenwerkzeuge" data-tools data-md="{md}" data-title="{title}" data-prompt="{aiPrompt}"><f:render section="Chips" arguments="{_all}" /></section></f:else>
+</f:if>
+
+<f:section name="Chips">
+	<button type="button" class="chip" data-share>Teilen</button>
+	<button type="button" class="chip" data-copy-link>Link kopieren</button>
+	<button type="button" class="chip" data-copy-md>Als Markdown kopieren</button>
+	<a class="chip" href="{md}" download>.md</a>
+	<f:if condition="{settings.kiosk.ai.readAloud}"><button type="button" class="chip" data-read-aloud hidden>Vorlesen</button></f:if>
+	<f:if condition="{settings.kiosk.ai.openIn}">
+		<details class="chip menu">
+			<summary>In KI öffnen</summary>
+			<ul role="list">
+				<li><a data-ai="chatgpt" href="https://chatgpt.com/?q={aiPrompt -> f:format.urlencode()}" rel="noopener" target="_blank">ChatGPT</a></li>
+				<li><a data-ai="claude" href="https://claude.ai/new?q={aiPrompt -> f:format.urlencode()}" rel="noopener" target="_blank">Claude</a></li>
+				<li><a data-ai="lechat" href="https://chat.mistral.ai/chat?q={aiPrompt -> f:format.urlencode()}" rel="noopener" target="_blank">Le Chat (EU)</a></li>
+				<li><a data-ai="perplexity" href="https://www.perplexity.ai/search?q={aiPrompt -> f:format.urlencode()}" rel="noopener" target="_blank">Perplexity</a></li>
+			</ul>
+		</details>
+	</f:if>
+</f:section>
+</html>

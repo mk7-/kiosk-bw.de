@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Verwandte Use Cases (gleicher Anwendungstyp, Teilmarkt oder Region) — Argumente: c (Catalog-Eintrag), settings</f:comment>
+<section class="use-case-more w-limited pt-l pb-l" aria-labelledby="more-title-{c.uid}">
+	<hgroup><p class="label">Weiterlesen</p><h2 id="more-title-{c.uid}">Verwandte Use Cases</h2></hgroup>
+	<ul class="grid" role="list">
+		<f:variable name="n" value="0" />
+		<f:for each="{mk7:catalog(type: 'case')}" as="o">
+			<f:if condition="{o.uid} != {c.uid} && {n} < 3 && ({o.apptype} == {c.apptype} || {o.market} == {c.market} || {o.region} == {c.region})">
+				<f:variable name="n" value="{n + 1}" />
+				<li class="card">
+					<p class="label">{o.apptypeLabel}</p>
+					<h3><a href="{o.path}" class="stretched">{o.title}</a></h3>
+					<p>{o.summary}</p>
+					<p class="meta"><span>{o.marketLabel}</span> <span>{o.regionLabel}</span></p>
+				</li>
+			</f:if>
+		</f:for>
+	</ul>
+	<f:if condition="{settings.kiosk.pages.submit}">
+		<p class="actions"><f:link.page pageUid="{settings.kiosk.pages.submit}" class="button">Eigenen Use Case einreichen</f:link.page></p>
+	</f:if>
+</section>
+</html>

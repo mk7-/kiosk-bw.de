@@ -1,0 +1,68 @@
+@use '../mixins' as *;
+
+h1, h2, h3, h4, h5 {
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  overflow-wrap: break-word;
+}
+h1 { font-size: var(--step-5); letter-spacing: -0.045em; line-height: 0.95; }
+h2 { font-size: var(--step-4); }
+h3 { font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.1; }
+h4 { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.2; }
+h5 { font-size: var(--step-0); }
+h1 em, h2 em { font-style: normal; color: var(--muted); }
+
+p, ul, ol, dl, blockquote, pre, table { text-wrap: pretty; }
+
+.label {
+  @include label;
+  color: var(--muted);
+  &::before { content: '— '; }
+}
+.sub { font-size: var(--step-1); color: var(--muted); margin-top: 0.75em; }
+.lead, .lead p { font-size: var(--step-1); line-height: 1.4; letter-spacing: -0.01em; }
+.small { font-size: var(--step--1); }
+
+hgroup.head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+
+// Fließtext aus dem RTE
+div.text {
+  max-width: 68ch;
+  > * + * { margin-top: 1em; }
+  h2 { font-size: var(--step-3); margin-top: 1.5em; }
+  h3 { font-size: var(--step-2); margin-top: 1.4em; }
+  h4 { margin-top: 1.2em; }
+  ul, ol { padding-left: 1.2em; }
+  li + li { margin-top: 0.35em; }
+  ol { list-style: decimal-leading-zero; }
+  ol li::marker { font-family: var(--font-mono); font-size: 0.85em; color: var(--muted); }
+  blockquote { border-left: 2px solid var(--fg); padding-left: 1em; font-size: var(--step-1); }
+  code, kbd { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 0.25rem; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  th, td { text-align: left; padding: 0.6em 0.5em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  a.arrow::after { content: ' →'; }
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  padding: 0.05em 0.4em;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.15em 0.6em;
+  margin: 0 0.25em 0.35em 0;
+}

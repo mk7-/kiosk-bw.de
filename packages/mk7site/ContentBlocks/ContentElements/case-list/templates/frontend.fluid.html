@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<f:variable name="cases" value="{mk7:catalog(type: 'case', limit: data.max_items)}" />
+	<f:if condition="{data.show_filter}">
+		<f:render partial="Filter" arguments="{uid: data.uid, preset: data.preset, total: '{cases -> f:count()}'}" />
+	</f:if>
+	<f:if condition="{data.show_map}">
+		<figure class="map" data-map="{data.uid}" data-filter-target="cases{data.uid}">
+			<f:render partial="Map/Base" arguments="{uid: data.uid}" />
+			<figcaption>
+				<span class="legend case">Use Case</span>
+				<f:if condition="{data.map_events}"><span class="legend event">Tour-Station / Workshop</span></f:if>
+			</figcaption>
+			<script type="application/json" class="map-data">{mk7:mapData(cases: 1, events: data.map_events)}</script>
+		</figure>
+	</f:if>
+	<f:render partial="CaseItems" arguments="{cases: cases, id: 'cases{data.uid}', preset: data.preset}" />
+</f:section>
+</html>

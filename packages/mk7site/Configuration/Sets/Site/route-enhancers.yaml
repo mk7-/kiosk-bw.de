@@ -1,0 +1,8 @@
+# Agent-/LLM-Endpunkte (llms.txt, *.md, feed.xml, termine.ics, /api/*) liefert die
+# Middleware Mk7\Mk7site\Middleware\AgentEndpoints — hier nur die Sitemap.
+routeEnhancers:
+  PageTypeSuffix:
+    type: PageType
+    default: ''
+    map:
+      sitemap.xml: 1533906435

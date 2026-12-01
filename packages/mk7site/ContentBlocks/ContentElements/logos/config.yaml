@@ -1,0 +1,37 @@
+name: mk7/logos
+title: 'Logos / Förderer & Partner'
+description: 'Logoleiste (SVG bevorzugt) – monochrom, im Dark Mode automatisch invertiert.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: logos
+    type: Collection
+    label: 'Logos'
+    labelField: name
+    appearance:
+      collapseAll: true
+      useSortable: true
+    fields:
+      - identifier: logo
+        type: File
+        label: 'Logo (SVG, PNG)'
+        maxitems: 1
+        allowed: svg,png,webp
+        minitems: 1
+      - identifier: name
+        type: Text
+        label: 'Name (Alternativtext)'
+        required: true
+      - identifier: link
+        type: Link
+        label: 'Link'
+  - identifier: logos_mono
+    type: Checkbox
+    renderType: checkboxToggle
+    default: 1
+    label: 'Monochrom darstellen'

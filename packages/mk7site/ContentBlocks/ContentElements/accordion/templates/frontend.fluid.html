@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<div class="items"{f:if(condition: data.is_faq, then: ' itemscope itemtype="https://schema.org/FAQPage"')}>
+		<f:for each="{data.faq}" as="item">
+			<details{f:if(condition: data.exclusive, then: ' name="acc{data.uid}"')}{f:if(condition: item.open, then: ' open')}{f:if(condition: data.is_faq, then: ' itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"')}>
+				<summary><span{f:if(condition: data.is_faq, then: ' itemprop="name"')}>{item.title}</span></summary>
+				<div class="answer"{f:if(condition: data.is_faq, then: ' itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"')}>
+					<div{f:if(condition: data.is_faq, then: ' itemprop="text"')}><f:format.html>{item.text}</f:format.html></div>
+					<f:if condition="{item.media.0}"><f:render partial="Media" arguments="{file: item.media.0, sizes: '(min-width: 64rem) 50vw, 100vw'}" /></f:if>
+				</div>
+			</details>
+		</f:for>
+	</div>
+</f:section>
+</html>

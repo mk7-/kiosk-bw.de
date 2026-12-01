@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Filter: Primärachse Anwendungstyp (Chips), Facetten Teilmarkt + Region, Freitext. Zustand als URL (?typ=&markt=&region=&q=).</f:comment>
+<form class="filter" role="search" aria-label="Use Cases filtern" data-filter="cases{uid}" action="#cases{uid}">
+	<fieldset class="chips">
+		<legend>Anwendungstyp</legend>
+		<label><input type="radio" name="typ" value=""{f:if(condition: preset, else: ' checked')}><span>Alle</span></label>
+		<f:for each="{mk7:label(group: 'apptype')}" as="label" key="value">
+			<label><input type="radio" name="typ" value="{value}"{f:if(condition: '{preset} == {value}', then: ' checked')}><span>{label}</span></label>
+		</f:for>
+	</fieldset>
+	<label class="select">
+		<span>Teilmarkt</span>
+		<select name="markt">
+			<option value="">Alle Teilmärkte</option>
+			<f:for each="{mk7:label(group: 'market')}" as="label" key="value"><option value="{value}">{label}</option></f:for>
+		</select>
+	</label>
+	<label class="select">
+		<span>Region</span>
+		<select name="region">
+			<option value="">Ganz Baden-Württemberg</option>
+			<f:for each="{mk7:label(group: 'region')}" as="label" key="value"><option value="{value}">{label}</option></f:for>
+		</select>
+	</label>
+	<label class="search">
+		<span>Stichwort</span>
+		<input type="search" name="q" placeholder="Werkzeug, Ort, Thema …" autocomplete="off" enterkeyhint="search">
+	</label>
+	<output aria-live="polite"><b data-count>{total}</b> <span data-count-label>Use Cases</span></output>
+	<button type="reset" class="link">Zurücksetzen</button>
+	<button type="button" class="link" data-share-filter title="Link zu dieser Auswahl kopieren">Auswahl teilen</button>
+</form>
+</html>

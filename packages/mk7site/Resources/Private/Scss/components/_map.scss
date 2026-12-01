@@ -1,0 +1,37 @@
+@use '../mixins' as *;
+
+// Baden-Württemberg als SVG — Marker werden per JS aus JSON gesetzt
+figure.map {
+  position: relative;
+  margin: 0;
+  svg.bw { width: 100%; height: auto; overflow: visible; }
+  .land { fill: var(--surface); stroke: var(--fg); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .kreise { fill: none; stroke: var(--line); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .route { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.55; }
+  .marker {
+    cursor: pointer; outline: none;
+    circle { transition: r 0.2s var(--ease), opacity 0.3s; }
+    .dot { fill: var(--fg); stroke: var(--bg); stroke-width: 3; vector-effect: non-scaling-stroke; }
+    .halo { fill: var(--fg); opacity: 0; }
+    &.event .dot { fill: var(--bg); stroke: var(--fg); stroke-width: 2.5; }
+    &.event.past .dot { stroke-dasharray: 2 2; }
+    &:is(:hover, :focus-visible, .is-active) .halo { opacity: 0.14; }
+    &.is-dim { opacity: 0.15; pointer-events: none; }
+    text { font: 600 22px var(--font-sans); fill: var(--fg); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; pointer-events: none; }
+  }
+  figcaption { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: var(--step--1); color: var(--muted); }
+  .legend::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 99px; margin-right: 0.45rem; vertical-align: -0.05em; background: var(--fg); }
+  .legend.event::before { background: var(--bg); box-shadow: inset 0 0 0 2px var(--fg); }
+
+  .pop {
+    position: absolute; z-index: 5; width: min(19rem, 80vw);
+    padding: 1rem 1.1rem; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--fg); border-radius: var(--radius);
+    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.5);
+    translate: -50% calc(-100% - 1rem);
+    font-size: var(--step--1);
+    h3 { font-size: var(--step-0); margin: 0.3rem 0; letter-spacing: -0.01em; }
+    a { font-weight: 600; }
+    .close { position: absolute; top: 0.4rem; right: 0.5rem; font-size: 1.2rem; line-height: 1; color: var(--muted); }
+  }
+}

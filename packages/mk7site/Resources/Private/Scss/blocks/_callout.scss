@@ -1,0 +1,14 @@
+@use '../mixins' as *;
+
+main > section.callout {
+  text-align: left;
+  h2 { font-size: var(--step-5); }
+  > .graphic { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.14; pointer-events: none; color: var(--fg); }
+  overflow: clip;
+  > :not(.graphic) { position: relative; z-index: 1; }
+  @include up(m) {
+    &:not([style*='--cs']) > :is(hgroup, .text) { grid-column: content-start / span #{cols(0.8)}; }
+    &:has(.qr) > .qr { grid-column: col #{line(0.8)} / content-end; grid-row: 1 / span 3; align-self: end; }
+  }
+  .qr { margin: 0; display: grid; gap: 0.5rem; justify-items: start; svg { width: 9rem; height: 9rem; background: #fff; padding: 0.5rem; border-radius: var(--radius); } figcaption { @include label; font-size: var(--step--2); color: var(--muted); } }
+}

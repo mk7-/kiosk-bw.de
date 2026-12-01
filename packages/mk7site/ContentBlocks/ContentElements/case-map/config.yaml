@@ -1,0 +1,29 @@
+name: mk7/case-map
+typeName: mk7_case_map
+title: 'Karte Baden-Württemberg'
+description: 'SVG-Karte mit allen verorteten Use Cases und Tour-Stationen – klickbare Marker mit Kurzinfo. Keine Kartenkacheln, keine Drittanbieter.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text neben der Karte'
+    enableRichtext: true
+  - identifier: layers
+    type: SelectText
+    label: 'Inhalte'
+    default: both
+    items:
+      - { label: 'Use Cases und Termine', value: both }
+      - { label: 'Nur Use Cases', value: cases }
+      - { label: 'Nur Termine (Tour)', value: events }
+  - identifier: route
+    type: Checkbox
+    renderType: checkboxToggle
+    default: 1
+    label: 'Tour-Route verbinden (Termine chronologisch)'

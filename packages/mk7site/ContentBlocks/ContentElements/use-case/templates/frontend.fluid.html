@@ -1,0 +1,71 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+  Use Case: Kopf (Einordnung, Akteur, Werkzeuge, Medium) · Dokumentationsraster (Collection) · Adaption. „Verwandte Use Cases“ rendert das Seitentemplate am Seitenende.
+  Rendert mehrere Sections direkt unter <main> — weitere Inhaltselemente der Seite stehen davor/danach.
+</f:comment>
+<f:variable name="c" value="{mk7:catalog(type: 'case', uid: data.pid)}" />
+
+<section id="c{data.uid}" class="use-case w-limited pt-l pb-s" aria-labelledby="case-title-{data.uid}">
+	<f:if condition="{settings.kiosk.pages.cases}">
+		<p class="crumb"><f:link.page pageUid="{settings.kiosk.pages.cases}">← Alle Use Cases</f:link.page></p>
+	</f:if>
+	<hgroup>
+		<p class="label">Use Case<f:if condition="{c.apptypeLabel}"> · {c.apptypeLabel}</f:if></p>
+		<h1 id="case-title-{data.uid}">{data.header}</h1>
+	</hgroup>
+	<p class="lead">{data.mk7_summary}</p>
+	<dl class="facts">
+		<f:if condition="{c.marketLabel}"><div><dt>Teilmarkt</dt><dd>{c.marketLabel}</dd></div></f:if>
+		<f:if condition="{c.regionLabel} || {c.place}"><div><dt>Region</dt><dd>{c.place -> mk7:or(alternative: c.regionLabel)}<f:if condition="{c.place} && {c.regionLabel}"><br><small>Region {c.regionLabel}</small></f:if></dd></div></f:if>
+		<f:if condition="{c.org}"><div><dt>Akteur</dt><dd><f:if condition="{data.mk7_org_url.url}"><f:then><f:link.typolink parameter="{data.mk7_org_url}">{c.org}</f:link.typolink></f:then><f:else>{c.org}</f:else></f:if></dd></div></f:if>
+		<f:if condition="{c.tools}"><div><dt>Werkzeuge</dt><dd><f:for each="{c.tools}" as="tool"><span class="tag">{tool}</span> </f:for></dd></div></f:if>
+		<f:if condition="{c.statusLabel}"><div><dt>Reifegrad</dt><dd>{c.statusLabel}</dd></div></f:if>
+		<div><dt>Lizenz</dt><dd>{mk7:label(group: 'license', value: data.mk7_license)}</dd></div>
+	</dl>
+	<f:if condition="{data.assets.0}">
+		<f:render partial="Media" arguments="{file: data.assets.0, ratio: '16/9', eager: 1, caption: 1, class: 'visual'}" />
+	</f:if>
+	<f:render partial="Page/Tools" arguments="{pageId: data.pid, isRoot: 0, title: data.header, settings: settings, variant: 'case', inline: 1}" />
+</section>
+
+<f:if condition="{data.raster}">
+	<section class="use-case-raster w-limited pt-m pb-m" aria-label="Dokumentation">
+		<nav class="toc" aria-label="Inhalt dieses Use Case">
+			<p class="label">Raster</p>
+			<ol role="list">
+				<f:for each="{data.raster}" as="block" iteration="i">
+					<li><a href="#raster-{data.uid}-{i.cycle}">{block.title}</a></li>
+				</f:for>
+				<f:if condition="{data.mk7_adapt} || {data.mk7_prompt}"><li><a href="#adaption"><b>Adaption</b></a></li></f:if>
+			</ol>
+		</nav>
+		<div class="raster">
+			<f:for each="{data.raster}" as="block" iteration="i">
+				<article id="raster-{data.uid}-{i.cycle}" class="block" aria-labelledby="raster-{data.uid}-{i.cycle}-h">
+					<h2 id="raster-{data.uid}-{i.cycle}-h"><span class="no" aria-hidden="true">{f:if(condition: '{i.cycle} < 10', then: '0')}{i.cycle}</span> {block.title}</h2>
+					<f:if condition="{block.text}"><div class="text"><f:format.html>{block.text}</f:format.html></div></f:if>
+				</article>
+			</f:for>
+		</div>
+	</section>
+</f:if>
+
+<f:if condition="{data.mk7_adapt} || {data.mk7_prompt}">
+	<section class="use-case-adapt w-limited pt-l pb-l theme-muted" id="adaption" aria-labelledby="adapt-title-{data.uid}">
+		<hgroup>
+			<p class="label">Nachnutzen</p>
+			<h2 id="adapt-title-{data.uid}">Auf dein Arbeitsumfeld übertragen</h2>
+		</hgroup>
+		<f:if condition="{data.mk7_adapt}">
+			<div class="text guide"><f:format.html>{data.mk7_adapt}</f:format.html></div>
+		</f:if>
+		<f:if condition="{data.mk7_prompt}">
+			<div class="prompt-wrap">
+				<p class="label">Prompt-Gerüst</p>
+				<p class="hint">Fülle die Platzhalter aus, kopiere den Prompt und nutze ihn in deinem eigenen KI-Modell. <strong>Nichts davon wird auf dieser Plattform verarbeitet.</strong></p>
+				<f:render partial="Prompt" arguments="{code: data.mk7_prompt, lang: 'prompt', id: 'prompt-case-{data.uid}', title: data.header}" />
+			</div>
+		</f:if>
+	</section>
+</f:if>
+</html>

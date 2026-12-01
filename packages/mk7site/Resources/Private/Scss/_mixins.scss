@@ -1,0 +1,39 @@
+// Breakpoints (mobile first)
+@use 'sass:map';
+$bp: (s: 30rem, m: 48rem, l: 64rem, xl: 90rem);
+
+@mixin up($name) {
+  @media (min-width: map.get($bp, $name)) { @content; }
+}
+@mixin down($name) {
+  @media (max-width: calc(#{map.get($bp, $name)} - 0.02rem)) { @content; }
+}
+
+// Spaltenanzahl relativ zum eingestellten Raster (12–24) — Ergebnis ist eine ganze Zahl
+@function cols($fraction) {
+  @return round(nearest, calc(var(--cols) * #{$fraction}), 1);
+}
+
+// Inhalt in einem eigenen Raster bündig zur Inhaltsspalte einrücken (für Galerien/Listen)
+@mixin inset {
+  padding-inline: max(calc(var(--gutter) + 2 * var(--gap)), calc((100% - var(--maxw)) / 2));
+}
+
+@mixin label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@mixin focus {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// Rasterlinie bei Anteil $fraction (0 = Inhaltsbeginn), z. B. line(0.5) → Mitte
+@function line($fraction) {
+  @return round(nearest, calc(var(--cols) * #{$fraction} + 1), 1);
+}

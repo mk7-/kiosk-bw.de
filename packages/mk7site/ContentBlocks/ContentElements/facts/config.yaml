@@ -1,0 +1,31 @@
+name: mk7/facts
+title: 'Zahlen & Fakten'
+description: 'Große Kennzahlen („5 Use Cases“, „6 Regionen“) – zählen beim Einblenden hoch.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: facts
+    type: Collection
+    label: 'Kennzahlen'
+    labelField: [value, caption]
+    appearance:
+      collapseAll: true
+      useSortable: true
+    fields:
+      - identifier: value
+        type: Text
+        label: 'Wert (z. B. 5, 11, 1.200, 24/7)'
+        required: true
+      - identifier: caption
+        type: Text
+        label: 'Bezeichnung'
+        required: true
+      - identifier: text
+        type: Textarea
+        rows: 2
+        label: 'Erläuterung (optional)'

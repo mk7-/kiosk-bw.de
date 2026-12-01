@@ -1,0 +1,11 @@
+kiosk:
+  pages:
+    cases: 80
+    events: 86
+    submit: 95
+    newsletter: 100
+    contact: 101
+    imprint: 102
+    privacy: 103
+    submissionStorage: 105
+    newsletterStorage: 105

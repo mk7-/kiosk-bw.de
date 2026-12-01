@@ -1,0 +1,73 @@
+name: mk7/text-media
+typeName: mk7_text_media
+title: 'Text & Medium'
+description: 'Text neben Bild oder Video – Position, Größe, Format und vertikale Ausrichtung wählbar.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text'
+    enableRichtext: true
+  - identifier: mk7/cta
+    type: Basic
+  - identifier: tab_tm_media
+    type: Tab
+    label: 'Medium'
+  - identifier: assets
+    useExistingField: true
+    label: 'Bild oder Video (MP4/WebM, YouTube, Vimeo)'
+    maxitems: 1
+    allowed: common-image-types,common-media-types
+  - identifier: palette_tm
+    type: Palette
+    label: 'Anordnung'
+    fields:
+      - identifier: media_pos
+        type: SelectText
+        label: 'Medium'
+        default: right
+        items:
+          - { label: 'Rechts', value: right }
+          - { label: 'Links', value: left }
+          - { label: 'Oben', value: top }
+          - { label: 'Unten', value: bottom }
+      - identifier: media_size
+        type: SelectText
+        label: 'Anteil Medium'
+        default: half
+        items:
+          - { label: 'Ein Drittel', value: third }
+          - { label: 'Hälfte', value: half }
+          - { label: 'Zwei Drittel', value: two-thirds }
+      - type: Linebreak
+      - identifier: ratio
+        type: SelectText
+        label: 'Bildformat'
+        default: ''
+        items:
+          - { label: 'Original', value: '' }
+          - { label: '1:1', value: '1/1' }
+          - { label: '4:5 (hoch)', value: '4/5' }
+          - { label: '3:4 (hoch)', value: '3/4' }
+          - { label: '4:3', value: '4/3' }
+          - { label: '3:2', value: '3/2' }
+          - { label: '16:9', value: '16/9' }
+          - { label: '21:9', value: '21/9' }
+      - identifier: valign
+        type: SelectText
+        label: 'Vertikal'
+        default: center
+        items:
+          - { label: 'Oben', value: start }
+          - { label: 'Mitte', value: center }
+          - { label: 'Unten', value: end }
+      - identifier: caption
+        type: Checkbox
+        renderType: checkboxToggle
+        label: 'Bildunterschrift zeigen'

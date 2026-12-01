@@ -1,0 +1,26 @@
+@use '../mixins' as *;
+
+main > section.accordion {
+  @include up(l) {
+    &:not([style*='--cs']) {
+      > hgroup, > .text { grid-column: content-start / span #{cols(0.34)}; }
+      > .items { grid-column: col #{line(0.42)} / content-end; grid-row: 1 / span 3; }
+    }
+  }
+  .items { border-top: 1px solid var(--line-strong); }
+  details { border-bottom: 1px solid var(--line-strong); }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline;
+    padding: 1.15rem 0;
+    font-size: var(--step-1); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: '+'; font: 300 1.75em/0.6 var(--font-sans); transition: transform 0.35s var(--ease); flex: none; }
+    &:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+  }
+  details[open] > summary::after { transform: rotate(45deg); }
+  .answer { padding: 0 0 1.5rem; display: grid; gap: 1rem; max-width: 68ch; color: color-mix(in srgb, var(--fg) 85%, var(--bg)); > div > * + * { margin-top: 0.8em; } }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+@supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } }

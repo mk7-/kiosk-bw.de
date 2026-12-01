@@ -1,0 +1,13 @@
+@use '../mixins' as *;
+
+main > section.text {
+  @include up(m) {
+    &:not([style*='--cs']) > hgroup { grid-column: content-start / span #{cols(0.75)}; }
+    &:not([style*='--cs']) > .text { grid-column: content-start / span #{cols(0.6)}; }
+    &.textcols-2 > .text { grid-column: content; max-width: none; columns: 2; column-gap: calc(var(--gap) * 2 + var(--colw)); > * { break-inside: avoid; } }
+    &.textcols-aside:not([style*='--cs']) {
+      > hgroup { grid-column: content-start / span #{cols(0.42)}; grid-row: 1 / span 2; align-self: start; position: sticky; top: calc(var(--header-h) + 1rem); }
+      > .text, > .actions { grid-column: col #{line(0.5)} / content-end; }
+    }
+  }
+}

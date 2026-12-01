@@ -1,0 +1,47 @@
+imports:
+  - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Processing.yaml' }
+  - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Editor/Base.yaml' }
+  - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Editor/Plugins.yaml' }
+
+editor:
+  config:
+    contentsCss:
+      - 'EXT:mk7site/Resources/Public/Css/rte.css'
+    heading:
+      options:
+        - { model: 'paragraph', title: 'Absatz' }
+        - { model: 'heading2', view: 'h2', title: 'Überschrift 2' }
+        - { model: 'heading3', view: 'h3', title: 'Überschrift 3' }
+        - { model: 'heading4', view: 'h4', title: 'Überschrift 4' }
+    style:
+      definitions:
+        - { name: 'Lead (größer)', element: 'p', classes: ['lead'] }
+        - { name: 'Klein', element: 'p', classes: ['small'] }
+        - { name: 'Button-Link', element: 'a', classes: ['button'] }
+        - { name: 'Pfeil-Link', element: 'a', classes: ['arrow'] }
+    toolbar:
+      items:
+        - style
+        - heading
+        - '|'
+        - bold
+        - italic
+        - code
+        - '|'
+        - bulletedList
+        - numberedList
+        - blockQuote
+        - '|'
+        - link
+        - insertTable
+        - '|'
+        - removeFormat
+        - undo
+        - redo
+        - '|'
+        - sourceEditing
+    list:
+      properties:
+        styles: false
+        startIndex: true
+        reversed: false

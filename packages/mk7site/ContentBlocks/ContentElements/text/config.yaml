@@ -1,0 +1,25 @@
+name: mk7/text
+title: 'Text'
+description: 'Überschrift mit Label und Fließtext, optional zweispaltig und mit Buttons.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text'
+    enableRichtext: true
+  - identifier: text_cols
+    type: SelectText
+    label: 'Textspalten (ab Desktop)'
+    default: '1'
+    items:
+      - { label: 'Eine', value: '1' }
+      - { label: 'Zwei', value: '2' }
+      - { label: 'Überschrift links, Text rechts', value: 'aside' }
+  - identifier: mk7/cta
+    type: Basic

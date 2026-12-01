@@ -1,0 +1,71 @@
+name: mk7/cards
+title: 'Karten / Teaser'
+description: 'Raster aus Karten mit Bild oder Video, Label, Titel, Text und Link.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Einleitung'
+    enableRichtext: true
+  - identifier: cards
+    type: Collection
+    label: 'Karten'
+    labelField: title
+    appearance:
+      collapseAll: true
+      useSortable: true
+    fields:
+      - identifier: media
+        type: File
+        label: 'Bild oder Video'
+        maxitems: 1
+        allowed: common-image-types,common-media-types
+      - identifier: label
+        type: Text
+        label: 'Label (klein)'
+      - identifier: title
+        type: Text
+        label: 'Titel'
+        required: true
+      - identifier: text
+        type: Textarea
+        rows: 4
+        label: 'Text'
+      - identifier: link
+        type: Link
+        label: 'Link (ganze Karte klickbar)'
+  - identifier: palette_cards
+    type: Palette
+    label: 'Darstellung'
+    fields:
+      - identifier: card_cols
+        type: SelectText
+        label: 'Spalten (Desktop)'
+        default: '3'
+        items:
+          - { label: '2', value: '2' }
+          - { label: '3', value: '3' }
+          - { label: '4', value: '4' }
+      - identifier: variant
+        type: SelectText
+        label: 'Stil'
+        default: plain
+        items:
+          - { label: 'Offen', value: plain }
+          - { label: 'Mit Linie', value: lined }
+          - { label: 'Fläche', value: filled }
+      - identifier: card_ratio
+        type: SelectText
+        label: 'Bildformat'
+        default: '4/3'
+        items:
+          - { label: '1:1', value: '1/1' }
+          - { label: '4:3', value: '4/3' }
+          - { label: '3:2', value: '3/2' }
+          - { label: '16:9', value: '16/9' }

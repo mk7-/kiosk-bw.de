@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<f:cObject typoscriptObjectPath="lib.form.{data.form_id -> mk7:or(alternative: 'Kontakt')}" data="{data.rawRecord.toArray}" table="tt_content" />
+</f:section>
+</html>

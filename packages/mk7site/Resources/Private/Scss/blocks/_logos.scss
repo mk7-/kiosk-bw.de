@@ -1,0 +1,8 @@
+main > section.logos > ul.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3.5rem;
+  img { height: clamp(2.25rem, 4vw, 3.5rem); width: auto; max-width: 11rem; object-fit: contain; }
+  &.mono img { filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; opacity: 0.9; }
+  a:hover img { opacity: 1; }
+}
+:root[data-theme='dark'] main > section.logos > ul.mono img,
+.theme-invert.logos > ul.mono img { filter: grayscale(1) invert(1) brightness(1.6); mix-blend-mode: screen; }

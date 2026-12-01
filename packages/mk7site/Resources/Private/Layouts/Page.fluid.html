@@ -1,0 +1,40 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+  Seitengerüst:  body > a.skip · body > header · body > main > section.* · body > footer · body > dialog.palette
+</f:comment>
+<f:asset.css identifier="mk7-main" href="EXT:mk7site/Resources/Public/Css/main.css" priority="1" />
+<f:asset.script identifier="mk7-boot" priority="1" inline="1" useNonce="1">(function(d,w){var h=d.documentElement,t=null;try{t=localStorage.getItem('kiosk-theme')}catch(e){}var def=h.dataset.themeDefault||'auto';var m=t||def;if(m==='auto'){m=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}h.dataset.theme=m;h.classList.replace('no-js','js')})(document,window);</f:asset.script>
+<f:asset.module identifier="@mk7/site/app.js" />
+
+<f:page.headerData>
+	<link rel="alternate" type="text/markdown" title="Diese Seite als Markdown" href="{f:if(condition: '{page.id} == {site.rootPageId}', then: '/index', else: '{f:uri.page(pageUid: page.id)}')}.md">
+	<link rel="preload" href="{f:uri.resource(path: 'EXT:mk7site/Resources/Public/Fonts/Geist-Variable.woff2')}" as="font" type="font/woff2" crossorigin>
+	<mk7:jsonLd page="{page.id}" breadcrumb="{breadcrumb}" />
+	<f:if condition="{settings.kiosk.matomo.url} && {settings.kiosk.matomo.siteId}">
+		<f:comment>Matomo selbst gehostet, cookielos (kein Consent-Banner nötig)</f:comment>
+		<script nonce="{f:security.nonce()}">var _paq=window._paq=window._paq||[];_paq.push(['disableCookies'],['enableHeartBeatTimer'],['trackPageView'],['enableLinkTracking']);(function(){var u="{settings.kiosk.matomo.url}";_paq.push(['setTrackerUrl',u+'matomo.php'],['setSiteId','{settings.kiosk.matomo.siteId}']);var g=document.createElement('script');g.async=true;g.src=u+'matomo.js';document.head.appendChild(g)})();</script>
+	</f:if>
+</f:page.headerData>
+
+<f:comment>Meta/Open Graph — Fallbacks aus Kurzfassung und Titelbild, wenn die SEO-Felder leer sind</f:comment>
+<f:variable name="metaEntry" value="{mk7:catalog(type: 'page', uid: page.id)}" />
+<f:variable name="r" value="{page.pageRecord}" />
+<f:variable name="desc" value="{r.description -> mk7:or(alternative: metaEntry.summary) -> mk7:or(alternative: settings.kiosk.brand.description)}" />
+<f:if condition="!{r.description}"><f:page.meta property="description" replace="1">{desc}</f:page.meta></f:if>
+<f:variable name="ogTitle"><f:if condition="{r.seo_title}"><f:then>{r.seo_title}</f:then><f:else>{r.title}</f:else></f:if></f:variable>
+<f:if condition="!{r.og_title}"><f:page.meta property="og:title" replace="1">{ogTitle}</f:page.meta></f:if>
+<f:if condition="!{r.og_description}"><f:page.meta property="og:description" replace="1">{desc}</f:page.meta></f:if>
+<f:if condition="!{r.og_image} && {metaEntry.image}"><f:page.meta property="og:image" replace="1" subProperties="{width: 1200, height: 675}">{metaEntry.image}</f:page.meta></f:if>
+<f:page.meta property="og:type" replace="1">{f:if(condition: '{metaEntry.type} == case', then: 'article', else: 'website')}</f:page.meta>
+<f:page.meta property="og:site_name" replace="1">{settings.kiosk.brand.name}</f:page.meta>
+<f:page.meta property="og:locale" replace="1">de_DE</f:page.meta>
+<f:if condition="!{r.twitter_card}"><f:page.meta property="twitter:card" replace="1">summary_large_image</f:page.meta></f:if>
+
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<f:render partial="Header" arguments="{_all}" />
+<main id="main" tabindex="-1" data-page="{page.id}" data-type="{page.pageRecord.doktype}">
+	<f:render section="Main" arguments="{_all}" />
+</main>
+<f:render partial="Footer" arguments="{_all}" />
+<f:render partial="Palette" arguments="{_all}" />
+</html>

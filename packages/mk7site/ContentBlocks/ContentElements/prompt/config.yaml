@@ -1,0 +1,30 @@
+name: mk7/prompt
+title: 'Prompt / Code zum Kopieren'
+description: 'Prompt-Vorlage oder Code mit Kopier-Button. Platzhalter in [ECKIGEN KLAMMERN] werden zu ausfüllbaren Feldern; direkt in ChatGPT, Claude, Le Chat öffnen.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Einleitung'
+    enableRichtext: true
+  - identifier: code
+    type: Textarea
+    rows: 16
+    label: 'Prompt / Code'
+    required: true
+  - identifier: code_lang
+    type: SelectText
+    label: 'Art'
+    default: prompt
+    items:
+      - { label: 'Prompt (mit ausfüllbaren Platzhaltern)', value: prompt }
+      - { label: 'Markdown', value: markdown }
+      - { label: 'JSON', value: json }
+      - { label: 'Shell', value: bash }
+      - { label: 'Python', value: python }

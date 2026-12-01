@@ -1,0 +1,57 @@
+@use '../mixins' as *;
+
+// TYPO3 Form Framework — schlank, mobil, groß genug für Daumen (QR am Stand)
+form.form {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 44rem;
+
+  .row { display: grid; gap: 1.15rem; @include up(m) { grid-template-columns: repeat(12, 1fr); } }
+  .row > [class*='col-'] { grid-column: 1 / -1; }
+  @include up(m) {
+    .col-md-5 { grid-column: span 5; } .col-md-6 { grid-column: span 6; } .col-md-7 { grid-column: span 7; }
+  }
+
+  .form-group, .clearfix { display: grid; gap: 0.4rem; }
+  label, legend { font-weight: 550; font-size: var(--step--1); }
+  .required { color: var(--muted); margin-left: 0.15em; }
+
+  input:not([type='checkbox'], [type='radio'], [type='submit'], [type='hidden']),
+  select, textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 1rem;
+    font-size: max(16px, var(--step-0)); // verhindert iOS-Zoom
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    &:focus { outline: none; border-color: var(--fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 18%, transparent); }
+    &::placeholder { color: var(--muted); opacity: 0.8; }
+  }
+  textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1.3rem) 55%, calc(100% - 0.95rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
+  input[type='file'] { padding: 0.65rem; font-size: var(--step--1); }
+
+  // Checkbox
+  .form-check-wrapping-label { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; label { font-weight: 400; font-size: var(--step--1); line-height: 1.45; cursor: pointer; } }
+  .form-check, .checkbox { label { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-weight: 400; font-size: var(--step--1); line-height: 1.45; cursor: pointer; } }
+  input[type='checkbox'] {
+    appearance: none; width: 1.5rem; height: 1.5rem; margin: 0;
+    border: 1px solid var(--line-strong); border-radius: 0.3rem; background: var(--bg);
+    display: grid; place-content: center;
+    &::after { content: ''; width: 0.8rem; height: 0.8rem; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); background: var(--bg); transform: scale(0); transition: transform 0.15s; }
+    &:checked { background: var(--fg); border-color: var(--fg); &::after { transform: scale(1); } }
+  }
+
+  .field-help { font-size: var(--step--2); color: var(--muted); }
+  .field-error, .error { font-size: var(--step--1); color: var(--fg); font-weight: 600; &::before { content: '! '; } }
+  .has-error :is(input, select, textarea) { border-color: var(--fg); border-width: 2px; }
+
+  .actions, nav.form-navigation { margin-top: 0.5rem; }
+  .btn-group { display: flex; gap: 0.75rem; }
+}
+.form-navigation .btn-toolbar { display: flex; gap: 0.75rem; }
+
+// Bestätigung nach dem Absenden
+.form + .lead, section > .lead:only-of-type { max-width: 44rem; }

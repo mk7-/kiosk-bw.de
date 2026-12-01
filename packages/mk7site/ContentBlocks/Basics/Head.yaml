@@ -1,0 +1,20 @@
+# Kopfbereich für Content Blocks: Label („— KI um die Ecke“), Überschrift, Ebene
+identifier: mk7/head
+fields:
+  - identifier: palette_head
+    type: Palette
+    label: 'Kopf'
+    fields:
+      - identifier: mk7_label
+        prefixField: false
+        type: Text
+        label: 'Label (klein, mit Gedankenstrich)'
+        description: 'z. B. „KI um die Ecke“ – wird als „— KI um die Ecke“ ausgegeben.'
+      - type: Linebreak
+      - identifier: header
+        useExistingField: true
+        label: 'Überschrift'
+        description: 'Zeilenumbrüche mit „|“ setzen, z. B. „KI um | die Ecke“.'
+      - identifier: header_layout
+        useExistingField: true
+        label: 'Ebene'

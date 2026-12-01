@@ -1,0 +1,77 @@
+name: mk7/hero
+title: 'Hero / Bühne'
+description: 'Große Einstiegsbühne: Label, Headline, Text, Buttons – mit Bild, Video oder SVG im Hintergrund, Textposition frei wählbar.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text'
+    enableRichtext: true
+  - identifier: mk7/cta
+    type: Basic
+  - identifier: tab_hero_media
+    type: Tab
+    label: 'Medien & Position'
+  - identifier: assets
+    useExistingField: true
+    label: 'Bild oder Video (MP4/WebM, YouTube, Vimeo)'
+    maxitems: 1
+    allowed: common-image-types,common-media-types
+  - identifier: svg
+    type: File
+    label: 'Hintergrund-SVG (wird inline gerendert, färbt sich mit dem Farbschema)'
+    maxitems: 1
+    allowed: svg
+  - identifier: palette_hero_layout
+    type: Palette
+    label: 'Aufbau'
+    fields:
+      - identifier: hero_mode
+        type: SelectText
+        label: 'Variante'
+        default: cover
+        items:
+          - { label: 'Medium vollflächig hinter dem Text', value: cover }
+          - { label: 'Text + Medium nebeneinander', value: split }
+          - { label: 'Nur Typografie (Medium/SVG dezent)', value: type }
+      - identifier: text_pos
+        type: SelectText
+        label: 'Textposition'
+        default: bottom-left
+        items:
+          - { label: '↖ oben links', value: top-left }
+          - { label: '↑ oben mittig', value: top-center }
+          - { label: '↗ oben rechts', value: top-right }
+          - { label: '← mittig links', value: center-left }
+          - { label: '● zentriert', value: center-center }
+          - { label: '→ mittig rechts', value: center-right }
+          - { label: '↙ unten links', value: bottom-left }
+          - { label: '↓ unten mittig', value: bottom-center }
+          - { label: '↘ unten rechts', value: bottom-right }
+      - type: Linebreak
+      - identifier: height
+        type: SelectText
+        label: 'Höhe'
+        default: tall
+        items:
+          - { label: 'Nach Inhalt', value: auto }
+          - { label: '70 % Viewport', value: tall }
+          - { label: 'Volle Höhe', value: full }
+      - identifier: scrim
+        type: SelectText
+        label: 'Abdunkelung über dem Medium'
+        default: soft
+        items:
+          - { label: 'Keine', value: none }
+          - { label: 'Weich', value: soft }
+          - { label: 'Stark', value: strong }
+      - identifier: scroll_hint
+        type: Checkbox
+        renderType: checkboxToggle
+        label: 'Scroll-Hinweis anzeigen'

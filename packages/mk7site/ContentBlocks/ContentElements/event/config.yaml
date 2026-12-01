@@ -1,0 +1,73 @@
+name: mk7/event
+typeName: mk7_event
+title: 'Termin (Tour-Station / Workshop)'
+description: 'Termin mit Anmeldeformular, Teilnehmerliste (Export im Listenmodul), iCal und Karte. Pro Seite einmal einsetzen.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+fields:
+  - identifier: tab_event
+    type: Tab
+    label: 'Termin'
+  - identifier: header
+    useExistingField: true
+    label: 'Titel des Termins'
+    required: true
+  - identifier: mk7_summary
+    prefixField: false
+    type: Textarea
+    rows: 3
+    required: true
+    label: 'Kurzfassung (1–3 Sätze)'
+  - identifier: palette_event_main
+    type: Palette
+    label: 'Art & Zeit'
+    fields:
+      - identifier: mk7_kind
+        prefixField: false
+        type: SelectText
+        label: 'Art'
+        default: tour
+        items:
+          - { label: 'Tour-Station', value: tour }
+          - { label: 'Transfer-Workshop', value: workshop }
+          - { label: 'Vortrag / Panel', value: talk }
+          - { label: 'Sonstiges', value: other }
+      - type: Linebreak
+      - identifier: mk7_start
+        prefixField: false
+        type: DateTime
+        format: datetime
+        required: true
+        label: 'Beginn'
+      - identifier: mk7_end
+        prefixField: false
+        type: DateTime
+        format: datetime
+        label: 'Ende'
+  - identifier: palette_event_reg
+    type: Palette
+    label: 'Anmeldung'
+    fields:
+      - identifier: mk7_registration
+        prefixField: false
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Anmeldeformular anzeigen'
+      - identifier: mk7_reg_deadline
+        prefixField: false
+        type: DateTime
+        format: datetime
+        label: 'Anmeldeschluss (optional)'
+      - identifier: mk7_reg_note
+        prefixField: false
+        type: Text
+        label: 'Hinweis (z. B. „Teilnahme kostenfrei“)'
+  - identifier: assets
+    useExistingField: true
+    label: 'Titelbild'
+    maxitems: 1
+    allowed: common-image-types,common-media-types
+  - identifier: mk7/geo
+    type: Basic

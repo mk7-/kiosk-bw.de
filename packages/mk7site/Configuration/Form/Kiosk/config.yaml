@@ -1,0 +1,25 @@
+name: mk7site/kiosk-forms
+label: 'KI-OSK BW · Formulare'
+priority: 200
+
+persistenceManager:
+  allowedExtensionPaths:
+    100: 'EXT:mk7site/Resources/Private/Forms/'
+  allowSaveToExtensionPaths: false
+  allowDeleteFromExtensionPaths: false
+
+prototypes:
+  standard:
+    formElementsDefinition:
+      Form:
+        renderingOptions:
+          fieldProperties:
+            errorClassAttribute: 'has-error'
+            errorMsgClassAttribute: 'field-error'
+            descriptionClassAttribute: 'field-help'
+            visuallyHiddenClassAttribute: 'visually-hidden'
+    finishersDefinition:
+      StoreRecord:
+        implementationClassName: Mk7\Mk7site\Finisher\StoreRecordFinisher
+      Newsletter:
+        implementationClassName: Mk7\Mk7site\Finisher\NewsletterFinisher

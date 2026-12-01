@@ -1,0 +1,21 @@
+name: mk7/marquee
+title: 'Laufband'
+description: 'Typografisches Laufband („— KI um die Ecke — KI um die Ecke …“). Stoppt bei Hover und bei „Bewegung reduzieren“.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: header
+    useExistingField: true
+    label: 'Text'
+    required: true
+  - identifier: speed
+    type: SelectText
+    label: 'Tempo'
+    default: '40'
+    items:
+      - { label: 'Langsam', value: '60' }
+      - { label: 'Mittel', value: '40' }
+      - { label: 'Schnell', value: '22' }

@@ -1,0 +1,185 @@
+# =====================================================================
+# KI-OSK BW · mk7site — Frontend (TYPO3 v14, PAGEVIEW + Content Blocks)
+# Alle Werte kommen aus den Site-Settings (Backend → Sites → Settings).
+# =====================================================================
+
+config {
+    doctype = html5
+    htmlTag.attributes {
+        lang = de
+        class = no-js
+        data-theme-default = {$kiosk.design.theme}
+        data-smooth = {$kiosk.design.smoothScroll}
+        data-parallax = {$kiosk.design.parallax}
+        data-reveal = {$kiosk.design.reveal}
+        data-lerp = {$kiosk.design.scrollLerp}
+        data-grid-overlay = {$kiosk.design.gridOverlay}
+        style = --cols: {$kiosk.design.gridColumns}; --maxw: {$kiosk.design.maxWidth}; --gap: {$kiosk.design.gap}; --gutter: {$kiosk.design.gutter}; --accent-brand: {$kiosk.design.accent};
+    }
+    # Kein Inline-JS/CSS des Cores, keine Kommentar-Header-Spielereien
+    removeDefaultJS = 1
+    inlineStyle2TempFile = 1
+    compressCss = 0
+    concatenateCss = 0
+    pageTitleFirst = 1
+    pageTitleSeparator = ·
+    pageTitleSeparator.noTrimWrap = | | |
+    sendCacheHeaders = 1
+    index_enable = 0
+}
+
+page = PAGE
+page {
+    typeNum = 0
+    shortcutIcon = EXT:mk7site/Resources/Public/Icons/favicon.svg
+
+    meta {
+        viewport = width=device-width, initial-scale=1, viewport-fit=cover
+        color-scheme = light dark
+        theme-color = #ffffff
+        theme-color.attribute = name
+        format-detection = telephone=no
+        referrer = strict-origin-when-cross-origin
+    }
+
+    headerData {
+        20 = TEXT
+        20.value (
+<link rel="alternate" type="application/atom+xml" title="KI-OSK BW · Use Cases & Termine" href="/feed.xml">
+<link rel="alternate" type="text/calendar" title="KI-OSK BW · Termine" href="/termine.ics">
+<link rel="help" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="search" type="application/opensearchdescription+xml" title="KI-OSK BW" href="/opensearch.xml">
+<link rel="manifest" href="/site.webmanifest">
+        )
+    }
+
+    10 = PAGEVIEW
+    10 {
+        paths {
+            10 = EXT:mk7site/Resources/Private/
+        }
+        dataProcessing {
+            20 = menu
+            20 {
+                as = mainNav
+                levels = 2
+                expandAll = 1
+                includeSpacer = 0
+                titleField = nav_title // title
+            }
+            30 = menu
+            30 {
+                as = breadcrumb
+                special = rootline
+                special.range = 0|-1
+                includeNotInMenu = 1
+            }
+            40 = menu
+            40 {
+                as = footerNav
+                special = directory
+                special.value = {$kiosk.pages.footerNav}
+                includeNotInMenu = 1
+                if.isTrue = {$kiosk.pages.footerNav}
+            }
+        }
+    }
+}
+
+# --------------------------------------------------------------------
+# Content Blocks: gemeinsames Section-Layout + geteilte Partials
+# --------------------------------------------------------------------
+lib.contentBlock {
+    layoutRootPaths.100 = EXT:mk7site/Resources/Private/Layouts/
+    partialRootPaths.100 = EXT:mk7site/Resources/Private/Partials/
+    settings {
+        cols = {$kiosk.design.gridColumns}
+        kiosk {
+            pages.cases = {$kiosk.pages.cases}
+            pages.events = {$kiosk.pages.events}
+            pages.submit = {$kiosk.pages.submit}
+            ai.readAloud = {$kiosk.ai.readAloud}
+            ai.openIn = {$kiosk.ai.openIn}
+        }
+    }
+}
+
+# Termin-Seiten: Cache-Lebensdauer endet automatisch bei Anmeldeschluss/Beginn/Ende
+# (Mk7\Mk7site\EventListener\EventCacheLifetime)
+
+# --------------------------------------------------------------------
+# RTE-Ausgabe ohne fluid_styled_content: schlanke parseFunc
+# --------------------------------------------------------------------
+lib.parseFunc {
+    makelinks = 1
+    makelinks.http.keep = path
+    makelinks.http.extTarget = _blank
+    makelinks.mailto.keep = path
+    tags {
+        a = TEXT
+        a {
+            current = 1
+            typolink {
+                parameter.data = parameters:href
+                title.data = parameters:title
+                ATagParams.data = parameters:allParams
+                target.ifEmpty.data = parameters:target
+                extTarget.ifEmpty = _blank
+            }
+        }
+    }
+    allowTags = a, abbr, b, blockquote, br, caption, code, del, dfn, em, h2, h3, h4, h5, hr, i, ins, kbd, li, mark, ol, p, pre, q, s, samp, small, span, strong, sub, sup, table, tbody, td, tfoot, th, thead, tr, u, ul
+    denyTags = *
+    sword = <mark>|</mark>
+    constants = 1
+    nonTypoTagStdWrap.HTMLparser = 1
+    nonTypoTagStdWrap.HTMLparser {
+        keepNonMatchedTags = 1
+        htmlSpecialChars = 2
+    }
+}
+lib.parseFunc_RTE < lib.parseFunc
+lib.parseFunc_RTE {
+    externalBlocks = blockquote, ol, ul, table, pre, h2, h3, h4, h5, hr
+    externalBlocks {
+        blockquote.stripNL = 1
+        blockquote.callRecursive = 1
+        blockquote.callRecursive.tagStdWrap.HTML = 1
+        ol.stripNL = 1
+        ol.stdWrap.parseFunc = < lib.parseFunc
+        ul.stripNL = 1
+        ul.stdWrap.parseFunc = < lib.parseFunc
+        pre.stdWrap.parseFunc < lib.parseFunc
+        table.stripNL = 1
+        table.stdWrap.HTMLparser = 1
+        table.stdWrap.HTMLparser.keepNonMatchedTags = 1
+        table.stdWrap.HTMLparser.tags.table.fixAttrib.class.list = table
+        table.HTMLtableCells = 1
+        table.HTMLtableCells.default.stdWrap.parseFunc = < lib.parseFunc
+    }
+    nonTypoTagStdWrap.encapsLines {
+        encapsTagList = p,pre,h2,h3,h4,h5,hr
+        remapTag.DIV = P
+        nonWrappedTag = P
+        innerStdWrap_all.ifBlank = &nbsp;
+    }
+}
+
+# --------------------------------------------------------------------
+# Formulare (EXT:form) als Extbase-Plugin — eingebunden vom Content Block
+# "Formular" und auf Termin-Seiten:  <f:cObject typoscriptObjectPath="lib.form.Newsletter" />
+# --------------------------------------------------------------------
+lib.form {
+    CaseEinreichung = EXTBASEPLUGIN
+    CaseEinreichung {
+        extensionName = Form
+        pluginName = Formframework
+        settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/CaseEinreichung.form.yaml
+    }
+    TerminAnmeldung < .CaseEinreichung
+    TerminAnmeldung.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/TerminAnmeldung.form.yaml
+    Newsletter < .CaseEinreichung
+    Newsletter.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/Newsletter.form.yaml
+    Kontakt < .CaseEinreichung
+    Kontakt.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/Kontakt.form.yaml
+}

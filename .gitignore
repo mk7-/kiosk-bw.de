@@ -1,0 +1,39 @@
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Abhängigkeiten
+/vendor/
+/node_modules/
+
+# TYPO3 Laufzeit und generierte Dateien
+/public/*
+!/public/.htaccess
+/public/fileadmin/*
+!/public/fileadmin/.htaccess
+/var/
+
+# Lokale Konfiguration und Zugangsdaten
+/config/system/settings.php
+.env
+.env.*
+auth.json
+.claude/settings.local.json
+
+# DDEV
+.ddev/.gitignore
+.ddev/db_snapshots/
+.ddev/.env
+.ddev/config.*.local.yaml
+
+# Datenbank-Dumps, Logs, Backups
+*.sql
+*.sql.gz
+*.log
+*.bak
+
+# Interne Projektdoku
+/docs/

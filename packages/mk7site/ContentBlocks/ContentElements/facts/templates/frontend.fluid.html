@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<dl class="grid">
+		<f:for each="{data.facts}" as="fact">
+			<div>
+				<dt><span data-count="{fact.value}">{fact.value}</span></dt>
+				<dd><strong>{fact.caption}</strong><f:if condition="{fact.text}"><br>{fact.text}</f:if></dd>
+			</div>
+		</f:for>
+	</dl>
+</f:section>
+</html>

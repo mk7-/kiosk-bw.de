@@ -1,0 +1,65 @@
+@use '../mixins' as *;
+
+// Command Palette (⌘K): Suche, „Frag KI-OSK“, Sprache
+dialog.palette, dialog.shortcuts {
+  width: min(46rem, calc(100% - 1.5rem));
+  max-height: min(80vh, 46rem);
+  margin: 10vh auto auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+  &::backdrop { background: rgb(10 10 10 / 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  &[open] { display: flex; flex-direction: column; animation: pop 0.22s var(--ease); }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(-0.5rem) scale(0.985); } }
+
+dialog.palette {
+  .bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem 0.6rem 1.1rem; border-bottom: 1px solid var(--line); }
+  .bar > svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; flex: none; }
+  input { flex: 1; min-width: 0; border: 0; background: none; font-size: var(--step-1); padding: 0.6rem 0.25rem; outline: none; &::-webkit-search-cancel-button { display: none; } }
+  .bar .icon:last-child span[aria-hidden] { font: 500 var(--step--2) var(--font-mono); border: 1px solid var(--line); border-radius: 0.3rem; padding: 0.15rem 0.35rem; }
+
+  .answer {
+    padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--surface);
+    font-size: var(--step--1); line-height: 1.55; max-height: 40vh; overflow-y: auto;
+    .label { margin-bottom: 0.5rem; }
+    p + p { margin-top: 0.6em; }
+    sup a { font-family: var(--font-mono); text-decoration: none; padding: 0 0.15em; }
+    .sources { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    &.is-loading::after { content: ''; display: block; height: 2px; margin-top: 0.75rem; background: linear-gradient(90deg, transparent, var(--fg), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: load 1s infinite linear; }
+  }
+  .results { overflow-y: auto; padding: 0.4rem; flex: 1; }
+  .results li { border-radius: 0.55rem; }
+  .results a { display: grid; grid-template-columns: auto 1fr auto; gap: 0.2rem 0.75rem; align-items: baseline; padding: 0.7rem 0.8rem; text-decoration: none; }
+  .results .type { @include label; font-size: var(--step--2); color: var(--muted); grid-row: span 2; min-width: 4.5rem; }
+  .results strong { font-weight: 600; }
+  .results small { grid-column: 2; color: var(--muted); font-size: var(--step--1); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; mark { background: none; color: var(--fg); font-weight: 600; } }
+  .results .go { grid-row: span 2; font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted); opacity: 0; }
+  .results [aria-selected='true'] { background: var(--surface); .go { opacity: 1; } }
+  .results .group { @include label; font-size: var(--step--2); color: var(--muted); padding: 0.75rem 0.8rem 0.25rem; }
+  .hints { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.6rem 1rem; border-top: 1px solid var(--line); font-size: var(--step--2); color: var(--muted); kbd { margin-right: 0.15rem; } }
+}
+@keyframes load { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+
+dialog.shortcuts {
+  padding: 1.5rem;
+  h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+  dl { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
+}
+
+// Toast (Kopiert!, Sprachstatus …)
+.toast {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 9999;
+  translate: -50% 0;
+  background: var(--fg); color: var(--bg);
+  padding: 0.7rem 1.1rem; border-radius: 99px;
+  font-size: var(--step--1); font-weight: 500;
+  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.5);
+  animation: toast 0.3s var(--ease);
+}
+@keyframes toast { from { opacity: 0; translate: -50% 0.75rem; } }

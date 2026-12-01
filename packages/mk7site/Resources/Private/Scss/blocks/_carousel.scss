@@ -1,0 +1,55 @@
+@use '../mixins' as *;
+
+// section.carousel — Flickity: carousel | slider | fade
+main > section.carousel {
+  > .slides {
+    grid-column: content-start / full-end;
+    --per: 3;
+    margin: 0; padding: 0; list-style: none;
+    outline: none;
+    // Ohne JS: horizontal scrollbar mit Snap
+    display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory;
+    position: relative;
+    li { flex: 0 0 auto; width: calc((100% - var(--gap) * (var(--per) - 1)) / var(--per)); scroll-snap-align: start; }
+    &.flickity-enabled { display: block; overflow: visible; }
+    .flickity-slider > li { margin-right: var(--gap); }
+  }
+  &.mode-carousel > .slides li { width: calc((min(100%, var(--maxw)) - var(--gap) * (var(--per) - 1)) / var(--per)); }
+  &.mode-slider > .slides, &.mode-fade > .slides { grid-column: content; li { width: 100%; } }
+  &.w-full > .slides { grid-column: full; }
+  @include down(m) { &.mode-carousel > .slides li { width: 82%; } }
+
+  li { position: relative; }
+  // Flickity-Basis (statt flickity.css): Zellen absolut im Slider
+  .flickity-enabled { position: relative; }
+  .flickity-enabled:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  .flickity-viewport { position: relative; height: 100%; touch-action: pan-y; }
+  .flickity-slider { position: absolute; width: 100%; height: 100%; left: 0; }
+  .flickity-slider > li { position: absolute; left: 0; }
+  .flickity-enabled.is-draggable { user-select: none; }
+  .flickity-enabled.is-draggable .flickity-viewport { cursor: grab; }
+  .flickity-enabled.is-draggable .flickity-viewport.is-pointer-down { cursor: grabbing; }
+  .caption { padding-top: 0.9rem; max-width: 52ch; h3 { font-size: var(--step-1); } div { color: var(--muted); font-size: var(--step--1); margin-top: 0.3rem; } }
+  &.mode-slider .caption, &.mode-fade .caption { padding-top: 1.1rem; }
+
+  // Flickity-Bedienelemente — monochrom
+  .flickity-viewport { overflow: hidden; transition: height 0.3s; }
+  .flickity-button {
+    position: absolute; top: calc(50% - 2rem); z-index: 3;
+    width: 3.25rem; height: 3.25rem; border-radius: 99px;
+    background: var(--bg); color: var(--fg); border: 1px solid var(--line-strong);
+    display: grid; place-items: center;
+    svg { width: 40%; height: 40%; fill: currentColor; }
+    &:hover { background: var(--fg); color: var(--bg); }
+    &:disabled { opacity: 0.3; cursor: default; }
+    &.previous { left: 0.75rem; }
+    &.next { right: 0.75rem; }
+  }
+  &.mode-carousel .flickity-button.next { right: calc(var(--gutter) + 0.75rem); }
+  .flickity-page-dots { display: flex; gap: 0.5rem; justify-content: flex-start; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .flickity-page-dot { width: 2rem; height: 3px; border-radius: 0; background: var(--line-strong); opacity: 0.4; font-size: 0; transition: opacity 0.2s, width 0.3s var(--ease); &.is-selected { opacity: 1; width: 3.5rem; background: var(--fg); } }
+  .counter { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+  // Fade
+  .flickity-enabled.is-fade .flickity-slider > * { pointer-events: none; z-index: 0; }
+  .flickity-enabled.is-fade .flickity-slider > .is-selected { pointer-events: auto; z-index: 1; }
+}

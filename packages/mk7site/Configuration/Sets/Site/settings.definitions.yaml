@@ -1,0 +1,307 @@
+categories:
+  kiosk:
+    label: 'KI-OSK BW'
+  kiosk.brand:
+    label: 'Marke & Texte'
+    parent: kiosk
+  kiosk.design:
+    label: 'Design, Raster & Bewegung'
+    parent: kiosk
+  kiosk.pages:
+    label: 'Seiten & Ordner'
+    parent: kiosk
+  kiosk.contact:
+    label: 'Kontakt, Footer & Förderung'
+    parent: kiosk
+  kiosk.mail:
+    label: 'E-Mail & Formulare'
+    parent: kiosk
+  kiosk.newsletter:
+    label: 'Newsletter'
+    parent: kiosk
+  kiosk.ai:
+    label: 'KI-Suche, Voice & Agenten'
+    parent: kiosk
+  kiosk.analytics:
+    label: 'Web-Analyse (Matomo)'
+    parent: kiosk
+
+settings:
+  # ------------------------------------------------------------------ Marke
+  kiosk.brand.name:
+    label: 'Projektname'
+    type: string
+    default: 'KI-OSK BW'
+    category: kiosk.brand
+  kiosk.brand.claim:
+    label: 'Claim'
+    type: string
+    default: 'KI um die Ecke'
+    category: kiosk.brand
+  kiosk.brand.tagline:
+    label: 'Unterzeile'
+    type: string
+    default: 'Künstliche Intelligenz. Offen. Sichtbar. Konkret.'
+    category: kiosk.brand
+  kiosk.brand.description:
+    label: 'Kurzbeschreibung (Meta-Description-Fallback, llms.txt, JSON-LD)'
+    type: text
+    default: 'KI-OSK BW macht dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs sichtbar und nachnutzbar – als offene, strukturierte Use Cases, mit Tour durch die Regionen und Transfer-Workshops.'
+    category: kiosk.brand
+  kiosk.brand.logoSvg:
+    label: 'Logo als SVG-Code (optional)'
+    description: 'Roh-SVG einfügen. Leer = typografische Wortmarke. Farben bitte als currentColor, dann funktioniert Dark Mode automatisch.'
+    type: text
+    default: ''
+    category: kiosk.brand
+  kiosk.brand.organization:
+    label: 'Träger / Herausgeber'
+    type: string
+    default: 'structureffect'
+    category: kiosk.brand
+
+  # ------------------------------------------------------------------ Design
+  kiosk.design.gridColumns:
+    label: 'Raster: Anzahl Spalten (12–24)'
+    description: 'Wirkt sofort auf alle Content Blocks. Start/Ende-Werte außerhalb des Rasters werden begrenzt.'
+    type: int
+    default: 12
+    category: kiosk.design
+  kiosk.design.maxWidth:
+    label: 'Raster: maximale Inhaltsbreite (CSS)'
+    type: string
+    default: '90rem'
+    category: kiosk.design
+  kiosk.design.gap:
+    label: 'Raster: Spaltenabstand (CSS)'
+    type: string
+    default: 'clamp(0.75rem, 1.6vw, 1.5rem)'
+    category: kiosk.design
+  kiosk.design.gutter:
+    label: 'Raster: Seitenrand (CSS)'
+    type: string
+    default: 'clamp(1rem, 4vw, 3.5rem)'
+    category: kiosk.design
+  kiosk.design.accent:
+    label: 'Akzentfarbe'
+    description: 'Monochrom-CI: Standard ist Schwarz. Wird für Fokus, Marker und Akzentflächen genutzt.'
+    type: color
+    default: '#111111'
+    category: kiosk.design
+  kiosk.design.theme:
+    label: 'Standard-Farbschema'
+    type: string
+    default: 'auto'
+    enum:
+      auto: 'Automatisch (System)'
+      light: 'Hell'
+      dark: 'Dunkel'
+    category: kiosk.design
+  kiosk.design.smoothScroll:
+    label: 'Soft-Scrolling (Locomotive Scroll v5)'
+    type: bool
+    default: true
+    category: kiosk.design
+  kiosk.design.scrollLerp:
+    label: 'Soft-Scrolling: Trägheit (0.05 = sehr weich, 0.2 = direkt)'
+    type: number
+    default: 0.12
+    category: kiosk.design
+  kiosk.design.parallax:
+    label: 'Parallax-Effekte erlauben'
+    type: bool
+    default: true
+    category: kiosk.design
+  kiosk.design.reveal:
+    label: 'Einblend-Animationen erlauben'
+    type: bool
+    default: true
+    category: kiosk.design
+  kiosk.design.gridOverlay:
+    label: 'Raster-Overlay per Taste „G“ (für Redaktion & Design-Abnahme)'
+    type: bool
+    default: true
+    category: kiosk.design
+
+  # ------------------------------------------------------------------ Seiten
+  kiosk.pages.cases:
+    label: 'Seite: Use-Case-Übersicht'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.events:
+    label: 'Seite: Termine'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.submit:
+    label: 'Seite: Case einreichen'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.newsletter:
+    label: 'Seite: Newsletter'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.contact:
+    label: 'Seite: Kontakt'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.imprint:
+    label: 'Seite: Impressum'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.privacy:
+    label: 'Seite: Datenschutz'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.footerNav:
+    label: 'Ordner: Footer-Navigation (Unterseiten)'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.submissionStorage:
+    label: 'Ordner: Speicherort Case-Einreichungen'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.newsletterStorage:
+    label: 'Ordner: Speicherort Newsletter-Anmeldungen'
+    type: int
+    default: 0
+    category: kiosk.pages
+
+  # ------------------------------------------------------------------ Kontakt
+  kiosk.contact.email:
+    label: 'Kontakt-E-Mail'
+    type: string
+    default: 'kontakt@kiosk-bw.de'
+    category: kiosk.contact
+  kiosk.contact.phone:
+    label: 'Telefon'
+    type: string
+    default: ''
+    category: kiosk.contact
+  kiosk.contact.address:
+    label: 'Adresse (Footer)'
+    type: text
+    default: "KI-OSK BW\nStuttgart"
+    category: kiosk.contact
+  kiosk.contact.funding:
+    label: 'Förderhinweis (Footer)'
+    type: text
+    default: 'Gefördert durch das Ministerium für Wirtschaft, Arbeit und Tourismus Baden-Württemberg.'
+    category: kiosk.contact
+  kiosk.contact.social:
+    label: 'Social-Media-Links (eine URL pro Zeile)'
+    type: text
+    default: ''
+    category: kiosk.contact
+
+  # ------------------------------------------------------------------ Mail
+  kiosk.mail.fromEmail:
+    label: 'Absender-Adresse'
+    type: string
+    default: 'noreply@kiosk-bw.de'
+    category: kiosk.mail
+  kiosk.mail.fromName:
+    label: 'Absender-Name'
+    type: string
+    default: 'KI-OSK BW'
+    category: kiosk.mail
+  kiosk.mail.receiver:
+    label: 'Empfänger für Benachrichtigungen (Anmeldung, Einreichung, Kontakt)'
+    type: string
+    default: 'kontakt@kiosk-bw.de'
+    category: kiosk.mail
+
+  # ------------------------------------------------------------------ Newsletter
+  kiosk.newsletter.mode:
+    label: 'Betriebsart'
+    type: string
+    default: 'local'
+    enum:
+      local: 'Lokales Double-Opt-in (Export als CSV)'
+      forward: 'An Versandlösung weiterleiten (deren Double-Opt-in)'
+    category: kiosk.newsletter
+  kiosk.newsletter.endpoint:
+    label: 'Formular-Endpunkt der Versandlösung (POST-URL)'
+    description: 'z. B. Brevo, CleverReach, Rapidmail, Mailcoach, listmonk. Nur bei Betriebsart „weiterleiten“.'
+    type: string
+    default: ''
+    category: kiosk.newsletter
+  kiosk.newsletter.fieldEmail:
+    label: 'Feldname E-Mail beim Anbieter'
+    type: string
+    default: 'email'
+    category: kiosk.newsletter
+  kiosk.newsletter.fieldName:
+    label: 'Feldname Name beim Anbieter'
+    type: string
+    default: 'name'
+    category: kiosk.newsletter
+  kiosk.newsletter.extraFields:
+    label: 'Zusätzliche feste Felder (key=value, eine Zeile je Feld)'
+    type: text
+    default: ''
+    category: kiosk.newsletter
+
+  # ------------------------------------------------------------------ AI
+  kiosk.ai.ask:
+    label: '„Frag KI-OSK“ (KI-Antworten in der Suche) aktivieren'
+    description: 'Nutzt den in „AI Foundation“ (ns_t3af) eingerichteten Provider – EU-Anbieter oder lokales Ollama empfohlen. Ohne Provider: extraktive Antwort aus den Use Cases.'
+    type: bool
+    default: true
+    category: kiosk.ai
+  kiosk.ai.provider:
+    label: 'AI-Foundation-Provider (Identifier, leer = Standard)'
+    type: string
+    default: ''
+    category: kiosk.ai
+  kiosk.ai.maxTokens:
+    label: 'Maximale Antwortlänge (Tokens)'
+    type: int
+    default: 700
+    category: kiosk.ai
+  kiosk.ai.rateLimit:
+    label: 'Anfragen pro Besucher:in und Stunde'
+    type: int
+    default: 20
+    category: kiosk.ai
+  kiosk.ai.systemPrompt:
+    label: 'Systemanweisung für KI-Antworten'
+    type: text
+    default: 'Du bist der Assistent der Plattform KI-OSK BW. Antworte auf Deutsch, knapp, konkret und ausschließlich auf Basis der bereitgestellten Quellen. Nenne zu jeder Aussage die passende Quelle als [n]. Wenn die Quellen die Frage nicht beantworten, sage das offen und schlage passende Use Cases oder Termine vor.'
+    category: kiosk.ai
+  kiosk.ai.voice:
+    label: 'Sprachsuche & Sprachnavigation anbieten'
+    description: 'Nutzt die Spracherkennung des Browsers (Web Speech API). Hinweis: Manche Browser verarbeiten Audio beim Hersteller – Nutzende sehen vor dem ersten Start einen Hinweis.'
+    type: bool
+    default: true
+    category: kiosk.ai
+  kiosk.ai.readAloud:
+    label: 'Vorlesefunktion anbieten (lokal, Sprachsynthese des Geräts)'
+    type: bool
+    default: true
+    category: kiosk.ai
+  kiosk.ai.openIn:
+    label: '„In KI öffnen“-Links (ChatGPT, Claude, Mistral Le Chat, Perplexity)'
+    type: bool
+    default: true
+    category: kiosk.ai
+
+  # ------------------------------------------------------------------ Matomo
+  kiosk.matomo.url:
+    label: 'Matomo-URL (selbst gehostet, mit / am Ende)'
+    type: string
+    default: ''
+    category: kiosk.analytics
+  kiosk.matomo.siteId:
+    label: 'Matomo Site-ID'
+    type: int
+    default: 0
+    category: kiosk.analytics

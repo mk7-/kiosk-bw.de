@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+  Universelles Medium: Bild (WebP, srcset), SVG (inline-fähig), lokales Video (Poster, Player/Ambient),
+  YouTube/Vimeo (Click-to-Load, keine Drittanfrage vor dem Klick). Microdata ImageObject/VideoObject.
+  Argumente: file, sizes, ratio (z. B. 16/9), parallax, class, eager, caption (bool), tag (figure|div)
+</f:comment>
+<f:variable name="sizes" value="{sizes -> mk7:or(alternative: '(min-width: 90rem) 1440px, 100vw')}" />
+<f:variable name="embed" value="{mk7:embed(file: file)}" />
+<f:variable name="isVideo" value="{f:if(condition: '{file.type} == 4', then: 1, else: 0)}" />
+<figure class="media{f:if(condition: class, then: ' {class}')}{f:if(condition: ratio, then: ' ratio')}"{f:if(condition: ratio, then: ' style="--ratio: {ratio}"')}{f:if(condition: parallax, then: ' data-scroll data-scroll-speed="{parallax}"')} itemscope itemtype="https://schema.org/{f:if(condition: isVideo, then: 'VideoObject', else: 'ImageObject')}">
+	<f:if condition="{embed}">
+		<f:then>
+			<f:variable name="poster" value="{mk7:poster(file: file)}" />
+			<button type="button" class="embed" data-embed="{embed.src}" aria-label="Video abspielen: {file.title -> mk7:or(alternative: embed.provider)} (lädt Inhalte von {embed.provider})">
+				<f:if condition="{poster}">
+					<f:then><f:image image="{poster}" srcset="{f:image.srcset(image: poster, srcset: '480w, 960w, 1440w')}" sizes="{sizes}" alt="" loading="{f:if(condition: eager, then: 'eager', else: 'lazy')}" decoding="async" maxWidth="1440" itemprop="thumbnailUrl" /></f:then>
+					<f:else><span class="embed-fallback" aria-hidden="true">{embed.provider}</span></f:else>
+				</f:if>
+				<span class="play" aria-hidden="true"></span>
+				<small class="embed-note">Beim Abspielen werden Daten an {embed.provider} übertragen.</small>
+			</button>
+			<meta itemprop="embedUrl" content="{embed.src}" />
+			<meta itemprop="name" content="{file.title -> mk7:or(alternative: file.alternative) -> mk7:or(alternative: 'Video')}" />
+			<meta itemprop="uploadDate" content="{file.originalFile.creationTime -> f:format.date(format: 'c')}" />
+		</f:then>
+		<f:else if="{isVideo}">
+			<f:variable name="poster" value="{mk7:poster(file: file)}" />
+			<f:variable name="posterUrl" value="{f:if(condition: poster, then: '{f:uri.image(image: poster, maxWidth: 1920)}')}" />
+			<f:if condition="{file.properties.tx_mk7site_video_mode} == 'ambient'">
+				<f:then>
+					<video src="{file.publicUrl}" poster="{posterUrl}" muted loop playsinline preload="none" data-ambient aria-hidden="true"></video>
+				</f:then>
+				<f:else>
+					<video src="{file.publicUrl}" poster="{posterUrl}" controls playsinline preload="{f:if(condition: posterUrl, then: 'none', else: 'metadata')}" itemprop="contentUrl"></video>
+				</f:else>
+			</f:if>
+			<meta itemprop="name" content="{file.title -> mk7:or(alternative: file.alternative) -> mk7:or(alternative: file.name)}" />
+			<meta itemprop="uploadDate" content="{file.originalFile.creationTime -> f:format.date(format: 'c')}" />
+			<f:if condition="{posterUrl}"><meta itemprop="thumbnailUrl" content="{posterUrl}" /></f:if>
+		</f:else>
+		<f:else if="{file.extension} == 'svg'">
+			<img src="{file.publicUrl}" alt="{file.alternative}" loading="lazy" decoding="async" itemprop="contentUrl"{f:if(condition: file.properties.width, then: ' width="{file.properties.width}" height="{file.properties.height}"')}>
+		</f:else>
+		<f:else>
+			<f:image image="{file}" srcset="{f:image.srcset(image: file, srcset: '480w, 768w, 1024w, 1440w, 1920w, 2560w')}" sizes="{sizes}" alt="{file.alternative}" title="{file.title}" maxWidth="1920" loading="{f:if(condition: eager, then: 'eager', else: 'lazy')}" fetchpriority="{f:if(condition: eager, then: 'high', else: 'auto')}" decoding="async" itemprop="contentUrl" />
+		</f:else>
+	</f:if>
+	<f:if condition="{caption} && {file.description}">
+		<figcaption itemprop="caption">{file.description}</figcaption>
+	</f:if>
+</figure>
+</html>

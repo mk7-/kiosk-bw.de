@@ -1,0 +1,44 @@
+// Universelles Medium (Partial Media): Bild, SVG, Video, YouTube/Vimeo click-to-load
+figure.media {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--surface);
+  img, video, svg { width: 100%; }
+  &.ratio { aspect-ratio: var(--ratio, 16/9); }
+  &.ratio > :is(img, video, .embed, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption {
+    font-size: var(--step--1); color: var(--muted);
+    padding-top: 0.6rem; background: var(--bg);
+  }
+  &.ratio:has(figcaption) { aspect-ratio: auto; > :is(img, video, .embed) { position: static; aspect-ratio: var(--ratio); } }
+  &.zoom img { cursor: zoom-in; }
+}
+
+.embed {
+  position: relative; display: grid; place-items: center;
+  width: 100%; aspect-ratio: 16/9; color: #fff;
+  background: #111;
+  img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s; }
+  .play {
+    position: relative; width: 5rem; height: 5rem; border-radius: 99px;
+    background: rgb(255 255 255 / 0.92);
+    &::after { content: ''; position: absolute; left: 54%; top: 50%; translate: -50% -50%; border: 0.85rem solid transparent; border-left: 1.35rem solid #111; border-right: 0; }
+    transition: transform 0.3s var(--ease);
+  }
+  .embed-note { position: absolute; left: 1rem; bottom: 0.75rem; font-size: var(--step--2); opacity: 0.85; }
+  .embed-fallback { font: 600 var(--step-3) / 1 var(--font-sans); opacity: 0.25; }
+  &:hover { img { opacity: 1; } .play { transform: scale(1.06); } }
+}
+iframe.embedded { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
+
+// Lightbox (natives <dialog>)
+dialog.lightbox {
+  max-width: 100vw; max-height: 100vh; width: 100%; height: 100%;
+  border: 0; padding: var(--gutter); background: rgb(0 0 0 / 0.92);
+  display: grid; place-items: center;
+  img { max-height: calc(100vh - 2 * var(--gutter)); width: auto; object-fit: contain; }
+  &::backdrop { background: transparent; }
+  &:not([open]) { display: none; }
+  button { position: fixed; top: 1rem; right: 1rem; color: #fff; font-size: 2rem; width: 3rem; height: 3rem; }
+}

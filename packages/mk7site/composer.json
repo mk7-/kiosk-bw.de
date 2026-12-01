@@ -1,0 +1,27 @@
+{
+    "name": "mk7/mk7site",
+    "description": "MK7 Sitepackage für KI-OSK BW (kiosk-bw.de) — TYPO3 v14",
+    "license": "GPL-2.0-or-later",
+    "type": "typo3-cms-extension",
+    "authors": [
+        { "name": "MK7 · Mario Kober", "role": "Developer" }
+    ],
+    "require": {
+        "php": "^8.5",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-form": "^14.3",
+        "typo3/cms-seo": "^14.3",
+        "friendsoftypo3/content-blocks": "^2.4",
+        "league/html-to-markdown": "^5.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mk7\\Mk7site\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "mk7site"
+        }
+    }
+}

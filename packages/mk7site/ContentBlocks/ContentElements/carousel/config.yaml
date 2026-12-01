@@ -1,0 +1,103 @@
+name: mk7/carousel
+title: 'Carousel / Slider'
+description: 'Flickity: Carousel (mehrere sichtbar), Slider (einer) oder Überblenden. Anzahl, Pfeile, Punkte, Autoplay einstellbar. Bilder und Videos.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: slides
+    type: Collection
+    label: 'Slides'
+    labelField: title
+    minitems: 1
+    appearance:
+      collapseAll: true
+      useSortable: true
+    fields:
+      - identifier: media
+        type: File
+        label: 'Bild oder Video'
+        maxitems: 1
+        allowed: common-image-types,common-media-types
+      - identifier: title
+        type: Text
+        label: 'Titel'
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Text'
+      - identifier: link
+        type: Link
+        label: 'Link'
+  - identifier: tab_slider
+    type: Tab
+    label: 'Slider-Optionen'
+  - identifier: palette_slider
+    type: Palette
+    label: 'Verhalten'
+    fields:
+      - identifier: slider_mode
+        type: SelectText
+        label: 'Modus'
+        default: carousel
+        items:
+          - { label: 'Carousel – mehrere Slides sichtbar', value: carousel }
+          - { label: 'Slider – ein Slide, schiebend', value: slider }
+          - { label: 'Fade – ein Slide, überblendend', value: fade }
+      - identifier: per_view
+        type: SelectText
+        label: 'Sichtbare Slides (Carousel, Desktop)'
+        default: '3'
+        items:
+          - { label: '1', value: '1' }
+          - { label: '1,5 (angeschnitten)', value: '1.5' }
+          - { label: '2', value: '2' }
+          - { label: '2,5', value: '2.5' }
+          - { label: '3', value: '3' }
+          - { label: '4', value: '4' }
+          - { label: '5', value: '5' }
+      - identifier: autoplay
+        type: SelectText
+        label: 'Autoplay'
+        default: '0'
+        items:
+          - { label: 'Aus', value: '0' }
+          - { label: '3 Sekunden', value: '3000' }
+          - { label: '5 Sekunden', value: '5000' }
+          - { label: '8 Sekunden', value: '8000' }
+      - type: Linebreak
+      - identifier: nav
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Pfeil-Navigation'
+      - identifier: dots
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Punkte'
+      - identifier: wrap
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Endlos'
+      - identifier: counter
+        type: Checkbox
+        renderType: checkboxToggle
+        label: 'Zähler „03 / 12“'
+      - type: Linebreak
+      - identifier: slide_ratio
+        type: SelectText
+        label: 'Bildformat'
+        default: '4/3'
+        items:
+          - { label: '1:1', value: '1/1' }
+          - { label: '4:5 (hoch)', value: '4/5' }
+          - { label: '4:3', value: '4/3' }
+          - { label: '3:2', value: '3/2' }
+          - { label: '16:9', value: '16/9' }
+          - { label: '21:9', value: '21/9' }

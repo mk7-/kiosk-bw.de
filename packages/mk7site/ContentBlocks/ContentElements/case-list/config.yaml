@@ -1,0 +1,63 @@
+name: mk7/case-list
+typeName: mk7_case_list
+title: 'Use Cases: Liste, Filter & Karte'
+description: 'Alle Use Cases automatisch – mit Filter (Anwendungstyp, Teilmarkt, Region, Freitext) und gekoppelter Baden-Württemberg-Karte. Filter sind als URL teilbar.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Einleitung'
+    enableRichtext: true
+  - identifier: palette_caselist
+    type: Palette
+    label: 'Funktionen'
+    fields:
+      - identifier: show_filter
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Filter anzeigen'
+      - identifier: show_map
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Karte anzeigen (an Filter gekoppelt)'
+      - identifier: map_events
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Tour-Stationen in der Karte'
+      - type: Linebreak
+      - identifier: view
+        type: SelectText
+        label: 'Darstellung'
+        default: grid
+        items:
+          - { label: 'Kacheln', value: grid }
+          - { label: 'Liste (kompakt)', value: list }
+      - identifier: preset
+        type: SelectText
+        label: 'Vorfilter Anwendungstyp'
+        default: ''
+        items:
+          - { label: '— alle —', value: '' }
+          - { label: 'Generative Produktion', value: generativ }
+          - { label: 'Prozess- und Workflow-KI', value: workflow }
+          - { label: 'Eigene Werkzeuge', value: werkzeuge }
+          - { label: 'Agentische Systeme', value: agentisch }
+      - identifier: max_items
+        type: SelectText
+        label: 'Anzahl'
+        default: '0'
+        items:
+          - { label: 'Alle', value: '0' }
+          - { label: '3', value: '3' }
+          - { label: '6', value: '6' }
+          - { label: '9', value: '9' }
+          - { label: '12', value: '12' }

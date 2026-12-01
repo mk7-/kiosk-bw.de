@@ -1,0 +1,54 @@
+# Verortung — geteilt von Use Case und Event (gleiche Spalten in pages)
+identifier: mk7/geo
+fields:
+  - identifier: tab_geo
+    type: Tab
+    label: 'Ort & Karte'
+  - identifier: mk7_place
+    prefixField: false
+    type: Text
+    label: 'Ort (Anzeige)'
+    description: 'z. B. „Stuttgart, Wizemann“'
+  - identifier: mk7_address
+    prefixField: false
+    type: Textarea
+    rows: 2
+    label: 'Adresse'
+  - identifier: mk7_region
+    prefixField: false
+    type: SelectText
+    label: 'Region (Regionalverband BW)'
+    default: ''
+    items:
+      - { label: '— bitte wählen —', value: '' }
+      - { label: 'Stuttgart', value: stuttgart }
+      - { label: 'Heilbronn-Franken', value: heilbronn-franken }
+      - { label: 'Ostwürttemberg', value: ostwuerttemberg }
+      - { label: 'Mittlerer Oberrhein', value: mittlerer-oberrhein }
+      - { label: 'Rhein-Neckar', value: rhein-neckar }
+      - { label: 'Nordschwarzwald', value: nordschwarzwald }
+      - { label: 'Südlicher Oberrhein', value: suedlicher-oberrhein }
+      - { label: 'Schwarzwald-Baar-Heuberg', value: schwarzwald-baar-heuberg }
+      - { label: 'Hochrhein-Bodensee', value: hochrhein-bodensee }
+      - { label: 'Neckar-Alb', value: neckar-alb }
+      - { label: 'Donau-Iller', value: donau-iller }
+      - { label: 'Bodensee-Oberschwaben', value: bodensee-oberschwaben }
+  - identifier: palette_geo
+    type: Palette
+    label: 'Koordinaten (für die BW-Karte)'
+    description: 'Dezimalgrad, z. B. 48.7758 / 9.1829. Tipp: In einer Kartenanwendung Rechtsklick → Koordinaten kopieren.'
+    fields:
+      - identifier: mk7_lat
+        prefixField: false
+        type: Text
+        size: 12
+        max: 12
+        label: 'Breitengrad (lat)'
+        placeholder: '48.7758'
+      - identifier: mk7_lng
+        prefixField: false
+        type: Text
+        size: 12
+        max: 12
+        label: 'Längengrad (lng)'
+        placeholder: '9.1829'

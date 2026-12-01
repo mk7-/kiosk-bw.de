@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:if condition="{data.assets.0}">
+		<f:render partial="Media" arguments="{file: data.assets.0, ratio: data.ratio, parallax: data.mk7_parallax, caption: data.caption, sizes: '(min-width: 64rem) 50vw, 100vw'}" />
+	</f:if>
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<f:render partial="Links" arguments="{data: data}" />
+</f:section>
+</html>

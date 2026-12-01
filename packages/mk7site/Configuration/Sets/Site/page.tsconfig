@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------
+# Seitenlayout: eine Inhaltsspalte "main" — Rest regeln die Content Blocks
+# ---------------------------------------------------------------------
+mod.web_layout.BackendLayouts {
+    default {
+        title = Standard (eine Spalte)
+        icon = EXT:mk7site/Resources/Public/Icons/layout-default.svg
+        config.backend_layout {
+            colCount = 1
+            rowCount = 1
+            rows.1.columns.1 {
+                name = Inhalt
+                colPos = 0
+                identifier = main
+            }
+        }
+    }
+}
+
+# Neue Seiten: Standardlayout automatisch
+TCAdefaults.pages.backend_layout = pagets__default
+TCAdefaults.pages.backend_layout_next_level = pagets__default
+
+# Inhaltselemente: nur KI-OSK-Bausteine anbieten (Gruppe "mk7")
+mod.wizards.newContentElement.wizardItems {
+    default.show =
+    forms.show =
+    plugins.show =
+    special.show =
+    menu.show =
+}
+TCEFORM.tt_content.CType.removeItems = header,text,textpic,image,textmedia,bullets,table,uploads,menu_abstract,menu_categorized_content,menu_categorized_pages,menu_pages,menu_subpages,menu_recently_updated,menu_related_pages,menu_section,menu_section_pages,menu_sitemap,menu_sitemap_pages,div,html,shortcut,list,form_formframework
+
+# Überschriften-Ebenen für Content Blocks
+TCEFORM.tt_content.header_layout {
+    altLabels {
+        0 = Standard (h2)
+        1 = H1 (nur einmal pro Seite)
+        2 = H2
+        3 = H3
+        4 = H4
+        5 = H5
+        100 = Ausgeblendet
+    }
+}
+
+# Seiteneigenschaften entschlacken
+TCEFORM.pages {
+    layout.disabled = 1
+    newUntil.disabled = 1
+    lastUpdated.disabled = 0
+    author.disabled = 1
+    author_email.disabled = 1
+}
+
+# Listenmodul: Anmeldungen als CSV/JSON exportierbar, sinnvolle Spalten
+mod.web_list {
+    table.tx_mk7site_registration.displayFields = first_name,last_name,email,organisation,source,crdate
+    table.tx_mk7site_submission.displayFields = title,name,email,status,source,crdate
+    table.tx_mk7site_newsletter.displayFields = email,name,confirmed,forwarded,crdate
+    displayColumnSelector = 1
+    noExportRecordsLinks = 0
+}
+
+# RTE
+RTE.default.preset = default

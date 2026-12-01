@@ -1,0 +1,24 @@
+name: mk7/form
+title: 'Formular'
+description: 'Bindet ein Formular ein: Case einreichen (QR-Code, mobil), Newsletter, Kontakt – oder die Anmeldung auf Termin-Seiten.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text über dem Formular'
+    enableRichtext: true
+  - identifier: form_id
+    type: SelectText
+    label: 'Formular'
+    default: CaseEinreichung
+    items:
+      - { label: 'Case einreichen', value: CaseEinreichung }
+      - { label: 'Newsletter (Double-Opt-in)', value: Newsletter }
+      - { label: 'Kontakt', value: Kontakt }
+      - { label: 'Termin-Anmeldung (nur auf Termin-Seiten sinnvoll)', value: TerminAnmeldung }

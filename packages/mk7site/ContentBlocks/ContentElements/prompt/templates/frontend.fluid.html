@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<f:render partial="Prompt" arguments="{code: data.code, lang: data.code_lang, id: 'p{data.uid}', title: data.header}" />
+</f:section>
+</html>

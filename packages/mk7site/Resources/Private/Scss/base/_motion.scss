@@ -1,0 +1,39 @@
+@use '../mixins' as *;
+
+// Einblenden beim Scrollen (Locomotive setzt .is-inview). Ohne JS/bei reduzierter
+// Bewegung bleibt alles sichtbar.
+@media (prefers-reduced-motion: no-preference) {
+html.js[data-reveal='1'] {
+  .reveal-fade:not(.is-inview) > *,
+  .reveal-rise:not(.is-inview) > * {
+    opacity: 0;
+  }
+  .reveal-rise:not(.is-inview) > * { transform: translate3d(0, 2.25rem, 0); }
+  .reveal-fade > *, .reveal-rise > * {
+    transition: opacity calc(var(--dur) * 1.4) var(--ease), transform calc(var(--dur) * 1.6) var(--ease);
+  }
+  @for $i from 2 through 6 {
+    .reveal-rise > :nth-child(#{$i}), .reveal-fade > :nth-child(#{$i}) { transition-delay: #{($i - 1) * 70}ms; }
+  }
+}
+}
+
+// Parallax: Locomotive steuert transform; Medien bekommen Reserve, damit keine Kanten sichtbar werden
+[data-scroll-speed] { will-change: transform; }
+figure.media[data-scroll-speed] { overflow: clip; }
+
+// Locomotive / Lenis Basis
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-scroll-speed] { transform: none !important; }
+}

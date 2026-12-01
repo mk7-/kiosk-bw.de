@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:variable name="count" value="{data.assets -> f:count()}" />
+	<f:variable name="sizes" value="{f:if(condition: '{count} > 1', then: '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw', else: '100vw')}" />
+	<f:for each="{data.assets}" as="file">
+		<f:render partial="Media" arguments="{file: file, ratio: data.media_ratio, caption: data.media_caption, sizes: sizes, parallax: '{f:if(condition: \'{count} == 1\', then: data.mk7_parallax)}', class: '{f:if(condition: \'{data.lightbox} && {file.type} == 2\', then: \'zoom\')}'}" />
+	</f:for>
+</f:section>
+</html>

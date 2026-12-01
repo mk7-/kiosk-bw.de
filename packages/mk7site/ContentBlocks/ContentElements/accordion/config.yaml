@@ -1,0 +1,54 @@
+name: mk7/accordion
+title: 'Akkordeon / FAQ'
+description: 'Aufklappbare Einträge (natives <details>, ohne JS lauffähig). Optional als FAQ mit strukturierten Daten für Suchmaschinen und KI.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Einleitung'
+    enableRichtext: true
+  - identifier: faq
+    type: Collection
+    label: 'Einträge'
+    labelField: title
+    minitems: 1
+    appearance:
+      collapseAll: true
+      useSortable: true
+    fields:
+      - identifier: title
+        type: Text
+        label: 'Frage / Titel'
+        required: true
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Antwort / Inhalt'
+      - identifier: media
+        type: File
+        label: 'Bild/Video (optional)'
+        maxitems: 1
+        allowed: common-image-types,common-media-types
+      - identifier: open
+        type: Checkbox
+        renderType: checkboxToggle
+        label: 'Anfangs geöffnet'
+  - identifier: palette_acc
+    type: Palette
+    label: 'Optionen'
+    fields:
+      - identifier: is_faq
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Als FAQ auszeichnen (schema.org FAQPage)'
+      - identifier: exclusive
+        type: Checkbox
+        renderType: checkboxToggle
+        label: 'Immer nur einen Eintrag offen'

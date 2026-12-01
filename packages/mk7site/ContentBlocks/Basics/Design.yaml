@@ -1,0 +1,166 @@
+# ---------------------------------------------------------------------------
+# mk7/design — gemeinsames Gestaltungs-Set für ALLE Content Blocks
+# Felder ohne Prefix → genau eine DB-Spalte je Feld, geteilt von allen CBs.
+# Ausgabe: Layouts/Section.fluid.html → <section class="{cb} …" style="--cs…">
+# ---------------------------------------------------------------------------
+identifier: mk7/design
+fields:
+  - identifier: tab_design
+    type: Tab
+    label: 'Gestaltung'
+  - identifier: palette_design_grid
+    type: Palette
+    label: 'Raster & Breite'
+    description: 'Das Raster (12–24 Spalten) wird zentral in den Site-Settings festgelegt. Start/Ende beziehen sich auf diese Spalten; Werte außerhalb werden automatisch begrenzt.'
+    fields:
+      - identifier: mk7_width
+        prefixField: false
+        type: SelectText
+        label: 'Breite'
+        default: limited
+        items:
+          - { label: 'Begrenzt (Inhaltsraster)', value: limited }
+          - { label: 'Weit (Raster + Rand)', value: wide }
+          - { label: 'Vollflächig (randlos)', value: full }
+      - identifier: mk7_layout
+        prefixField: false
+        type: SelectText
+        label: 'Anordnung'
+        default: grid
+        items:
+          - { label: 'CSS-Grid (Start/Ende)', value: grid }
+          - { label: 'Flex (Zeile, umbrechend)', value: flex }
+      - type: Linebreak
+      - identifier: mk7_col_start
+        prefixField: false
+        type: SelectNumber
+        label: 'Spalte Start'
+        default: 0
+        items:
+          - { label: 'Automatisch', value: 0 }
+          - { label: '1', value: 1 }
+          - { label: '2', value: 2 }
+          - { label: '3', value: 3 }
+          - { label: '4', value: 4 }
+          - { label: '5', value: 5 }
+          - { label: '6', value: 6 }
+          - { label: '7', value: 7 }
+          - { label: '8', value: 8 }
+          - { label: '9', value: 9 }
+          - { label: '10', value: 10 }
+          - { label: '11', value: 11 }
+          - { label: '12', value: 12 }
+          - { label: '13', value: 13 }
+          - { label: '14', value: 14 }
+          - { label: '15', value: 15 }
+          - { label: '16', value: 16 }
+          - { label: '17', value: 17 }
+          - { label: '18', value: 18 }
+          - { label: '19', value: 19 }
+          - { label: '20', value: 20 }
+          - { label: '21', value: 21 }
+          - { label: '22', value: 22 }
+          - { label: '23', value: 23 }
+      - identifier: mk7_col_end
+        prefixField: false
+        type: SelectNumber
+        label: 'Spalte Ende (inklusive)'
+        default: 0
+        items:
+          - { label: 'Automatisch (bis Rasterende)', value: 0 }
+          - { label: '2', value: 2 }
+          - { label: '3', value: 3 }
+          - { label: '4', value: 4 }
+          - { label: '5', value: 5 }
+          - { label: '6', value: 6 }
+          - { label: '7', value: 7 }
+          - { label: '8', value: 8 }
+          - { label: '9', value: 9 }
+          - { label: '10', value: 10 }
+          - { label: '11', value: 11 }
+          - { label: '12', value: 12 }
+          - { label: '13', value: 13 }
+          - { label: '14', value: 14 }
+          - { label: '15', value: 15 }
+          - { label: '16', value: 16 }
+          - { label: '17', value: 17 }
+          - { label: '18', value: 18 }
+          - { label: '19', value: 19 }
+          - { label: '20', value: 20 }
+          - { label: '21', value: 21 }
+          - { label: '22', value: 22 }
+          - { label: '23', value: 23 }
+          - { label: '24', value: 24 }
+  - identifier: palette_design_space
+    type: Palette
+    label: 'Abstände'
+    fields:
+      - identifier: mk7_pt
+        prefixField: false
+        type: SelectText
+        label: 'Innenabstand oben'
+        default: m
+        items: &spaceItems
+          - { label: 'Keiner', value: '0' }
+          - { label: 'XS', value: xs }
+          - { label: 'S', value: s }
+          - { label: 'M', value: m }
+          - { label: 'L', value: l }
+          - { label: 'XL', value: xl }
+      - identifier: mk7_pb
+        prefixField: false
+        type: SelectText
+        label: 'Innenabstand unten'
+        default: m
+        items: *spaceItems
+      - identifier: mk7_minh
+        prefixField: false
+        type: SelectText
+        label: 'Mindesthöhe'
+        default: ''
+        items:
+          - { label: 'Keine', value: '' }
+          - { label: '50 % Viewport', value: half }
+          - { label: '100 % Viewport', value: screen }
+  - identifier: palette_design_fx
+    type: Palette
+    label: 'Farbe & Bewegung'
+    fields:
+      - identifier: mk7_theme
+        prefixField: false
+        type: SelectText
+        label: 'Farbschema'
+        default: ''
+        items:
+          - { label: 'Seite (folgt Hell/Dunkel)', value: '' }
+          - { label: 'Gedämpft (Fläche)', value: muted }
+          - { label: 'Invertiert', value: invert }
+          - { label: 'Akzent', value: accent }
+      - identifier: mk7_parallax
+        prefixField: false
+        type: SelectText
+        label: 'Parallax (Medien)'
+        default: ''
+        items:
+          - { label: 'Aus', value: '' }
+          - { label: 'Dezent', value: '-0.08' }
+          - { label: 'Mittel', value: '-0.16' }
+          - { label: 'Gegenläufig', value: '0.1' }
+      - identifier: mk7_reveal
+        prefixField: false
+        type: SelectText
+        label: 'Einblenden beim Scrollen'
+        default: rise
+        items:
+          - { label: 'Aus', value: '' }
+          - { label: 'Weich einblenden', value: fade }
+          - { label: 'Aufsteigen', value: rise }
+      - identifier: mk7_hide
+        prefixField: false
+        type: SelectText
+        label: 'Sichtbarkeit'
+        default: ''
+        items:
+          - { label: 'Immer', value: '' }
+          - { label: 'Nicht auf Mobil', value: hide-mobile }
+          - { label: 'Nur auf Mobil', value: hide-desktop }

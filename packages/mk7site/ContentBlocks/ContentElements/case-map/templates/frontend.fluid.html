@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<figure class="map" data-map="{data.uid}"{f:if(condition: data.route, then: ' data-route')}>
+		<f:render partial="Map/Base" arguments="{uid: data.uid}" />
+		<figcaption>
+			<f:if condition="{data.layers} != 'events'"><span class="legend case">Use Case</span></f:if>
+			<f:if condition="{data.layers} != 'cases'"><span class="legend event">Tour-Station / Workshop</span></f:if>
+		</figcaption>
+		<script type="application/json" class="map-data">{mk7:mapData(cases: '{f:if(condition: \'{data.layers} != events\', then: 1, else: 0)}', events: '{f:if(condition: \'{data.layers} != cases\', then: 1, else: 0)}')}</script>
+	</figure>
+</f:section>
+</html>

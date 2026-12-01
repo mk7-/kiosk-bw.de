@@ -1,0 +1,10 @@
+@use '../mixins' as *;
+
+main > section.form {
+  @include up(l) {
+    &:not([style*='--cs']) {
+      > hgroup, > .text { grid-column: content-start / span #{cols(0.42)}; }
+      > form, > .lead, > div:last-child { grid-column: col #{line(0.5)} / content-end; grid-row: 1 / span 3; }
+    }
+  }
+}

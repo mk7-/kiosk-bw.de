@@ -1,0 +1,44 @@
+name: mk7/event-list
+typeName: mk7_event_list
+title: 'Termine'
+description: 'Tour-Stationen und Workshops automatisch aus den Termin-Seiten – mit Anmeldestatus und Kalender-Export.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: palette_events
+    type: Palette
+    label: 'Auswahl'
+    fields:
+      - identifier: when
+        type: SelectText
+        label: 'Zeitraum'
+        default: upcoming
+        items:
+          - { label: 'Kommende', value: upcoming }
+          - { label: 'Vergangene', value: past }
+          - { label: 'Alle', value: all }
+      - identifier: event_type
+        type: SelectText
+        label: 'Art'
+        default: ''
+        items:
+          - { label: 'Alle', value: '' }
+          - { label: 'Tour-Stationen', value: tour }
+          - { label: 'Workshops', value: workshop }
+          - { label: 'Vorträge', value: talk }
+      - identifier: event_limit
+        type: SelectText
+        label: 'Anzahl'
+        default: '0'
+        items:
+          - { label: 'Alle', value: '0' }
+          - { label: '3', value: '3' }
+          - { label: '4', value: '4' }
+          - { label: '6', value: '6' }
+  - identifier: mk7/cta
+    type: Basic

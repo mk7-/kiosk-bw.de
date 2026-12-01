@@ -1,0 +1,23 @@
+identifier: mk7/cta
+fields:
+  - identifier: palette_cta
+    type: Palette
+    label: 'Handlungsaufforderung (Buttons)'
+    fields:
+      - identifier: mk7_link
+        prefixField: false
+        type: Link
+        label: 'Link 1'
+      - identifier: mk7_link_label
+        prefixField: false
+        type: Text
+        label: 'Beschriftung 1'
+      - type: Linebreak
+      - identifier: mk7_link2
+        prefixField: false
+        type: Link
+        label: 'Link 2 (dezent)'
+      - identifier: mk7_link2_label
+        prefixField: false
+        type: Text
+        label: 'Beschriftung 2'

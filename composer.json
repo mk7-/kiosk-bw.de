@@ -1,0 +1,48 @@
+{
+    "name": "structureffect/kiosk-bw",
+    "description": "KI-OSK BW – Use-Case-Plattform kiosk-bw.de",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "repositories": [
+        { "type": "path", "url": "packages/*" }
+    ],
+    "require": {
+        "php": "^8.5",
+        "friendsoftypo3/content-blocks": "^2.4",
+        "league/html-to-markdown": "^5.1",
+        "mk7/mk7site": "@dev",
+        "netresearch/nr-passkeys-be": "^1.0",
+        "nitsan/ns-t3af": "^2.0",
+        "typo3/cms-backend": "^14",
+        "typo3/cms-belog": "^14",
+        "typo3/cms-beuser": "^14",
+        "typo3/cms-dashboard": "^14",
+        "typo3/cms-filelist": "^14",
+        "typo3/cms-filemetadata": "^14",
+        "typo3/cms-fluid": "^14",
+        "typo3/cms-fluid-styled-content": "^14",
+        "typo3/cms-form": "^14",
+        "typo3/cms-info": "^14",
+        "typo3/cms-install": "^14",
+        "typo3/cms-lowlevel": "^14",
+        "typo3/cms-recycler": "^14",
+        "typo3/cms-redirects": "^14",
+        "typo3/cms-reports": "^14",
+        "typo3/cms-rte-ckeditor": "^14",
+        "typo3/cms-scheduler": "^14",
+        "typo3/cms-seo": "^14",
+        "typo3/cms-setup": "^14",
+        "typo3/cms-tstemplate": "^14",
+        "typo3/cms-viewpage": "^14",
+        "typo3/minimal": "^14"
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

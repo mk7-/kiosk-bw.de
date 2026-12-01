@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Bis zu zwei Handlungsaufforderungen aus dem Basic "mk7/cta"</f:comment>
+<f:if condition="{data.mk7_link.url} || {data.mk7_link2.url}">
+	<p class="actions{f:if(condition: class, then: ' {class}')}">
+		<f:if condition="{data.mk7_link.url}"><f:link.typolink parameter="{data.mk7_link}" class="button">{data.mk7_link_label -> mk7:or(alternative: 'Mehr erfahren')}</f:link.typolink></f:if>
+		<f:if condition="{data.mk7_link2.url}"><f:link.typolink parameter="{data.mk7_link2}" class="button ghost">{data.mk7_link2_label -> mk7:or(alternative: 'Weiter')}</f:link.typolink></f:if>
+	</p>
+</f:if>
+</html>

@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+	<ul class="grid" role="list">
+		<f:for each="{data.cards}" as="card">
+			<li class="card" itemscope itemtype="https://schema.org/CreativeWork">
+				<f:if condition="{card.media.0}"><f:render partial="Media" arguments="{file: card.media.0, ratio: data.card_ratio, sizes: '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw'}" /></f:if>
+				<f:if condition="{card.label}"><p class="label">{card.label}</p></f:if>
+				<h3 itemprop="name">
+					<f:if condition="{card.link.url}">
+						<f:then><f:link.typolink parameter="{card.link}" class="stretched" additionalAttributes="{itemprop: 'url'}">{card.title}</f:link.typolink></f:then>
+						<f:else>{card.title}</f:else>
+					</f:if>
+				</h3>
+				<f:if condition="{card.text}"><p itemprop="description">{card.text -> f:format.nl2br()}</p></f:if>
+			</li>
+		</f:for>
+	</ul>
+</f:section>
+</html>

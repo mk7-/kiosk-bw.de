@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:asset.script identifier="flickity" src="EXT:mk7site/Resources/Public/Js/vendor/flickity.pkgd.min.js" defer="1" />
+	<f:if condition="{data.slider_mode} == 'fade'">
+		<f:asset.script identifier="flickity-fade" src="EXT:mk7site/Resources/Public/Js/vendor/flickity-fade.js" defer="1" />
+	</f:if>
+	<f:render partial="Head" arguments="{data: data}" />
+	<f:variable name="count" value="{data.slides -> f:count()}" />
+	<ol class="slides" style="--per: {f:if(condition: '{data.slider_mode} == carousel', then: data.per_view, else: 1)}; --ratio: {data.slide_ratio -> mk7:or(alternative: '4/3')}"
+		aria-roledescription="Karussell" aria-label="{data.header -> mk7:or(alternative: 'Bildergalerie')}"
+		data-carousel="{data.slider_mode -> mk7:or(alternative: 'carousel')}" data-autoplay="{data.autoplay -> mk7:or(alternative: 0)}" data-nav="{data.nav}" data-dots="{data.dots}" data-wrap="{data.wrap}" data-counter="{data.counter}"
+		itemscope itemtype="https://schema.org/ItemList">
+		<f:for each="{data.slides}" as="slide" iteration="i">
+			<li aria-roledescription="Slide" aria-label="{i.cycle} von {count}" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+				<meta itemprop="position" content="{i.cycle}" />
+				<f:if condition="{slide.media.0}">
+					<f:render partial="Media" arguments="{file: slide.media.0, ratio: data.slide_ratio, eager: i.isFirst, sizes: '(min-width: 64rem) {f:if(condition: \'{data.slider_mode} == carousel\', then: \'40vw\', else: \'90vw\')}, 90vw'}" />
+				</f:if>
+				<f:if condition="{slide.title} || {slide.text}">
+					<div class="caption">
+						<f:if condition="{slide.title}"><h3 itemprop="name"><f:if condition="{slide.link.url}"><f:then><f:link.typolink parameter="{slide.link}" additionalAttributes="{itemprop: 'url'}">{slide.title}</f:link.typolink></f:then><f:else>{slide.title}</f:else></f:if></h3></f:if>
+						<f:if condition="{slide.text}"><div itemprop="description"><f:format.html>{slide.text}</f:format.html></div></f:if>
+					</div>
+				</f:if>
+			</li>
+		</f:for>
+	</ol>
+</f:section>
+</html>

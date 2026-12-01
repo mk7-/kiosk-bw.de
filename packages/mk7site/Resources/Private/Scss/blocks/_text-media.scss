@@ -1,0 +1,38 @@
+@use '../mixins' as *;
+
+main > section.text-media {
+  --split: 0.5;
+  &.size-third { --split: 0.34; }
+  &.size-two-thirds { --split: 0.66; }
+  > figure.media { margin: 0; }
+
+  @include up(m) {
+    &:is(.media-right, .media-left) {
+      grid-template-rows: auto auto auto 1fr;
+      &.valign-center { align-content: center; > figure.media { align-self: center; } }
+      &.valign-end > figure.media { align-self: end; }
+      > figure.media { grid-row: 1 / span 4; }
+    }
+    &.media-right {
+      &.size-half > figure.media { grid-column: col #{line(0.5)} / content-end; }
+      &.size-half > :not(figure) { grid-column: content-start / span #{cols(0.42)}; }
+      &.size-third > figure.media { grid-column: col #{line(0.66)} / content-end; }
+      &.size-third > :not(figure) { grid-column: content-start / span #{cols(0.58)}; }
+      &.size-two-thirds > figure.media { grid-column: col #{line(0.34)} / content-end; }
+      &.size-two-thirds > :not(figure) { grid-column: content-start / span #{cols(0.3)}; }
+      &.w-full > figure.media, &.w-wide > figure.media { grid-column-end: full-end; border-radius: var(--radius) 0 0 var(--radius); }
+    }
+    &.media-left {
+      &.size-half > figure.media { grid-column: content-start / span #{cols(0.5)}; }
+      &.size-half > :not(figure) { grid-column: col #{line(0.58)} / content-end; }
+      &.size-third > figure.media { grid-column: content-start / span #{cols(0.34)}; }
+      &.size-third > :not(figure) { grid-column: col #{line(0.42)} / content-end; }
+      &.size-two-thirds > figure.media { grid-column: content-start / span #{cols(0.66)}; }
+      &.size-two-thirds > :not(figure) { grid-column: col #{line(0.72)} / content-end; }
+      &.w-full > figure.media, &.w-wide > figure.media { grid-column-start: full-start; border-radius: 0 var(--radius) var(--radius) 0; }
+    }
+    &:is(.media-right, .media-left) > hgroup { align-self: end; }
+  }
+  &.media-bottom > figure.media { order: 9; }
+  &.media-top > figure.media { margin-bottom: var(--space-xs); }
+}

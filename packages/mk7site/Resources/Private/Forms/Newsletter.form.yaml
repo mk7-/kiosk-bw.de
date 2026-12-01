@@ -1,0 +1,48 @@
+identifier: newsletter
+label: 'Newsletter'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Anmelden'
+  fluidAdditionalAttributes:
+    class: 'form form--newsletter'
+finishers:
+  - identifier: Newsletter
+    options:
+      email: email
+      name: name
+      source: source
+  - identifier: Confirmation
+    options:
+      message: '<p class="lead"><strong>Fast geschafft.</strong> Bitte bestätige deine Anmeldung über den Link in der E-Mail, die gerade unterwegs ist.</p>'
+renderables:
+  - identifier: page-1
+    type: Page
+    label: ''
+    renderables:
+      - identifier: row-nl
+        type: GridRow
+        renderables:
+          - identifier: email
+            type: Email
+            label: 'E-Mail'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '7' } } }
+              fluidAdditionalAttributes: { autocomplete: email, inputmode: email, required: required, placeholder: 'du@beispiel.de' }
+            validators:
+              - identifier: NotEmpty
+              - identifier: EmailAddress
+          - identifier: name
+            type: Text
+            label: 'Vorname (optional)'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '5' } } }
+              fluidAdditionalAttributes: { autocomplete: given-name }
+      - identifier: consent
+        type: Checkbox
+        label: 'Ich möchte den Newsletter erhalten und habe die Datenschutzhinweise gelesen. Abmeldung jederzeit möglich.'
+        validators:
+          - identifier: NotEmpty
+      - identifier: source
+        type: Hidden
+        defaultValue: ''

@@ -1,0 +1,18 @@
+@use '../mixins' as *;
+
+// section.media — Einzelmedium oder Galerie (Raster/Mosaik)
+main > section.media {
+  &:is(.gallery-2, .gallery-3, .gallery-4, .gallery-mosaic),
+  &.gallery-auto:has(> figure + figure) {
+    grid-template-columns: repeat(var(--g, 3), minmax(0, 1fr));
+    @include inset;
+    > * { grid-column: auto; }
+    > hgroup { grid-column: 1 / -1; }
+  }
+  &.gallery-2 { --g: 2; }
+  &.gallery-4 { --g: 4; }
+  @include down(m) { &:is(.gallery-3, .gallery-4, .gallery-auto) { --g: 2; } }
+  &.gallery-mosaic > figure:first-of-type { grid-column: span 2; grid-row: span 2; }
+  &.gallery-mosaic > figure:first-of-type img { height: 100%; object-fit: cover; }
+  > figure { margin: 0; }
+}

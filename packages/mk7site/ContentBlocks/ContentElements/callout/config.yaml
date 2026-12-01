@@ -1,0 +1,26 @@
+name: mk7/callout
+title: 'Aufruf / Statement'
+description: 'Großes typografisches Statement mit Buttons – z. B. „Reich deinen Use Case ein“. Optional mit SVG-Grafik.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text'
+    enableRichtext: true
+  - identifier: mk7/cta
+    type: Basic
+  - identifier: callout_svg
+    type: File
+    label: 'SVG-Grafik (optional, inline)'
+    maxitems: 1
+    allowed: svg
+  - identifier: qr
+    type: Checkbox
+    renderType: checkboxToggle
+    label: 'QR-Code zum ersten Link anzeigen (für Bildschirm/Präsentation am Stand)'

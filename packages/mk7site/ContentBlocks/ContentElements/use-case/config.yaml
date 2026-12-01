@@ -1,0 +1,142 @@
+name: mk7/use-case
+typeName: mk7_use_case
+title: 'Use Case (Dokumentation)'
+description: 'Ein dokumentierter KI-Use-Case nach festem Raster. Pro Seite einmal einsetzen – erscheint automatisch in Liste, Filter, Karte, Suche, Markdown und llms.txt.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+fields:
+  - identifier: tab_case
+    type: Tab
+    label: 'Use Case'
+  - identifier: header
+    useExistingField: true
+    label: 'Titel des Use Case'
+    required: true
+  - identifier: mk7_summary
+    prefixField: false
+    type: Textarea
+    rows: 3
+    required: true
+    label: 'Kurzfassung (1–3 Sätze)'
+    description: 'Erscheint in Listen, Karte, Suche, Social-Vorschau und als Einleitung im Markdown.'
+  - identifier: palette_case_class
+    type: Palette
+    label: 'Einordnung (Filter)'
+    fields:
+      - identifier: mk7_apptype
+        prefixField: false
+        type: SelectText
+        label: 'Anwendungstyp (Primärachse)'
+        items:
+          - { label: '— bitte wählen —', value: '' }
+          - { label: 'Generative Produktion', value: generativ }
+          - { label: 'Prozess- und Workflow-KI', value: workflow }
+          - { label: 'Eigene Werkzeuge', value: werkzeuge }
+          - { label: 'Agentische Systeme', value: agentisch }
+      - identifier: mk7_market
+        prefixField: false
+        type: SelectText
+        label: 'Teilmarkt der Kultur- und Kreativwirtschaft'
+        items:
+          - { label: '— bitte wählen —', value: '' }
+          - { label: 'Musikwirtschaft', value: musik }
+          - { label: 'Buchmarkt', value: buch }
+          - { label: 'Kunstmarkt', value: kunst }
+          - { label: 'Filmwirtschaft', value: film }
+          - { label: 'Rundfunkwirtschaft', value: rundfunk }
+          - { label: 'Markt für darstellende Künste', value: darstellende-kuenste }
+          - { label: 'Designwirtschaft', value: design }
+          - { label: 'Architekturmarkt', value: architektur }
+          - { label: 'Pressemarkt', value: presse }
+          - { label: 'Werbemarkt', value: werbung }
+          - { label: 'Software- / Games-Industrie', value: software-games }
+      - identifier: mk7_status
+        prefixField: false
+        type: SelectText
+        label: 'Reifegrad'
+        default: einsatz
+        items:
+          - { label: 'Experiment / Pilot', value: pilot }
+          - { label: 'Im Einsatz', value: einsatz }
+          - { label: 'Skaliert / Standard', value: skaliert }
+  - identifier: palette_case_actor
+    type: Palette
+    label: 'Akteur'
+    fields:
+      - identifier: mk7_org
+        prefixField: false
+        type: Text
+        label: 'Organisation / Person'
+      - identifier: mk7_org_url
+        prefixField: false
+        type: Link
+        allowedTypes: [url]
+        label: 'Website'
+  - identifier: mk7_tools
+    prefixField: false
+    type: Text
+    label: 'Eingesetzte Werkzeuge / Modelle (kommagetrennt)'
+    placeholder: 'z. B. Claude, ComfyUI, n8n, Whisper'
+  - identifier: assets
+    useExistingField: true
+    label: 'Titelbild oder -video'
+    maxitems: 1
+    allowed: common-image-types,common-media-types
+  - identifier: tab_raster
+    type: Tab
+    label: 'Dokumentationsraster'
+  - identifier: raster
+    type: Collection
+    label: 'Abschnitte'
+    description: 'Standard-Raster: Ausgangslage, Lösung, Ergebnis, Aufwand, Learnings, Recht & Ethik. Titel über die Auswahl rechts neben dem Feld übernehmen – eigene Abschnitte sind möglich.'
+    labelField: title
+    minitems: 1
+    appearance:
+      collapseAll: true
+      useSortable: true
+      expandSingle: true
+    fields:
+      - identifier: title
+        type: Text
+        label: 'Titel'
+        required: true
+        valuePicker:
+          items:
+            - { label: 'Ausgangslage & Problem', value: 'Ausgangslage & Problem' }
+            - { label: 'Lösung & Umsetzung', value: 'Lösung & Umsetzung' }
+            - { label: 'Ergebnis & Wirkung', value: 'Ergebnis & Wirkung' }
+            - { label: 'Aufwand, Kosten & Ressourcen', value: 'Aufwand, Kosten & Ressourcen' }
+            - { label: 'Learnings & Stolpersteine', value: 'Learnings & Stolpersteine' }
+            - { label: 'Recht, Daten & Ethik', value: 'Recht, Daten & Ethik' }
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Inhalt'
+  - identifier: tab_adapt
+    type: Tab
+    label: 'Adaption'
+  - identifier: mk7_adapt
+    prefixField: false
+    type: Textarea
+    enableRichtext: true
+    label: 'Adaptionsleitfaden'
+    description: 'Schrittfolge, wie andere den Case auf ihr Umfeld übertragen. Nummerierte Liste empfohlen.'
+  - identifier: mk7_prompt
+    prefixField: false
+    type: Textarea
+    rows: 14
+    label: 'Prompt-Gerüst zum Kopieren'
+    description: 'Platzhalter in eckigen Klammern, z. B. [BRANCHE], [TEAMGRÖSSE], [DATEN]. Im Frontend werden sie zu ausfüllbaren Feldern.'
+  - identifier: mk7_license
+    prefixField: false
+    type: SelectText
+    label: 'Lizenz der Dokumentation'
+    default: cc-by-4.0
+    items:
+      - { label: 'CC BY 4.0', value: cc-by-4.0 }
+      - { label: 'CC BY-SA 4.0', value: cc-by-sa-4.0 }
+      - { label: 'CC0 1.0', value: cc0-1.0 }
+      - { label: 'Alle Rechte vorbehalten', value: all-rights-reserved }
+  - identifier: mk7/geo
+    type: Basic

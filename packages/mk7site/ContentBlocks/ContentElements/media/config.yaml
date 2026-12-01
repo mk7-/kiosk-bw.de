@@ -1,0 +1,50 @@
+name: mk7/media
+title: 'Bild, Video & Galerie'
+description: 'Einzelnes Medium oder Galerie (Raster, Mosaik) – Bilder, lokale Videos, YouTube/Vimeo. Mit Lightbox.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: assets
+    useExistingField: true
+    label: 'Bilder / Videos'
+    allowed: common-image-types,common-media-types
+  - identifier: palette_media
+    type: Palette
+    label: 'Darstellung'
+    fields:
+      - identifier: gallery
+        type: SelectText
+        label: 'Anordnung'
+        default: auto
+        items:
+          - { label: 'Automatisch (1 = groß, mehrere = Raster)', value: auto }
+          - { label: 'Raster 2 Spalten', value: '2' }
+          - { label: 'Raster 3 Spalten', value: '3' }
+          - { label: 'Raster 4 Spalten', value: '4' }
+          - { label: 'Mosaik (erstes Bild groß)', value: mosaic }
+      - identifier: media_ratio
+        type: SelectText
+        label: 'Bildformat'
+        default: ''
+        items:
+          - { label: 'Original', value: '' }
+          - { label: '1:1', value: '1/1' }
+          - { label: '4:3', value: '4/3' }
+          - { label: '3:2', value: '3/2' }
+          - { label: '16:9', value: '16/9' }
+          - { label: '21:9', value: '21/9' }
+      - identifier: media_caption
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Bildunterschriften'
+      - identifier: lightbox
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 1
+        label: 'Vergrößern per Klick (Lightbox)'

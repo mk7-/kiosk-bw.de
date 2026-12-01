@@ -1,0 +1,59 @@
+identifier: kontakt
+label: 'Kontakt'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Nachricht senden'
+  fluidAdditionalAttributes:
+    class: 'form form--contact'
+finishers:
+  - identifier: EmailToReceiver
+    options:
+      subject: 'Kontaktanfrage über kiosk-bw.de: {name}'
+      recipients:
+        '{site:receiver}': 'KI-OSK BW'
+      senderAddress: '{site:from}'
+      senderName: '{site:fromName}'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+  - identifier: Confirmation
+    options:
+      message: '<p class="lead"><strong>Danke für deine Nachricht.</strong> Wir melden uns zeitnah.</p>'
+renderables:
+  - identifier: page-1
+    type: Page
+    label: ''
+    renderables:
+      - identifier: row-contact
+        type: GridRow
+        renderables:
+          - identifier: name
+            type: Text
+            label: 'Name'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
+              fluidAdditionalAttributes: { autocomplete: name, required: required }
+            validators:
+              - identifier: NotEmpty
+          - identifier: email
+            type: Email
+            label: 'E-Mail'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
+              fluidAdditionalAttributes: { autocomplete: email, inputmode: email, required: required }
+            validators:
+              - identifier: NotEmpty
+              - identifier: EmailAddress
+      - identifier: message
+        type: Textarea
+        label: 'Nachricht'
+        properties:
+          fluidAdditionalAttributes: { rows: '6', required: required }
+        validators:
+          - identifier: NotEmpty
+      - identifier: consent
+        type: Checkbox
+        label: 'Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden.'
+        validators:
+          - identifier: NotEmpty

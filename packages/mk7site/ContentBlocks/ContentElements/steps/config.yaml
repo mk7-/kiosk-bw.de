@@ -1,0 +1,37 @@
+name: mk7/steps
+title: 'Schritte / Ablauf'
+description: 'Nummerierte Schritte – Ablauf, Methode, Tour-Plan. Als HowTo strukturiert ausgezeichnet.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: steps
+    type: Collection
+    label: 'Schritte'
+    labelField: title
+    appearance:
+      collapseAll: true
+      useSortable: true
+    fields:
+      - identifier: title
+        type: Text
+        label: 'Titel'
+        required: true
+      - identifier: meta
+        type: Text
+        label: 'Zusatz (z. B. Datum, Dauer, Ort)'
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Text'
+  - identifier: steps_layout
+    type: SelectText
+    label: 'Darstellung'
+    default: rows
+    items:
+      - { label: 'Untereinander (Zeitleiste)', value: rows }
+      - { label: 'Nebeneinander', value: columns }

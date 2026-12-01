@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Prompt-/Code-Box: Platzhalter [XYZ] → Eingabefelder (JS), Kopieren, „In KI öffnen“. Ohne JS: lesbarer, markierbarer Code.</f:comment>
+<div class="prompt" data-prompt="{id}" data-lang="{lang -> mk7:or(alternative: 'prompt')}">
+	<pre tabindex="0"><code id="{id}" class="language-{lang -> mk7:or(alternative: 'text')}">{code}</code></pre>
+	<p class="tools">
+		<button type="button" class="button small" data-copy="#{id}">Kopieren</button>
+		<f:if condition="{lang} == 'prompt' || !{lang}">
+			<span class="open-in" data-open-in="#{id}" hidden>
+				<span>Öffnen in</span>
+				<a href="https://chatgpt.com/" data-ai="chatgpt" rel="noopener" target="_blank">ChatGPT</a>
+				<a href="https://claude.ai/new" data-ai="claude" rel="noopener" target="_blank">Claude</a>
+				<a href="https://chat.mistral.ai/chat" data-ai="lechat" rel="noopener" target="_blank">Le Chat</a>
+				<a href="https://www.perplexity.ai/" data-ai="perplexity" rel="noopener" target="_blank">Perplexity</a>
+			</span>
+		</f:if>
+	</p>
+</div>
+</html>

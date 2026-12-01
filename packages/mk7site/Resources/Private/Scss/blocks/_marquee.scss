@@ -1,0 +1,12 @@
+main > section.marquee {
+  overflow: clip; padding-block: var(--space-xs);
+  > .track {
+    grid-column: full; display: flex; width: max-content;
+    font-size: var(--step-4); font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap;
+    animation: marquee var(--speed, 40s) linear infinite;
+    span { padding-right: 0.3em; }
+  }
+  &:hover > .track { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { main > section.marquee > .track { animation: none; } }

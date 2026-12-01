@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<ol class="cases" id="{id}" role="list" itemscope itemtype="https://schema.org/ItemList">
+	<f:for each="{cases}" as="c" iteration="i">
+		<li data-id="{c.uid}" data-apptype="{c.apptype}" data-market="{c.market}" data-region="{c.region}" data-search="{c.title} {c.summary} {c.org} {c.place} {c.marketLabel} {c.regionLabel} {c.apptypeLabel} {f:join(value: c.tools, separator: ' ')}"
+			itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+			<meta itemprop="position" content="{i.cycle}" />
+			<article>
+				<f:if condition="{c.image}">
+					<figure class="media ratio" style="--ratio: 16/9"><img src="{c.image}" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
+				</f:if>
+				<p class="label">{c.apptypeLabel}</p>
+				<h3><a href="{c.path}" class="stretched" itemprop="url"><span itemprop="name">{c.title}</span></a></h3>
+				<p class="summary">{c.summary}</p>
+				<p class="meta">
+					<f:if condition="{c.marketLabel}"><span>{c.marketLabel}</span></f:if>
+					<f:if condition="{c.regionLabel}"><span>{c.regionLabel}</span></f:if>
+				</p>
+			</article>
+		</li>
+	</f:for>
+</ol>
+<p class="empty" data-empty hidden>Keine Use Cases für diese Auswahl. <button type="reset" form="" class="link" data-reset>Filter zurücksetzen</button> – oder <a href="#" data-submit-link>reich deinen eigenen ein</a>.</p>
+</html>

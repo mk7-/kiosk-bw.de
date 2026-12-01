@@ -1,0 +1,16 @@
+name: mk7/subpages
+title: 'Unterseiten-Teaser'
+description: 'Listet die Unterseiten einer Seite automatisch als Karten (z. B. Musteranalyse, Ergebnis-Landkarte, Dokumentation).'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: parent_page
+    type: Relation
+    allowed: pages
+    maxitems: 1
+    label: 'Elternseite (leer = aktuelle Seite)'

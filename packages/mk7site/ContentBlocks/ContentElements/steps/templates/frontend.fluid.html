@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:render partial="Head" arguments="{data: data, itemprop: 'name'}" />
+	<ol class="steps {data.steps_layout -> mk7:or(alternative: 'rows')}" role="list" itemscope itemtype="https://schema.org/HowTo">
+		<meta itemprop="name" content="{data.header -> f:replace(search: '|', replace: ' ')}" />
+		<f:for each="{data.steps}" as="step" iteration="i">
+			<li itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+				<meta itemprop="position" content="{i.cycle}" />
+				<span class="no" aria-hidden="true">{f:if(condition: '{i.cycle} < 10', then: '0')}{i.cycle}</span>
+				<h3 itemprop="name">{step.title}</h3>
+				<f:if condition="{step.meta}"><p class="meta">{step.meta}</p></f:if>
+				<f:if condition="{step.text}"><div itemprop="text"><f:format.html>{step.text}</f:format.html></div></f:if>
+			</li>
+		</f:for>
+	</ol>
+</f:section>
+</html>

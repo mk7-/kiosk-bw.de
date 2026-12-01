@@ -1,0 +1,9 @@
+@use '../mixins' as *;
+
+main > section.quote > figure.quote {
+  margin: 0; display: grid; gap: 1.5rem;
+  blockquote { font-size: var(--step-3); font-weight: 550; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; p::before { content: '„'; } p::after { content: '“'; } }
+  figcaption { @include label; color: var(--muted); }
+  .portrait { width: 6rem; border-radius: 99px; }
+  @include up(m) { &:has(.portrait) { grid-template-columns: 8rem 1fr; .portrait { grid-row: span 2; width: 8rem; } } }
+}
