@@ -2,7 +2,7 @@
 <f:layout name="Section" />
 <f:section name="Main">
 	<f:render partial="Head" arguments="{data: data}" />
-	<f:if condition="{data.logos_funding}"><mk7:funding /></f:if>
+	<f:if condition="{data.logos_funding}"><f:render partial="Funding" /></f:if>
 	<f:if condition="{data.logos}">
 	<ul class="row{f:if(condition: data.logos_mono, then: ' mono')}" role="list">
 		<f:for each="{data.logos}" as="logo">

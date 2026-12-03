@@ -19,12 +19,6 @@ body > footer {
   .funding { @include up(l) { justify-self: end; } }
 }
 
-// Förderhinweis (Fuß, Abschnitt „Förderung“, Über-Seite)
-p.funding {
-  display: flex; align-items: center; gap: 0.75rem;
-  font-size: var(--step--2); line-height: 1.15;
-  .funding-logo { height: 2.65rem; width: auto; }
-  small { font-size: inherit; text-align: right; color: var(--muted); padding-right: 0.75rem; border-right: 1.5px solid currentColor; }
-  span { display: grid; font-weight: 600; max-width: 20ch; }
-  b { font-weight: 800; }
+// Förderlogo (Fuß, Abschnitt „Förderung“) – Partial Funding.fluid.html
+p.funding { .funding-logo { display: block; height: 2.65rem; width: auto; } }
 }

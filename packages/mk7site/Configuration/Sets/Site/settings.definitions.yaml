@@ -11,7 +11,7 @@ categories:
     label: 'Seiten & Ordner'
     parent: kiosk
   kiosk.contact:
-    label: 'Kontakt, Footer & Förderung'
+    label: 'Kontakt & Footer'
     parent: kiosk
   kiosk.mail:
     label: 'E-Mail & Formulare'
@@ -208,17 +208,6 @@ settings:
     label: 'Adresse (Footer)'
     type: text
     default: "KI-OSK BW\nStuttgart"
-    category: kiosk.contact
-  kiosk.contact.funding:
-    label: 'Förderhinweis (Footer)'
-    type: text
-    default: 'Gefördert durch das Ministerium für Wirtschaft, Handwerk und Tourismus Baden-Württemberg.'
-    category: kiosk.contact
-  kiosk.contact.fundingLogoSvg:
-    label: 'Förderlogo als SVG-Code'
-    description: 'Nur zum Austauschen: SVG-Code mit currentColor. Leer = mitgeliefertes Landeslogo „Gefördert durch Baden-Württemberg“ (Resources/Public/Images/funding-bw.svg).'
-    type: text
-    default: ''
     category: kiosk.contact
   kiosk.contact.sourceUrl:
     label: 'Quellcode (Repository-URL)'
