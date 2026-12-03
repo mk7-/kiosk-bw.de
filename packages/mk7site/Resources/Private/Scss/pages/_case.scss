@@ -8,14 +8,14 @@ main > section.use-case {
   dl.facts {
     display: grid; gap: 0; margin: 0.5rem 0;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    border-top: 1px solid var(--line-strong);
-    > div { padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+    border-top: var(--stroke) solid var(--line-strong);
+    > div { padding: 0.9rem 1rem 0.9rem 0; border-bottom: var(--stroke) solid var(--line); }
     dt { @include label; font-size: var(--step--2); color: var(--muted); margin-bottom: 0.3rem; }
     dd { font-weight: 500; small { color: var(--muted); font-weight: 400; } }
   }
   > figure.visual { margin-top: var(--space-xs); }
   > .takeaway {
-    border-top: 1px solid var(--line-strong); padding-top: 1.25rem; display: grid; gap: 0.75rem;
+    border-top: var(--stroke) solid var(--line-strong); padding-top: 1.25rem; display: grid; gap: 0.75rem;
     h2.label { font-size: var(--step--1); }
   }
   > p.actions { margin-top: 0.25rem; }
@@ -37,7 +37,7 @@ main > section.use-case-raster {
     @include down(l) { display: none; }
   }
   .raster { display: grid; gap: var(--space-s); }
-  .block { border-top: 1px solid var(--line-strong); padding-top: 1.25rem; display: grid; gap: 1rem; }
+  .block { border-top: var(--stroke) solid var(--line-strong); padding-top: 1.25rem; display: grid; gap: 1rem; }
   .block h2 { font-size: var(--step-3); display: flex; gap: 0.9rem; align-items: baseline; }
   .block .no { font: 500 var(--step--1) / 1 var(--font-mono); color: var(--muted); letter-spacing: 0; }
   .block h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
@@ -54,5 +54,5 @@ main > section.use-case-adapt {
 }
 // Abschnitt 8 (Übertragbarkeit): Anleitung als nummerierte Schritte
 main > section.use-case-raster .block.guide {
-  ol { list-style: none; padding: 0; counter-reset: s; li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 3rem; border-top: 1px solid var(--line); &::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font: 500 var(--step--1) var(--font-mono); color: var(--muted); } } }
+  ol { list-style: none; padding: 0; counter-reset: s; li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 3rem; border-top: var(--stroke) solid var(--line); &::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font: 500 var(--step--1) var(--font-mono); color: var(--muted); } } }
 }

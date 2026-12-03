@@ -13,11 +13,11 @@ main > section.case-list {
     display: grid; gap: var(--space-s) var(--gap);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     > li[hidden] { display: none; }
-    > li.is-hot article { outline: 1px solid var(--fg); outline-offset: 0.75rem; border-radius: 2px; }
+    > li.is-hot article { outline: var(--stroke) solid var(--fg); outline-offset: 0.75rem; }
   }
   &.view-list > ol.cases {
     grid-template-columns: 1fr; gap: 0;
-    article { grid-template-columns: 1fr; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+    article { grid-template-columns: 1fr; padding-block: 1.1rem; border-top: var(--stroke) solid var(--line); }
     figure { display: none; }
     @include up(m) { article { grid-template-columns: 11rem 1fr auto; column-gap: 1.5rem; align-items: baseline; .label { grid-row: span 2; } .meta { grid-row: span 2; grid-column: 3; justify-content: end; } } }
   }

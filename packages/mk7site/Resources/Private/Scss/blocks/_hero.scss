@@ -73,7 +73,7 @@ main > section.hero {
   .scroll-hint {
     grid-row: 5; grid-column: content; justify-self: start; align-self: end; z-index: 2;
     display: grid; place-items: center; width: 3rem; height: 3rem;
-    border: 1px solid currentColor; border-radius: 99px; text-decoration: none;
+    border: var(--stroke) solid currentColor; border-radius: 99px; text-decoration: none;
     margin-bottom: var(--space-xs);
     span { animation: nudge 2s infinite var(--ease); }
   }

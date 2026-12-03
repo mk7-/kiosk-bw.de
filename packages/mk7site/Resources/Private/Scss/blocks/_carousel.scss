@@ -37,7 +37,7 @@ main > section.carousel {
   .flickity-button {
     position: absolute; top: calc(50% - 2rem); z-index: 3;
     width: 3.25rem; height: 3.25rem; border-radius: 99px;
-    background: var(--bg); color: var(--fg); border: 1px solid var(--line-strong);
+    background: var(--bg); color: var(--fg); border: var(--stroke) solid var(--line-strong);
     display: grid; place-items: center;
     svg { width: 40%; height: 40%; fill: currentColor; }
     &:hover { background: var(--fg); color: var(--bg); }

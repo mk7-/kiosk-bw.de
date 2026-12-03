@@ -52,16 +52,15 @@ div.text {
   blockquote { border-left: var(--stroke) solid var(--fg); padding-left: 1em; font-size: var(--step-1); }
   code, kbd { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 0.1em 0.35em; }
   table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
-  th, td { text-align: left; padding: 0.6em 0.5em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th, td { text-align: left; padding: 0.6em 0.5em; border-bottom: var(--stroke) solid var(--line); vertical-align: top; }
   a.arrow::after { content: ' →'; }
 }
 
 kbd {
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  border: 1px solid var(--line);
-  border-bottom-width: 2px;
-  border-radius: 0.3rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
   padding: 0.05em 0.4em;
 }
 

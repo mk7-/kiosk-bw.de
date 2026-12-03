@@ -2,7 +2,7 @@
 
 // Prompt-/Code-Box mit ausfüllbaren Platzhaltern
 div.prompt {
-  border: 1px solid var(--line-strong); border-radius: calc(var(--radius) * 1.5);
+  border: var(--stroke) solid var(--line-strong); border-radius: calc(var(--radius) * 1.5);
   background: var(--bg); overflow: clip;
   pre { margin: 0; padding: 1.25rem 1.35rem; overflow-x: auto; max-height: 34rem; font: 450 var(--step--1) / 1.65 var(--font-mono); white-space: pre-wrap; word-break: break-word; tab-size: 2; }
   code { font: inherit; }
@@ -10,12 +10,12 @@ div.prompt {
     display: inline-block; min-width: 6ch; max-width: 100%;
     font: inherit; padding: 0 0.35em; margin: 0 0.1em;
     background: var(--surface); border: 0; border-bottom: 1.5px dashed var(--fg);
-    border-radius: 0.2rem 0.2rem 0 0;
+    border-radius: var(--radius);
     field-sizing: content;
     &:focus { outline: none; background: color-mix(in srgb, var(--fg) 10%, var(--bg)); border-bottom-style: solid; }
     &.is-filled { border-bottom-style: solid; background: none; font-weight: 600; }
   }
-  .tools { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; padding: 0.75rem 1rem; border-top: 1px solid var(--line); background: var(--surface); font-size: var(--step--1); }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; padding: 0.75rem 1rem; border-top: var(--stroke) solid var(--line); background: var(--surface); font-size: var(--step--1); }
   .open-in { display: inline-flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; align-items: center; > span { color: var(--muted); } a { font-weight: 550; } }
   .progress { margin-left: auto; font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted); }
 }
