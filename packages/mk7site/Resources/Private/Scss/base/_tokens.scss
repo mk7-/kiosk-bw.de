@@ -24,6 +24,7 @@
   --line-strong: color-mix(in srgb, var(--fg) 70%, transparent);
   --accent: var(--accent-brand, #a0dadb);   // Aqua
   --on-accent: #32203f;
+  --on-accent-2: #32203f;
   --scrim: rgb(23 13 30 / 0.5);
 
   --cols: 12;
@@ -74,6 +75,7 @@
   --grey: #aba4b2;
   --grey-light: #6f6677;
   --on-accent: #32203f;
+  --on-accent-2: #32203f;
   --scrim: rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }

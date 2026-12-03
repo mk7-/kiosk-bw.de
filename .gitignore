@@ -37,3 +37,6 @@ auth.json
 
 # Interne Projektdoku
 /docs/
+
+# Kommerzielle Schrift (PP Stylo, Lizenz gekauft) – nie ins öffentliche Repository
+/packages/mk7site/Resources/Public/Fonts/PPStylo*

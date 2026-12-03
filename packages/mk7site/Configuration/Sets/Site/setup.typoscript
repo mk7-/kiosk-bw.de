@@ -108,7 +108,6 @@ lib.contentBlock {
             pages.events = {$kiosk.pages.events}
             pages.submit = {$kiosk.pages.submit}
             pages.privacy = {$kiosk.pages.privacy}
-            map.tiles = {$kiosk.map.tiles}
             ai.readAloud = {$kiosk.ai.readAloud}
             ai.openIn = {$kiosk.ai.openIn}
         }

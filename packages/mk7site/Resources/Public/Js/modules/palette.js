@@ -2,13 +2,12 @@ import { $, $$, html, toast, copy, escapeHtml } from '@mk7/site/modules/util.js'
 import { setTheme } from '@mk7/site/modules/theme.js';
 import { copyMarkdown, readAloud } from '@mk7/site/modules/tools.js';
 import { toggleGrid } from '@mk7/site/modules/keys.js';
-import { listen, parseCommand, voiceSupported } from '@mk7/site/modules/voice.js';
 
 /**
  * Command Palette: ⌘K · Strg+K · „/“
  *  – Sofortsuche im lokalen Index (/api/index.json, einmal geladen, offline-fähig)
  *  – „Frag KI-OSK“: Antwort aus den Plattform-Inhalten mit Quellen (/api/ask, ohne KI-Modell)
- *  – Sprachsuche & -befehle, Schnellaktionen
+ *  – Schnellaktionen
  */
 const dlg = $('[data-palette]');
 const input = $('#palette-q');
@@ -180,43 +179,6 @@ function update() {
   timer = setTimeout(async () => render(await search(input.value), input.value), 60);
 }
 
-async function voice(button, mode) {
-  try {
-    if (mode === 'search' && !dlg.open) open();
-    const text = await listen({ button, interim: (t) => { if (dlg.open) { input.value = t; } } });
-    const cmd = parseCommand(text);
-    if (cmd) return execute(cmd, text);
-    if (!dlg.open) open(text); else { input.value = text; update(); }
-    if (dlg.dataset.ask === '1' && (isQuestion(text) || text.split(' ').length > 3)) ask(text);
-  } catch (e) {
-    if (e.message === 'unsupported') toast('Spracheingabe wird von diesem Browser nicht unterstützt');
-  }
-}
-
-function execute(cmd, text) {
-  const go = (key) => { const url = dlg.dataset[key]; if (url) location.href = url; };
-  switch (cmd.action) {
-    case 'theme': setTheme(cmd.value); break;
-    case 'read': close(); readAloud(); break;
-    case 'stop': window.speechSynthesis?.cancel(); break;
-    case 'top': close(); window.kioskScroll?.scrollTo ? window.kioskScroll.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); break;
-    case 'markdown': copyMarkdown(); break;
-    case 'go': go(cmd.value); break;
-    case 'cases': {
-      const url = new URL(dlg.dataset.cases || '/', location.origin);
-      if (cmd.value) url.searchParams.set('q', cmd.value);
-      location.href = url.toString();
-      break;
-    }
-    case 'navigate': {
-      const link = $$('header nav a, footer nav a').find((a) => a.textContent.toLowerCase().includes(cmd.value));
-      if (link) location.href = link.href; else open(cmd.value);
-      break;
-    }
-    default: open(text);
-  }
-}
-
 export default function palette() {
   if (!dlg || !input) return;
   $$('[data-palette-open]').forEach((b) => b.addEventListener('click', () => open()));
@@ -241,15 +203,6 @@ export default function palette() {
     if (item.run || item.t === 'ask') { e.preventDefault(); run(item); }
   });
   list.addEventListener('mousemove', (e) => { const a = e.target.closest('a[data-i]'); if (a && +a.dataset.i !== active) select(+a.dataset.i); });
-
-  if (voiceSupported && dlg.dataset.voice === '1') {
-    $$('[data-voice]').forEach((b) => {
-      b.hidden = false;
-      b.addEventListener('click', () => voice(b, b.dataset.voice));
-    });
-    $('.voice-hint')?.removeAttribute('hidden');
-    document.addEventListener('kiosk:voice', () => voice($('[data-voice="nav"]'), 'nav'));
-  }
 
   // OpenSearch / geteilte Links: /?q=… öffnet die Palette mit Suchbegriff
   const q = new URLSearchParams(location.search).get('q');

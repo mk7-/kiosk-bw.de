@@ -1,11 +1,14 @@
 kiosk:
   pages:
-    cases: 80
-    events: 86
-    submit: 95
-    newsletter: 100
-    contact: 101
-    imprint: 102
-    privacy: 103
-    submissionStorage: 105
-    newsletterStorage: 105
+    cases: 136
+    events: 143
+    submit: 157
+    submitThanks: 158
+    newsletter: 159
+    contact: 160
+    imprint: 161
+    privacy: 162
+    submissionStorage: 164
+    newsletterStorage: 164
+  design:
+    sticker: 218

@@ -50,7 +50,6 @@ export function keys() {
       case 'G': if (html.dataset.gridOverlay === '1') toggleGrid(); break;
       case 'd': toggleTheme(); break;
       case 'm': copyMarkdown(); break;
-      case 'v': document.dispatchEvent(new CustomEvent('kiosk:voice')); break;
     }
   });
   if (location.hash === '#raster' && html.dataset.gridOverlay === '1') toggleGrid();

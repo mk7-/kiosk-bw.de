@@ -23,12 +23,12 @@
   // Kontur (Figma „Knopf · Kontur“): Koralle
   &.ghost { --b-bg: transparent; --b-fg: var(--fg); --b-bd: var(--accent-2); &:hover { --b-bg: color-mix(in srgb, var(--accent-2) 10%, transparent); } }
   // Signal (Koralle gefüllt) – Standard auf Invertiert/Akzent, sonst per Klasse
-  &.signal { --b-bg: var(--accent-2); --b-fg: #32203f; }
+  &.signal { --b-bg: var(--accent-2); --b-fg: var(--on-accent-2); }
   &.small { min-height: 2.25rem; font-size: var(--step--1); padding: 0.5em 1em; &::after { content: none; } }
   &[download]::after { content: '↓'; }
 }
 .theme-invert, .theme-accent, .theme-foot {
-  .button:not(.ghost), form.form [type='submit'] { --b-bg: var(--accent-2); --b-fg: #32203f; }
+  .button:not(.ghost), form.form [type='submit'] { --b-bg: var(--accent-2); --b-fg: var(--on-accent-2); }
 }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 

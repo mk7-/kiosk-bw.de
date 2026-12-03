@@ -56,14 +56,14 @@ main > section.hero {
     .button:not(.ghost) { --b-bg: #fff; --b-fg: #000; border-color: #fff; }
   }
 
-  // Split: Text + Medium nebeneinander
+  // Split (Figma 03): Text auf 8 Spalten, das Medium liegt rechts dahinter
   &.split > figure.visual {
     grid-row: 1 / -1; align-self: center; aspect-ratio: 4/5;
     :is(img, video) { height: 100%; object-fit: cover; }
   }
   @include up(m) {
-    &.split > :is(hgroup, .text, .actions) { grid-column: content-start / span #{cols(0.5)} !important; text-align: left; justify-self: start; }
-    &.split > figure.visual { grid-column: col #{line(0.5)} / full-end; border-radius: var(--radius) 0 0 var(--radius); }
+    &.split > :is(hgroup, .text, .actions) { grid-column: content-start / span #{cols(0.667)} !important; text-align: left; justify-self: start; }
+    &.split > figure.visual { grid-column: col #{line(0.58)} / full-end; z-index: 0; border-radius: var(--radius) 0 0 var(--radius); }
   }
   @include down(m) { &.split > figure.visual { grid-row: auto; order: -1; } }
 

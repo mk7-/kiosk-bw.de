@@ -35,37 +35,3 @@ figure.map {
     .close { position: absolute; top: 0.4rem; right: 0.5rem; font-size: 1.2rem; line-height: 1; color: var(--muted); }
   }
 }
-
-// Detailkarte (basemap.de, erst nach Klick) — ersetzt das SVG an gleicher Stelle
-figure.map {
-  &.is-tiles svg.bw { display: none; }
-  .tiles {
-    aspect-ratio: 1040 / 1178; width: 100%; max-height: 85vh;
-    border: 1px solid var(--line-strong); border-radius: var(--radius);
-    background: var(--surface); font: inherit; z-index: 0;
-  }
-  .tiles .leaflet-marker-icon.marker {
-    .dot { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 3px var(--bg); transition: transform 0.2s var(--ease), opacity 0.3s; }
-    &.event .dot { background: var(--bg); box-shadow: inset 0 0 0 3px var(--fg), 0 0 0 2px var(--bg); }
-    &.event.past .dot { opacity: 0.6; }
-    &:is(:hover, :focus-visible) .dot { transform: scale(1.25); }
-    &.is-dim { opacity: 0.15; pointer-events: none; }
-  }
-  .tiles .route { stroke: var(--fg); stroke-width: 1.6; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.6; fill: none; }
-  .tiles .leaflet-popup.pop {
-    .leaflet-popup-content-wrapper { background: var(--bg); color: var(--fg); border: 1px solid var(--fg); border-radius: var(--radius); box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.5); }
-    .leaflet-popup-content { margin: 1rem 1.1rem; font-size: var(--step--1); line-height: 1.45; p { margin: 0 0 0.4rem; } }
-    .leaflet-popup-tip { background: var(--bg); border: 1px solid var(--fg); }
-    h3 { font-size: var(--step-0); margin: 0.3rem 0; letter-spacing: -0.01em; }
-    a { font-weight: 600; color: var(--fg); }
-  }
-  .tiles .leaflet-control-attribution { font-size: 11px; background: color-mix(in srgb, var(--bg) 85%, transparent); color: var(--muted); a { color: inherit; } }
-  .tiles .leaflet-bar a { background: var(--bg); color: var(--fg); border-color: var(--line); }
-
-  .tiles-consent {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem;
-    .hint { flex: 1 1 22rem; margin: 0; font-size: var(--step--2); color: var(--muted); a { color: inherit; } }
-  }
-}
-// Dunkelmodus: graue Kacheln invertieren, damit die Karte zum Theme passt
-:root[data-theme='dark'] figure.map .tiles .leaflet-tile-pane { filter: invert(1) contrast(0.85) brightness(0.9); }

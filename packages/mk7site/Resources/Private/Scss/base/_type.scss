@@ -31,7 +31,6 @@ p, ul, ol, dl, blockquote, pre, table { text-wrap: pretty; }
 .label {
   @include label;
   color: var(--muted);
-  &::before { content: '— '; }
 }
 .sub { font-size: var(--step-3); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05; margin-top: 0.35em; }
 .lead, .lead p { font-size: var(--step-1); line-height: 1.4; letter-spacing: -0.01em; }
