@@ -19,8 +19,8 @@ final class ListCasesTool extends AbstractKioskTool implements McpToolHandlerInt
 
     /**
      * @param string $apptype Filter Anwendungstyp: generativ | workflow | werkzeuge | agentisch (leer = alle)
-     * @param string $market Filter Teilmarkt, z. B. musik, film, design, darstellende-kuenste (leer = alle)
-     * @param string $region Filter Region (Regionalverband BW), z. B. stuttgart, rhein-neckar (leer = alle)
+     * @param string $market Filter Teilmarkt, z. B. musik, film, design, kunst, xr (leer = alle)
+     * @param string $region Filter Region (Regionalverband BW oder „extern“ = außerhalb BW), z. B. stuttgart, rhein-neckar (leer = alle)
      */
     #[McpTool(name: 'kiosk_list_cases', description: 'Listet die dokumentierten KI-Use-Cases der Kultur- und Kreativwirtschaft Baden-Württembergs, optional gefiltert nach Anwendungstyp, Teilmarkt und Region.')]
     public function execute(string $apptype = '', string $market = '', string $region = ''): string

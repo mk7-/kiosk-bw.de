@@ -91,18 +91,8 @@ renderables:
         label: 'Dein Teilmarkt (optional, hilft bei der Planung)'
         properties:
           prependOptionLabel: '— bitte wählen —'
+          # Die elf Teilmärkte ergänzt FormTaxonomyOptions aus Taxonomy::MARKET; hier nur die Zusatzoption
           options:
-            musik: 'Musikwirtschaft'
-            buch: 'Buchmarkt'
-            kunst: 'Kunstmarkt'
-            film: 'Filmwirtschaft'
-            rundfunk: 'Rundfunkwirtschaft'
-            darstellende-kuenste: 'Darstellende Künste'
-            design: 'Designwirtschaft'
-            architektur: 'Architekturmarkt'
-            presse: 'Pressemarkt'
-            werbung: 'Werbemarkt'
-            software-games: 'Software / Games'
             andere: 'Anderes'
       - identifier: message
         type: Textarea

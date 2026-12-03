@@ -150,10 +150,16 @@ final class Catalog
             'marketLabel' => Taxonomy::label('market', $row['mk7_market'] ?? ''),
             'region' => (string)($row['mk7_region'] ?? ''),
             'regionLabel' => Taxonomy::label('region', $row['mk7_region'] ?? ''),
-            'status' => (string)($row['mk7_status'] ?? ''),
-            'statusLabel' => Taxonomy::label('status', $row['mk7_status'] ?? ''),
+            'depth' => $type === 'case' ? ((string)($row['mk7_depth'] ?? '') ?: 'usecase') : '',
+            'depthLabel' => $type === 'case' ? Taxonomy::label('depth', ((string)($row['mk7_depth'] ?? '') ?: 'usecase')) : '',
+            'maker' => (string)($row['mk7_maker'] ?? ''),
             'org' => (string)($row['mk7_org'] ?? ''),
             'orgUrl' => (string)($row['mk7_org_url'] ?? ''),
+            'takeaway' => (string)($row['mk7_takeaway'] ?? ''),
+            'checkedTs' => (int)($row['mk7_checked'] ?? 0),
+            'checked' => (int)($row['mk7_checked'] ?? 0) ? date('Y-m-d', (int)$row['mk7_checked']) : null,
+            'onepager' => (string)($row['mk7_onepager'] ?? ''),
+            'workshop' => (string)($row['mk7_workshop'] ?? ''),
             'tools' => array_values(array_filter(array_map('trim', explode(',', (string)($row['mk7_tools'] ?? ''))))),
             'place' => (string)($row['mk7_place'] ?? ''),
             'address' => (string)($row['mk7_address'] ?? ''),
@@ -169,7 +175,7 @@ final class Catalog
             'regDeadlineTs' => (int)($row['mk7_reg_deadline'] ?? 0),
             'regNote' => (string)($row['mk7_reg_note'] ?? ''),
             'license' => (string)($row['mk7_license'] ?? ''),
-            'raster' => $type === 'case' ? $this->raster((int)$ce['uid']) : [],
+            'raster' => $type === 'case' ? self::raster($row) : [],
             'image' => $ce !== null ? $this->imageUrl('tt_content', 'assets', (int)$ce['uid']) : $this->imageUrl('pages', 'media', (int)$page['uid']),
             'created' => (int)($ce['crdate'] ?? $page['crdate']),
             'updated' => (int)max((int)$page['tstamp'], (int)($page['SYS_LASTCHANGED'] ?? 0), (int)($ce['tstamp'] ?? 0)),
@@ -181,7 +187,7 @@ final class Catalog
     /** Öffentliche Felder (ohne Roh-Datensatz) — für JSON/MCP */
     public static function public(array $entry): array
     {
-        unset($entry['row'], $entry['page'], $entry['pid'], $entry['ce'], $entry['startTs'], $entry['endTs'], $entry['regDeadlineTs']);
+        unset($entry['row'], $entry['page'], $entry['pid'], $entry['ce'], $entry['startTs'], $entry['endTs'], $entry['regDeadlineTs'], $entry['checkedTs']);
         return array_filter($entry, static fn(mixed $v): bool => $v !== '' && $v !== null && $v !== []);
     }
 
@@ -219,17 +225,27 @@ final class Catalog
         return $byPage;
     }
 
-    /** @return list<array{title: string, text: string}> */
-    public function raster(int $ceUid): array
+    /**
+     * Acht feste Abschnitte (nur Tiefe „Use Case“) in Rasterreihenfolge — leere Abschnitte entfallen.
+     *
+     * @param array<string, mixed> $row Inhaltselement „Use Case“
+     * @return list<array{field: string, no: int, title: string, text: string}>
+     */
+    public static function raster(array $row): array
     {
-        $qb = $this->connectionPool->getQueryBuilderForTable('mk7_raster');
-        $qb->setRestrictions(new FrontendRestrictionContainer());
-        return array_map(
-            static fn(array $r): array => ['title' => (string)$r['title'], 'text' => (string)$r['text']],
-            $qb->select('title', 'text')->from('mk7_raster')
-                ->where($qb->expr()->eq('foreign_table_parent_uid', $ceUid), $qb->expr()->eq('sys_language_uid', 0))
-                ->orderBy('sorting')->executeQuery()->fetchAllAssociative()
-        );
+        if (($row['mk7_depth'] ?? '') === 'landkarte') {
+            return [];
+        }
+        $out = [];
+        $no = 0;
+        foreach (Taxonomy::RASTER as $field => $title) {
+            $no++;
+            $text = trim((string)($row[$field] ?? ''));
+            if ($text !== '' && $text !== '<p></p>') {
+                $out[] = ['field' => $field, 'no' => $no, 'title' => $title, 'text' => $text];
+            }
+        }
+        return $out;
     }
 
     private function imageUrl(string $table, string $field, int $uid): ?string

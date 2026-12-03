@@ -1,4 +1,4 @@
-# Verortung — geteilt von Use Case und Event (gleiche Spalten in pages)
+# Verortung — geteilt von Use Case und Termin (Adresse nur beim Termin, siehe event/config.yaml)
 identifier: mk7/geo
 fields:
   - identifier: tab_geo
@@ -9,11 +9,6 @@ fields:
     type: Text
     label: 'Ort (Anzeige)'
     description: 'z. B. „Stuttgart, Wizemann“'
-  - identifier: mk7_address
-    prefixField: false
-    type: Textarea
-    rows: 2
-    label: 'Adresse'
   - identifier: mk7_region
     prefixField: false
     type: SelectText
@@ -33,6 +28,7 @@ fields:
       - { label: 'Neckar-Alb', value: neckar-alb }
       - { label: 'Donau-Iller', value: donau-iller }
       - { label: 'Bodensee-Oberschwaben', value: bodensee-oberschwaben }
+      - { label: 'außerhalb BW (Referenzfall)', value: extern }
   - identifier: palette_geo
     type: Palette
     label: 'Koordinaten (für die BW-Karte)'

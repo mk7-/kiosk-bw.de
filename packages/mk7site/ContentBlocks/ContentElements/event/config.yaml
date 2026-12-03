@@ -71,3 +71,8 @@ fields:
     allowed: common-image-types,common-media-types
   - identifier: mk7/geo
     type: Basic
+  - identifier: mk7_address
+    prefixField: false
+    type: Textarea
+    rows: 2
+    label: 'Adresse'

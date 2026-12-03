@@ -21,18 +21,31 @@ final class Taxonomy
         'agentisch' => 'Agentische Systeme',
     ];
 
+    /**
+     * Teilmärkte (Stand KIOS-6, Dez. 2026) — einzige Quelle für Use Case, Formulare,
+     * Filter, Karte, Markdown, JSON-LD und MCP. Alte Werte: siehe MARKET_LEGACY.
+     */
     public const MARKET = [
-        'musik' => 'Musikwirtschaft',
-        'buch' => 'Buchmarkt',
-        'kunst' => 'Kunstmarkt',
-        'film' => 'Filmwirtschaft',
-        'rundfunk' => 'Rundfunkwirtschaft',
-        'darstellende-kuenste' => 'Markt für darstellende Künste',
-        'design' => 'Designwirtschaft',
-        'architektur' => 'Architekturmarkt',
-        'presse' => 'Pressemarkt',
-        'werbung' => 'Werbemarkt',
-        'software-games' => 'Software- / Games-Industrie',
+        'design' => 'Design',
+        'werbung' => 'Werbung und Kommunikation',
+        'medien' => 'Medien, Presse und Publishing',
+        'film' => 'Film und Animation',
+        'games' => 'Games',
+        'musik' => 'Musik',
+        'fotografie' => 'Fotografie',
+        'architektur' => 'Architektur',
+        'mode' => 'Mode',
+        'kunst' => 'Kunst und Performing Arts',
+        'xr' => 'XR/AR/VR und immersive Medien',
+    ];
+
+    /** Alte Teilmarkt-Werte (elf Teilmärkte der KKW) → neue Werte; genutzt vom Upgrade-Wizard */
+    public const MARKET_LEGACY = [
+        'buch' => 'medien',
+        'presse' => 'medien',
+        'rundfunk' => 'medien',
+        'darstellende-kuenste' => 'kunst',
+        'software-games' => 'games',
     ];
 
     public const REGION = [
@@ -48,12 +61,7 @@ final class Taxonomy
         'neckar-alb' => 'Neckar-Alb',
         'donau-iller' => 'Donau-Iller',
         'bodensee-oberschwaben' => 'Bodensee-Oberschwaben',
-    ];
-
-    public const STATUS = [
-        'pilot' => 'Experiment / Pilot',
-        'einsatz' => 'Im Einsatz',
-        'skaliert' => 'Skaliert / Standard',
+        'extern' => 'außerhalb BW (Referenzfall)',
     ];
 
     public const EVENT_TYPE = [
@@ -70,14 +78,25 @@ final class Taxonomy
         'all-rights-reserved' => ['Alle Rechte vorbehalten', ''],
     ];
 
-    /** Standard-Abschnitte des Dokumentationsrasters (Vorschläge im Backend, Demo-Inhalte) */
+    /** Tiefe der Dokumentation (KIOS-4) */
+    public const DEPTH = [
+        'usecase' => 'Use Case',
+        'landkarte' => 'Landkarte',
+    ];
+
+    /**
+     * Dokumentationsraster der Tiefe „Use Case“: acht Abschnitte in fester Reihenfolge.
+     * Feld in tt_content => Überschrift. Abschnitt 8 ist zugleich der Adaptionsleitfaden.
+     */
     public const RASTER = [
-        'Ausgangslage & Problem',
-        'Lösung & Umsetzung',
-        'Ergebnis & Wirkung',
-        'Aufwand, Kosten & Ressourcen',
-        'Learnings & Stolpersteine',
-        'Recht, Daten & Ethik',
+        'mk7_problem' => 'Problem',
+        'mk7_architecture' => 'Lösungsarchitektur',
+        'mk7_models' => 'Modelle und Werkzeuge',
+        'mk7_effort' => 'Aufwand',
+        'mk7_pitfalls' => 'Stolpersteine',
+        'mk7_economics' => 'Wirtschaftlichkeit',
+        'mk7_sovereignty' => 'Souveränität',
+        'mk7_adapt' => 'Übertragbarkeit',
     ];
 
     public static function label(string $group, ?string $value): string
@@ -89,7 +108,7 @@ final class Taxonomy
             'apptype' => self::APPTYPE,
             'market' => self::MARKET,
             'region' => self::REGION,
-            'status' => self::STATUS,
+            'depth' => self::DEPTH,
             'eventType' => self::EVENT_TYPE,
             'license' => array_map(static fn(array $l): string => $l[0], self::LICENSE),
             default => [],

@@ -56,7 +56,7 @@ TCEFORM.pages {
 # Listenmodul: Anmeldungen als CSV/JSON exportierbar, sinnvolle Spalten
 mod.web_list {
     table.tx_mk7site_registration.displayFields = first_name,last_name,email,organisation,source,crdate
-    table.tx_mk7site_submission.displayFields = title,name,email,status,source,crdate
+    table.tx_mk7site_submission.displayFields = name,organisation,place,email,market,status,source,channel,crdate
     table.tx_mk7site_newsletter.displayFields = email,name,confirmed,forwarded,crdate
     displayColumnSelector = 1
     noExportRecordsLinks = 0

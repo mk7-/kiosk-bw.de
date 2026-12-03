@@ -148,20 +148,26 @@ final class DemoContentCommand extends Command
 
     private function useCase(int $pid, array $c): void
     {
-        $raster = [];
-        foreach (['mk7_challenge', 'mk7_solution', 'mk7_result', 'mk7_effort', 'mk7_learnings', 'mk7_ethics'] as $i => $field) {
-            if (trim((string)($c[$field] ?? '')) !== '') {
-                $raster[] = ['title' => Taxonomy::RASTER[$i], 'text' => $c[$field]];
-            }
-        }
-        $this->ce($pid, 'mk7_use_case', [
+        $fields = [
             'header' => $c['title'],
+            'mk7_depth' => $c['mk7_depth'] ?? 'usecase',
             'mk7_summary' => $c['mk7_summary'],
-            'mk7_apptype' => $c['mk7_apptype'], 'mk7_market' => $c['mk7_market'], 'mk7_status' => $c['mk7_status'],
-            'mk7_org' => $c['mk7_org'], 'mk7_tools' => $c['mk7_tools'],
-            'mk7_adapt' => $c['mk7_adapt'], 'mk7_prompt' => $c['mk7_prompt'], 'mk7_license' => 'cc-by-4.0',
+            'mk7_takeaway' => $c['mk7_takeaway'] ?? '',
+            'mk7_apptype' => $c['mk7_apptype'], 'mk7_market' => $c['mk7_market'],
+            'mk7_maker' => $c['mk7_maker'] ?? '', 'mk7_org' => $c['mk7_org'], 'mk7_org_url' => $c['mk7_org_url'] ?? '',
+            'mk7_checked' => $this->ts($c['mk7_checked'] ?? '2026-12-01 00:00'),
+            'mk7_tools' => $c['mk7_tools'] ?? '',
+            'mk7_prompt' => $c['mk7_prompt'] ?? '', 'mk7_license' => 'cc-by-4.0',
             'mk7_place' => $c['mk7_place'], 'mk7_region' => $c['mk7_region'], 'mk7_lat' => $c['mk7_lat'], 'mk7_lng' => $c['mk7_lng'],
-        ], files: ['assets' => [$c['image']]], collections: ['mk7_raster' => $raster]);
+        ];
+        // Acht feste Abschnitte; „Modelle und Werkzeuge“ fällt in den Demos aus den Werkzeug-Schlagworten
+        foreach (array_keys(Taxonomy::RASTER) as $field) {
+            $fields[$field] = $c[$field] ?? '';
+        }
+        if ($fields['mk7_models'] === '' && ($c['mk7_tools'] ?? '') !== '' && $fields['mk7_depth'] === 'usecase') {
+            $fields['mk7_models'] = '<p>Eingesetzt werden ' . htmlspecialchars((string)$c['mk7_tools']) . '.</p>';
+        }
+        $this->ce($pid, 'mk7_use_case', $fields, files: ['assets' => [$c['image']]]);
     }
 
     private function event(int $pid, array $e): void

@@ -10,4 +10,4 @@
 - JS: ES-Module via Importmap `@mk7/site/…`, Vendor nach `npm run vendor` lokal.
 - Demo-Inhalte: `ddev exec vendor/bin/typo3 mk7site:demo --force` (DataHandler-NEW-IDs ohne Unterstrich!).
 - Visuelle Kontrolle: Playwright mit `channel: 'chrome'`.
-- Use Case/Termin = Content Blocks `mk7_use_case`/`mk7_event` auf Standardseiten (keine Seitentypen); Raster = Collection `mk7_raster`.
+- Use Case/Termin = Content Blocks `mk7_use_case`/`mk7_event` auf Standardseiten (keine Seitentypen); acht feste Abschnitte = RTE-Felder laut `Taxonomy::RASTER` (die alte Collection `mk7_raster` ist migriert).

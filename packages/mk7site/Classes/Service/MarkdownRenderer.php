@@ -85,12 +85,16 @@ final class MarkdownRenderer
         ];
         if ($e['type'] === 'case') {
             $fm += array_filter([
+                'tiefe' => $e['depthLabel'],
                 'anwendungstyp' => $e['apptypeLabel'],
                 'teilmarkt' => $e['marketLabel'],
+                'ort' => $e['place'],
                 'region' => $e['regionLabel'],
-                'reifegrad' => $e['statusLabel'],
-                'akteur' => $e['org'],
+                'macher' => $e['maker'],
+                'organisation' => $e['org'],
+                'link' => $e['orgUrl'],
                 'werkzeuge' => $e['tools'] ? '[' . implode(', ', $e['tools']) . ']' : '',
+                'stand' => $e['checked'],
                 'lizenz' => Taxonomy::label('license', $e['license']),
             ]);
         }
@@ -114,34 +118,52 @@ final class MarkdownRenderer
 
     private function caseBody(array $e): string
     {
-        $row = $e['row'];
         $meta = array_filter([
-            'Anwendungstyp' => $e['apptypeLabel'],
+            'Macher' => implode(', ', array_filter([$e['maker'], $e['org']])) . ($e['orgUrl'] ? ' (' . $e['orgUrl'] . ')' : ''),
+            'Ort' => $e['place'],
+            'Region' => $e['regionLabel'],
             'Teilmarkt' => $e['marketLabel'],
-            'Region' => trim($e['regionLabel'] . ($e['place'] ? ' · ' . $e['place'] : ''), ' ·'),
-            'Akteur' => $e['org'] . ($e['orgUrl'] ? ' (' . $e['orgUrl'] . ')' : ''),
-            'Werkzeuge' => implode(', ', $e['tools']),
-            'Reifegrad' => $e['statusLabel'],
+            'Anwendungstyp' => $e['apptypeLabel'],
+            'Tiefe' => $e['depthLabel'],
+            'Koordinaten' => $e['lat'] ? $e['lat'] . ', ' . $e['lng'] : '',
+            'Stand' => $e['checkedTs'] ? date('d.m.Y', $e['checkedTs']) : '',
+            'Lizenz' => Taxonomy::label('license', $e['license']),
         ]);
         $out = ["| Merkmal | Wert |\n|---|---|"];
         foreach ($meta as $k => $v) {
             $out[0] .= "\n| {$k} | " . str_replace('|', '\|', $v) . ' |';
         }
-        foreach (array_values($e['raster']) as $i => $block) {
-            $out[] = '## ' . ($i + 1) . ' · ' . $block['title'] . (trim($block['text']) !== '' ? "\n\n" . $this->md($block['text']) : '');
+        if (trim(strip_tags($e['takeaway'])) !== '') {
+            $out[] = "## Was andere daraus mitnehmen\n\n" . $this->md($e['takeaway']);
+        }
+        foreach ($e['raster'] as $block) {
+            $title = $block['field'] === 'mk7_adapt' ? $block['title'] . ' – mit Anleitung' : $block['title'];
+            $text = $this->md($block['text']);
+            if ($block['field'] === 'mk7_models' && $e['tools'] !== []) {
+                $text .= "\n\nWerkzeuge: " . implode(', ', $e['tools']);
+            }
+            $out[] = '## ' . $block['no'] . ' · ' . $title . "\n\n" . $text;
         }
         return implode("\n\n", $out);
     }
 
+    /** Prompt-Vorlage (nur Tiefe „Use Case“) und Material-Links */
     private function adaptBody(array $e): string
     {
         $row = $e['row'];
         $out = [];
-        if (trim((string)($row['mk7_adapt'] ?? '')) !== '') {
-            $out[] = "## Adaptionsleitfaden\n\n" . $this->md((string)$row['mk7_adapt']);
+        if ($e['depth'] !== 'landkarte' && trim((string)($row['mk7_prompt'] ?? '')) !== '') {
+            $out[] = "## Prompt-Vorlage\n\nPlatzhalter in [ECKIGEN KLAMMERN] durch das eigene Arbeitsumfeld ersetzen und in das eigene KI-Modell kopieren.\n\n```text\n" . trim((string)$row['mk7_prompt']) . "\n```";
         }
-        if (trim((string)($row['mk7_prompt'] ?? '')) !== '') {
-            $out[] = "## Prompt-Gerüst\n\nPlatzhalter in [ECKIGEN KLAMMERN] durch das eigene Arbeitsumfeld ersetzen und in das eigene KI-Modell kopieren.\n\n```text\n" . trim((string)$row['mk7_prompt']) . "\n```";
+        $material = array_filter([
+            'One-Pager' => $this->link($e['onepager']),
+            'Werkstattformat' => $this->link($e['workshop']),
+        ]);
+        if ($material !== []) {
+            $out[] = "## Material\n\n" . implode("\n", array_map(static fn(string $k, string $v): string => "- [{$k}]({$v})", array_keys($material), $material));
+        }
+        if ($e['depth'] === 'landkarte' && $e['orgUrl'] !== '') {
+            $out[] = 'Zum Macher: ' . $this->link($e['orgUrl']);
         }
         return implode("\n\n", $out);
     }
@@ -296,6 +318,14 @@ final class MarkdownRenderer
 
     private function link(string $link): string
     {
+        $link = strtok(trim($link), ' ') ?: '';
+        if (preg_match('#^t3://file\?uid=(\d+)#', $link, $m)) {
+            try {
+                return $this->absolute((string)\TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Resource\ResourceFactory::class)->getFileObject((int)$m[1])->getPublicUrl());
+            } catch (\Throwable) {
+                return '';
+            }
+        }
         if (preg_match('#^t3://page\?uid=(\d+)#', $link, $m) && $this->site !== null) {
             try {
                 return (string)$this->site->getRouter()->generateUri((int)$m[1]);

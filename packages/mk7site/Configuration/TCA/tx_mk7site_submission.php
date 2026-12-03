@@ -5,8 +5,8 @@ declare(strict_types=1);
 return [
     'ctrl' => [
         'title' => 'Case-Einreichung',
-        'label' => 'title',
-        'label_alt' => 'name,status',
+        'label' => 'name',
+        'label_alt' => 'organisation,place,status',
         'label_alt_force' => true,
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
@@ -14,16 +14,20 @@ return [
         'default_sortby' => 'crdate DESC',
         'enablecolumns' => ['disabled' => 'hidden'],
         'iconfile' => 'EXT:mk7site/Resources/Public/Icons/record-submission.svg',
-        'searchFields' => 'title,name,email,organisation,description',
+        'searchFields' => 'title,name,email,organisation,place,description,link',
     ],
     'columns' => [
-        'title' => ['label' => 'Titel des Use Case', 'config' => ['type' => 'input', 'size' => 60]],
+        'title' => ['label' => 'Titel (alte Einreichungen)', 'config' => ['type' => 'input', 'size' => 60, 'readOnly' => true]],
         'name' => ['label' => 'Name', 'config' => ['type' => 'input']],
         'email' => ['label' => 'E-Mail', 'config' => ['type' => 'email']],
-        'organisation' => ['label' => 'Organisation', 'config' => ['type' => 'input']],
+        'organisation' => ['label' => 'Organisation oder „solo“', 'config' => ['type' => 'input']],
+        'place' => ['label' => 'Ort', 'config' => ['type' => 'input']],
         'market' => ['label' => 'Teilmarkt', 'config' => ['type' => 'input']],
+        'link' => ['label' => 'Link', 'config' => ['type' => 'link', 'allowedTypes' => ['url']]],
+        'crdate' => ['label' => 'Eingegangen am', 'config' => ['type' => 'datetime', 'readOnly' => true]],
+        'channel' => ['label' => 'Eingang', 'config' => ['type' => 'input', 'readOnly' => true]],
         'region' => ['label' => 'Region', 'config' => ['type' => 'input']],
-        'description' => ['label' => 'Beschreibung', 'config' => ['type' => 'text', 'rows' => 10]],
+        'description' => ['label' => 'Was macht die KI-Anwendung?', 'config' => ['type' => 'text', 'rows' => 10]],
         'attachment' => ['label' => 'Anhang', 'config' => ['type' => 'file', 'maxitems' => 3]],
         'source' => ['label' => 'Quelle (QR-Code / Station)', 'config' => ['type' => 'input', 'readOnly' => true]],
         'status' => [
@@ -44,9 +48,10 @@ return [
         'payload' => ['label' => 'Alle Formulardaten (JSON)', 'config' => ['type' => 'text', 'rows' => 4, 'readOnly' => true]],
     ],
     'types' => [
-        '0' => ['showitem' => 'status, hidden, title, --palette--;;person, market, region, description, attachment, source, --div--;Intern, note, payload'],
+        '0' => ['showitem' => 'status, hidden, --palette--;;person, market, description, link, attachment, --palette--;;origin, --div--;Intern, note, title, region, payload'],
     ],
     'palettes' => [
-        'person' => ['showitem' => 'name, email, --linebreak--, organisation'],
+        'person' => ['showitem' => 'name, email, --linebreak--, organisation, place'],
+        'origin' => ['label' => 'Herkunft', 'showitem' => 'crdate, source, channel'],
     ],
 ];

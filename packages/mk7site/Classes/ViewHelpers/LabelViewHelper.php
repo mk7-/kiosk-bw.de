@@ -12,7 +12,7 @@ final class LabelViewHelper extends AbstractViewHelper
 {
     public function initializeArguments(): void
     {
-        $this->registerArgument('group', 'string', 'apptype | market | region | status | eventType | license', true);
+        $this->registerArgument('group', 'string', 'apptype | market | region | depth | eventType | license', true);
         $this->registerArgument('value', 'mixed', 'Wert', false, null);
     }
 

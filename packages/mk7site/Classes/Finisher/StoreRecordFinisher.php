@@ -19,6 +19,7 @@ use TYPO3\CMS\Form\Domain\Finishers\AbstractFinisher;
  *   table: tx_mk7site_registration
  *   storage: current | <site-setting-key>   (pid = aktuelle Seite oder Ordner aus Site-Settings)
  *   mapping: { column: elementIdentifier, … }
+ *   values: { column: 'fester Wert', … }      (z. B. Eingangskanal)
  *   files: { column: elementIdentifier }     (Uploads → sys_file_reference)
  *   event: true                               (Termin-Titel/-Beginn der aktuellen Seite mitschreiben)
  */
@@ -28,6 +29,7 @@ final class StoreRecordFinisher extends AbstractFinisher
         'table' => '',
         'storage' => 'current',
         'mapping' => [],
+        'values' => [],
         'files' => [],
         'event' => false,
     ];
@@ -53,6 +55,9 @@ final class StoreRecordFinisher extends AbstractFinisher
                 $value = implode(', ', array_filter($value, 'is_scalar'));
             }
             $row[$column] = is_bool($value) ? (int)$value : mb_substr(trim((string)$value), 0, 10000);
+        }
+        foreach ((array)$this->parseOption('values') as $column => $value) {
+            $row[$column] = (string)$value;
         }
         if ($this->parseOption('event') && $site instanceof Site) {
             $event = GeneralUtility::makeInstance(Catalog::class)->byUid($site, $pageId);

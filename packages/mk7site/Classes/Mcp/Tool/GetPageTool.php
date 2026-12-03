@@ -20,7 +20,7 @@ final class GetPageTool extends AbstractKioskTool implements McpToolHandlerInter
     /**
      * @param string $ref Seiten-UID oder Pfad, z. B. "/use-cases/ki-uebertitel"
      */
-    #[McpTool(name: 'kiosk_get_page', description: 'Liefert einen Use Case, Termin oder eine Seite von KI-OSK BW vollständig als Markdown (inkl. Dokumentationsraster, Adaptionsleitfaden und Prompt-Gerüst).')]
+    #[McpTool(name: 'kiosk_get_page', description: 'Liefert einen Use Case, Termin oder eine Seite von KI-OSK BW vollständig als Markdown (inkl. acht Abschnitten, Übertragbarkeit mit Anleitung, Prompt-Vorlage und Material).')]
     public function execute(string $ref): string
     {
         $site = $this->site();

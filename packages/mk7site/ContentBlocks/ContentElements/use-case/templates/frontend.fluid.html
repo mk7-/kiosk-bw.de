@@ -1,67 +1,92 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-  Use Case: Kopf (Einordnung, Akteur, Werkzeuge, Medium) · Dokumentationsraster (Collection) · Adaption. „Verwandte Use Cases“ rendert das Seitentemplate am Seitenende.
-  Rendert mehrere Sections direkt unter <main> — weitere Inhaltselemente der Seite stehen davor/danach.
+  Use Case in zwei Tiefen:
+  – „Landkarte“: Kopf · Was die Anwendung macht · Was andere daraus mitnehmen · Link zum Macher
+  – „Use Case“: zusätzlich acht feste Abschnitte (Abschnitt 8 = Übertragbarkeit/Adaption) · Prompt-Vorlage · Material
+  Rendert mehrere Sections direkt unter <main>. „Verwandte Use Cases“ rendert das Seitentemplate am Seitenende.
 </f:comment>
 <f:variable name="c" value="{mk7:catalog(type: 'case', uid: data.pid)}" />
+<f:variable name="full" value="{f:if(condition: '{c.depth} == \'landkarte\'', then: '0', else: '1')}" />
 
 <section id="c{data.uid}" class="use-case w-limited pt-l pb-s" aria-labelledby="case-title-{data.uid}">
 	<f:if condition="{settings.kiosk.pages.cases}">
 		<p class="crumb"><f:link.page pageUid="{settings.kiosk.pages.cases}">← Alle Use Cases</f:link.page></p>
 	</f:if>
 	<hgroup>
-		<p class="label">Use Case<f:if condition="{c.apptypeLabel}"> · {c.apptypeLabel}</f:if></p>
+		<p class="label">{c.depthLabel}<f:if condition="{c.apptypeLabel}"> · {c.apptypeLabel}</f:if></p>
 		<h1 id="case-title-{data.uid}">{data.header}</h1>
 	</hgroup>
 	<p class="lead">{data.mk7_summary}</p>
 	<dl class="facts">
+		<f:if condition="{c.maker} || {c.org}">
+			<div><dt>Macher</dt><dd>
+				<f:if condition="{c.maker}">{c.maker}<f:if condition="{c.org}"><br></f:if></f:if>
+				<f:if condition="{c.org}"><f:if condition="{c.maker}"><f:then><small>{c.org}</small></f:then><f:else>{c.org}</f:else></f:if></f:if>
+				<f:if condition="{data.mk7_org_url.url}"><br><f:link.typolink parameter="{data.mk7_org_url}" class="arrow">Website</f:link.typolink></f:if>
+			</dd></div>
+		</f:if>
+		<f:if condition="{c.place} || {c.regionLabel}"><div><dt>Ort</dt><dd>{c.place -> mk7:or(alternative: c.regionLabel)}<f:if condition="{c.place} && {c.regionLabel}"><br><small>Region {c.regionLabel}</small></f:if></dd></div></f:if>
 		<f:if condition="{c.marketLabel}"><div><dt>Teilmarkt</dt><dd>{c.marketLabel}</dd></div></f:if>
-		<f:if condition="{c.regionLabel} || {c.place}"><div><dt>Region</dt><dd>{c.place -> mk7:or(alternative: c.regionLabel)}<f:if condition="{c.place} && {c.regionLabel}"><br><small>Region {c.regionLabel}</small></f:if></dd></div></f:if>
-		<f:if condition="{c.org}"><div><dt>Akteur</dt><dd><f:if condition="{data.mk7_org_url.url}"><f:then><f:link.typolink parameter="{data.mk7_org_url}">{c.org}</f:link.typolink></f:then><f:else>{c.org}</f:else></f:if></dd></div></f:if>
-		<f:if condition="{c.tools}"><div><dt>Werkzeuge</dt><dd><f:for each="{c.tools}" as="tool"><span class="tag">{tool}</span> </f:for></dd></div></f:if>
-		<f:if condition="{c.statusLabel}"><div><dt>Reifegrad</dt><dd>{c.statusLabel}</dd></div></f:if>
+		<f:if condition="{c.apptypeLabel}"><div><dt>Anwendungstyp</dt><dd>{c.apptypeLabel}</dd></div></f:if>
+		<f:if condition="{c.checkedTs}"><div><dt>Stand</dt><dd><time datetime="{c.checked}">{c.checkedTs -> f:format.date(format: 'd.m.Y')}</time></dd></div></f:if>
 		<div><dt>Lizenz</dt><dd>{mk7:label(group: 'license', value: data.mk7_license)}</dd></div>
 	</dl>
 	<f:if condition="{data.assets.0}">
 		<f:render partial="Media" arguments="{file: data.assets.0, ratio: '16/9', eager: 1, caption: 1, class: 'visual'}" />
 	</f:if>
+	<f:if condition="{data.mk7_takeaway}">
+		<div class="takeaway">
+			<h2 class="label">Was andere daraus mitnehmen</h2>
+			<div class="text"><f:format.html>{data.mk7_takeaway}</f:format.html></div>
+		</div>
+	</f:if>
+	<f:if condition="!{full} && {data.mk7_org_url.url}">
+		<p class="actions"><f:link.typolink parameter="{data.mk7_org_url}" class="button">Zum Macher: {c.org -> mk7:or(alternative: c.maker)}</f:link.typolink></p>
+	</f:if>
 	<f:render partial="Page/Tools" arguments="{pageId: data.pid, isRoot: 0, title: data.header, settings: settings, variant: 'case', inline: 1}" />
 </section>
 
-<f:if condition="{data.raster}">
+<f:if condition="{full} && {c.raster}">
 	<section class="use-case-raster w-limited pt-m pb-m" aria-label="Dokumentation">
 		<nav class="toc" aria-label="Inhalt dieses Use Case">
-			<p class="label">Raster</p>
+			<p class="label">Inhalt</p>
 			<ol role="list">
-				<f:for each="{data.raster}" as="block" iteration="i">
-					<li><a href="#raster-{data.uid}-{i.cycle}">{block.title}</a></li>
+				<f:for each="{c.raster}" as="block">
+					<li><a href="#{f:if(condition: '{block.field} == \'mk7_adapt\'', then: 'adaption', else: 'abschnitt-{block.no}')}" data-no="0{block.no}">{block.title}</a></li>
 				</f:for>
-				<f:if condition="{data.mk7_adapt} || {data.mk7_prompt}"><li><a href="#adaption"><b>Adaption</b></a></li></f:if>
+				<f:if condition="{data.mk7_prompt} || {data.mk7_onepager.url} || {data.mk7_workshop.url}"><li><a href="#material" data-no="+"><b>Prompt &amp; Material</b></a></li></f:if>
 			</ol>
 		</nav>
 		<div class="raster">
-			<f:for each="{data.raster}" as="block" iteration="i">
-				<article id="raster-{data.uid}-{i.cycle}" class="block" aria-labelledby="raster-{data.uid}-{i.cycle}-h">
-					<h2 id="raster-{data.uid}-{i.cycle}-h"><span class="no" aria-hidden="true">{f:if(condition: '{i.cycle} < 10', then: '0')}{i.cycle}</span> {block.title}</h2>
-					<f:if condition="{block.text}"><div class="text"><f:format.html>{block.text}</f:format.html></div></f:if>
+			<f:for each="{c.raster}" as="block">
+				<f:variable name="anchor" value="{f:if(condition: '{block.field} == \'mk7_adapt\'', then: 'adaption', else: 'abschnitt-{block.no}')}" />
+				<article id="{anchor}" class="block{f:if(condition: '{block.field} == \'mk7_adapt\'', then: ' guide')}" aria-labelledby="{anchor}-h">
+					<h2 id="{anchor}-h"><span class="no" aria-hidden="true">0{block.no}</span> {block.title}<f:if condition="{block.field} == 'mk7_adapt'"><small>mit Anleitung</small></f:if></h2>
+					<div class="text"><f:format.html>{block.text}</f:format.html></div>
+					<f:if condition="{block.field} == 'mk7_models' && {c.tools}">
+						<p class="tags"><f:for each="{c.tools}" as="tool"><span class="tag">{tool}</span> </f:for></p>
+					</f:if>
 				</article>
 			</f:for>
 		</div>
 	</section>
 </f:if>
 
-<f:if condition="{data.mk7_adapt} || {data.mk7_prompt}">
-	<section class="use-case-adapt w-limited pt-l pb-l theme-muted" id="adaption" aria-labelledby="adapt-title-{data.uid}">
+<f:if condition="({full} && {data.mk7_prompt}) || {data.mk7_onepager.url} || {data.mk7_workshop.url}">
+	<section class="use-case-adapt w-limited pt-l pb-l theme-muted" id="material" aria-labelledby="material-title-{data.uid}">
 		<hgroup>
 			<p class="label">Nachnutzen</p>
-			<h2 id="adapt-title-{data.uid}">Auf dein Arbeitsumfeld übertragen</h2>
+			<h2 id="material-title-{data.uid}">Prompt &amp; Material</h2>
 		</hgroup>
-		<f:if condition="{data.mk7_adapt}">
-			<div class="text guide"><f:format.html>{data.mk7_adapt}</f:format.html></div>
+		<f:if condition="{data.mk7_onepager.url} || {data.mk7_workshop.url}">
+			<ul class="material" role="list">
+				<f:if condition="{data.mk7_onepager.url}"><li><f:link.typolink parameter="{data.mk7_onepager}" class="button ghost">One-Pager</f:link.typolink></li></f:if>
+				<f:if condition="{data.mk7_workshop.url}"><li><f:link.typolink parameter="{data.mk7_workshop}" class="button ghost">Werkstattformat</f:link.typolink></li></f:if>
+			</ul>
 		</f:if>
-		<f:if condition="{data.mk7_prompt}">
+		<f:if condition="{full} && {data.mk7_prompt}">
 			<div class="prompt-wrap">
-				<p class="label">Prompt-Gerüst</p>
+				<p class="label">Prompt-Vorlage</p>
 				<p class="hint">Fülle die Platzhalter aus, kopiere den Prompt und nutze ihn in deinem eigenen KI-Modell. <strong>Nichts davon wird auf dieser Plattform verarbeitet.</strong></p>
 				<f:render partial="Prompt" arguments="{code: data.mk7_prompt, lang: 'prompt', id: 'prompt-case-{data.uid}', title: data.header}" />
 			</div>

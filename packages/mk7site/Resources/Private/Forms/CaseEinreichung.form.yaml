@@ -12,18 +12,21 @@ finishers:
       table: tx_mk7site_submission
       storage: kiosk.pages.submissionStorage
       mapping:
-        title: title
-        description: description
-        market: market
         name: name
         email: email
         organisation: organisation
+        place: place
+        market: market
+        description: description
+        link: link
         source: source
+      values:
+        channel: 'Plattform-Formular'
       files:
         attachment: file
   - identifier: EmailToReceiver
     options:
-      subject: 'Neue Case-Einreichung: {title}'
+      subject: 'Neue Case-Einreichung: {name} ({organisation}, {place})'
       recipients:
         '{site:receiver}': 'KI-OSK BW Redaktion'
       senderAddress: '{site:from}'
@@ -42,87 +45,85 @@ finishers:
       attachUploads: false
       addHtmlPart: true
       title: 'Danke, {name}!'
-      message: 'Wir haben deinen Use Case „{title}“ erhalten und melden uns, sobald wir ihn gesichtet haben. Deine Angaben im Überblick:'
+      message: 'Wir haben deine Einreichung erhalten und melden uns, sobald wir sie gesichtet haben – gegebenenfalls mit Rückfragen per Mail. Veröffentlicht wird nichts ohne Absprache. Deine Angaben im Überblick:'
   - identifier: Confirmation
     options:
-      message: '<p class="lead"><strong>Danke!</strong> Dein Use Case ist bei uns angekommen. Wir melden uns per E-Mail.</p><p>Noch mehr Ideen? <a href="?">Einfach noch einen einreichen.</a></p>'
+      message: '<p class="lead"><strong>Danke!</strong> Deine Einreichung ist bei uns angekommen. Wir melden uns per E-Mail.</p><p>Noch eine Idee? <a href="?">Einfach noch eine einreichen.</a></p>'
 renderables:
   - identifier: page-1
     type: Page
     label: ''
     renderables:
-      - identifier: title
-        type: Text
-        label: 'Wie heißt dein Use Case?'
-        properties:
-          fluidAdditionalAttributes:
-            placeholder: 'z. B. KI-gestützte Übertitel im Theater'
-            autocomplete: 'off'
-            required: required
-            maxlength: '160'
-          elementDescription: 'Ein Satz genügt.'
-        validators:
-          - identifier: NotEmpty
-          - identifier: StringLength
-            options: { minimum: 3, maximum: 160 }
-      - identifier: description
-        type: Textarea
-        label: 'Was macht ihr mit KI – und was hat es gebracht?'
-        properties:
-          fluidAdditionalAttributes:
-            placeholder: 'Werkzeug, Ablauf, Ergebnis … Tipp: Mikrofon-Taste der Handy-Tastatur zum Diktieren nutzen.'
-            rows: '6'
-            required: required
-            enterkeyhint: 'next'
-            autocapitalize: 'sentences'
-          elementDescription: 'Stichworte reichen. Diktieren statt Tippen: Mikrofon auf der Tastatur antippen.'
-        validators:
-          - identifier: NotEmpty
-          - identifier: StringLength
-            options: { minimum: 20, maximum: 8000 }
-      - identifier: market
-        type: SingleSelect
-        label: 'Teilmarkt (optional)'
-        properties:
-          prependOptionLabel: '— bitte wählen —'
-          options:
-            musik: 'Musikwirtschaft'
-            buch: 'Buchmarkt'
-            kunst: 'Kunstmarkt'
-            film: 'Filmwirtschaft'
-            rundfunk: 'Rundfunkwirtschaft'
-            darstellende-kuenste: 'Darstellende Künste'
-            design: 'Designwirtschaft'
-            architektur: 'Architekturmarkt'
-            presse: 'Pressemarkt'
-            werbung: 'Werbemarkt'
-            software-games: 'Software / Games'
-            andere: 'Anderes / weiß nicht'
       - identifier: row-person
         type: GridRow
         renderables:
           - identifier: name
             type: Text
-            label: 'Dein Name'
+            label: 'Name'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
               fluidAdditionalAttributes: { autocomplete: name, required: required }
             validators:
               - identifier: NotEmpty
+          - identifier: organisation
+            type: Text
+            label: 'Organisation'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
+              fluidAdditionalAttributes: { autocomplete: organization, required: required, placeholder: 'oder „solo“' }
+              elementDescription: 'Ohne Organisation einfach „solo“ eintragen.'
+            validators:
+              - identifier: NotEmpty
+      - identifier: row-contact
+        type: GridRow
+        renderables:
+          - identifier: place
+            type: Text
+            label: 'Ort'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
+              fluidAdditionalAttributes: { autocomplete: address-level2, required: required }
+            validators:
+              - identifier: NotEmpty
           - identifier: email
             type: Email
-            label: 'E-Mail (für Rückfragen)'
+            label: 'E-Mail'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
               fluidAdditionalAttributes: { autocomplete: email, inputmode: email, required: required }
             validators:
               - identifier: NotEmpty
               - identifier: EmailAddress
-      - identifier: organisation
-        type: Text
-        label: 'Organisation (optional)'
+      - identifier: market
+        type: SingleSelect
+        label: 'Teilmarkt'
         properties:
-          fluidAdditionalAttributes: { autocomplete: organization }
+          prependOptionLabel: '— bitte wählen —'
+          fluidAdditionalAttributes: { required: required }
+          # Die elf Teilmärkte ergänzt FormTaxonomyOptions aus Taxonomy::MARKET; hier nur die Zusatzoption
+          options:
+            weiss-nicht: 'weiß nicht'
+        validators:
+          - identifier: NotEmpty
+      - identifier: description
+        type: Textarea
+        label: 'Was macht deine KI-Anwendung?'
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: 'Werkzeug, Ablauf, Ergebnis … Stichworte reichen.'
+            rows: '6'
+            required: required
+            autocapitalize: 'sentences'
+          elementDescription: 'Diktieren statt Tippen: Mikrofon auf der Handy-Tastatur antippen.'
+        validators:
+          - identifier: NotEmpty
+          - identifier: StringLength
+            options: { minimum: 20, maximum: 8000 }
+      - identifier: link
+        type: Url
+        label: 'Link (optional)'
+        properties:
+          fluidAdditionalAttributes: { inputmode: url, placeholder: 'https://' }
       - identifier: file
         type: FileUpload
         label: 'Datei (optional, z. B. Foto, PDF, Präsentation)'
@@ -140,11 +141,35 @@ renderables:
         validators:
           - identifier: FileSize
             options: { minimum: '0K', maximum: '15M' }
+      - identifier: conditions
+        type: Fieldset
+        label: 'Bitte bestätigen'
+        renderables:
+          - identifier: check_bw
+            type: Checkbox
+            label: 'Sitz in Baden-Württemberg'
+            validators:
+              - identifier: NotEmpty
+          - identifier: check_size
+            type: Checkbox
+            label: 'Höchstens 250 Leute'
+            validators:
+              - identifier: NotEmpty
+          - identifier: check_students
+            type: Checkbox
+            label: 'Kein Studierendenprojekt'
+            validators:
+              - identifier: NotEmpty
       - identifier: consent
         type: Checkbox
-        label: 'Ich bin einverstanden, dass KI-OSK BW meine Angaben zur Prüfung und Dokumentation des Use Case verarbeitet und mich dazu kontaktiert.'
+        label: 'Ich willige ein, dass KI-OSK BW meine Angaben zur Prüfung verarbeitet und mich per E-Mail für Rückfragen kontaktiert. <a href="{privacy}">Datenschutzerklärung</a>'
         validators:
           - identifier: NotEmpty
+      - identifier: notice
+        type: StaticText
+        label: ''
+        properties:
+          text: 'Mit der Einreichung wird nichts veröffentlicht.'
       - identifier: source
         type: Hidden
         defaultValue: ''

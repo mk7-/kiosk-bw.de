@@ -169,7 +169,9 @@ lib.parseFunc_RTE {
 # Formulare (EXT:form) als Extbase-Plugin — eingebunden vom Content Block
 # "Formular" und auf Termin-Seiten:  <f:cObject typoscriptObjectPath="lib.form.Newsletter" />
 # --------------------------------------------------------------------
-lib.form {
+# Ungecacht (COA_INT): Herkunft (?quelle=) und Vorbelegungen werden pro Aufruf gesetzt,
+# nicht einmalig beim Erzeugen des Seitencaches.
+lib.formPlugin {
     CaseEinreichung = EXTBASEPLUGIN
     CaseEinreichung {
         extensionName = Form
@@ -182,4 +184,14 @@ lib.form {
     Newsletter.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/Newsletter.form.yaml
     Kontakt < .CaseEinreichung
     Kontakt.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/Kontakt.form.yaml
+}
+lib.form {
+    CaseEinreichung = COA_INT
+    CaseEinreichung.10 < lib.formPlugin.CaseEinreichung
+    TerminAnmeldung = COA_INT
+    TerminAnmeldung.10 < lib.formPlugin.TerminAnmeldung
+    Newsletter = COA_INT
+    Newsletter.10 < lib.formPlugin.Newsletter
+    Kontakt = COA_INT
+    Kontakt.10 < lib.formPlugin.Kontakt
 }

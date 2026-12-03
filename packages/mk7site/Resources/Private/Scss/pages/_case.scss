@@ -14,9 +14,15 @@ main > section.use-case {
     dd { font-weight: 500; small { color: var(--muted); font-weight: 400; } }
   }
   > figure.visual { margin-top: var(--space-xs); }
+  > .takeaway {
+    border-top: 1px solid var(--line-strong); padding-top: 1.25rem; display: grid; gap: 0.75rem;
+    h2.label { font-size: var(--step--1); }
+  }
+  > p.actions { margin-top: 0.25rem; }
   > .page-tools { margin-top: 0.5rem; }
   @include up(l) {
     > :is(hgroup, .lead) { grid-column: content-start / span #{cols(0.8)}; }
+    > .takeaway { grid-column: content-start / span #{cols(0.66)}; }
   }
 }
 main > section.use-case-raster {
@@ -25,8 +31,8 @@ main > section.use-case-raster {
     > .raster { grid-column: col #{line(0.33)} / content-end; }
   }
   nav.toc {
-    ol { margin-top: 0.75rem; display: grid; gap: 0.15rem; counter-reset: toc; }
-    a { display: flex; gap: 0.6rem; padding: 0.35rem 0; text-decoration: none; color: var(--muted); font-size: var(--step--1); transition: color 0.2s; &::before { counter-increment: toc; content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--step--2); padding-top: 0.15em; } }
+    ol { margin-top: 0.75rem; display: grid; gap: 0.15rem; }
+    a { display: flex; gap: 0.6rem; padding: 0.35rem 0; text-decoration: none; color: var(--muted); font-size: var(--step--1); transition: color 0.2s; &::before { content: attr(data-no); min-width: 2ch; font-family: var(--font-mono); font-size: var(--step--2); padding-top: 0.15em; } }
     a:hover, a.is-current { color: var(--fg); }
     @include down(l) { display: none; }
   }
@@ -34,13 +40,19 @@ main > section.use-case-raster {
   .block { border-top: 1px solid var(--line-strong); padding-top: 1.25rem; display: grid; gap: 1rem; }
   .block h2 { font-size: var(--step-3); display: flex; gap: 0.9rem; align-items: baseline; }
   .block .no { font: 500 var(--step--1) / 1 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+  .block h2 small { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
+  .block .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 }
 main > section.use-case-adapt {
   @include up(l) {
     > hgroup { grid-column: content-start / span #{cols(0.5)}; }
-    > .guide { grid-column: content-start / span #{cols(0.42)}; align-self: start; }
-    > .prompt-wrap { grid-column: col #{line(0.46)} / content-end; grid-row: 2 / span 2; }
+    > ul.material { grid-column: content-start / span #{cols(0.42)}; align-self: start; }
+    > .prompt-wrap { grid-column: col #{line(0.46)} / content-end; grid-row: 1 / span 2; align-self: start; }
   }
-  .guide ol { list-style: none; padding: 0; counter-reset: s; li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 3rem; border-top: 1px solid var(--line); &::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font: 500 var(--step--1) var(--font-mono); color: var(--muted); } } }
+  ul.material { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .prompt-wrap { display: grid; gap: 0.75rem; .hint { font-size: var(--step--1); color: var(--muted); } }
+}
+// Abschnitt 8 (Übertragbarkeit): Anleitung als nummerierte Schritte
+main > section.use-case-raster .block.guide {
+  ol { list-style: none; padding: 0; counter-reset: s; li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 3rem; border-top: 1px solid var(--line); &::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font: 500 var(--step--1) var(--font-mono); color: var(--muted); } } }
 }
