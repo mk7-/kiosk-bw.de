@@ -212,11 +212,11 @@ settings:
   kiosk.contact.funding:
     label: 'Förderhinweis (Footer)'
     type: text
-    default: 'Gefördert durch das Ministerium für Wirtschaft, Arbeit und Tourismus Baden-Württemberg.'
+    default: 'Gefördert durch das Ministerium für Wirtschaft, Handwerk und Tourismus Baden-Württemberg.'
     category: kiosk.contact
   kiosk.contact.fundingLogoSvg:
     label: 'Förderlogo als SVG-Code'
-    description: 'Logo des Ministeriums inkl. „Gefördert durch“. Farben als currentColor – dann schwarz auf hell, weiß im Fuß und im dunklen Modus. Leer = Textfassung.'
+    description: 'Nur zum Austauschen: SVG-Code mit currentColor. Leer = mitgeliefertes Landeslogo „Gefördert durch Baden-Württemberg“ (Resources/Public/Images/funding-bw.svg).'
     type: text
     default: ''
     category: kiosk.contact

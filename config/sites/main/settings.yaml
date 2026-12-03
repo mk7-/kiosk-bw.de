@@ -12,3 +12,4 @@ kiosk:
     newsletterStorage: 164
   design:
     sticker: 218
+    displayFont: true

@@ -6,12 +6,14 @@ namespace Mk7\Mk7site\ViewHelpers;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
- * Förderhinweis aus den Site-Settings (kiosk.contact.funding / fundingLogoSvg) – überall einsetzbar:
- * Fuß, Logos-Block, Über-Seite. Das Logo nutzt currentColor → schwarz auf hell, weiß auf dunkel.
- * Ohne Logo-Code: Textfassung im Aufbau des Landeslogos („Gefördert durch | Baden-Württemberg …“).
+ * Förderhinweis – überall einsetzbar: Fuß, Logos-Block, Über-Seite.
+ * Logo: Site-Setting kiosk.contact.fundingLogoSvg, sonst das mitgelieferte Landeslogo
+ * (Resources/Public/Images/funding-bw.svg, „Gefördert durch“). currentColor → dunkel auf hell, weiß auf dunkel.
+ * Fehlt beides: Textfassung im Aufbau des Landeslogos.
  */
 final class FundingViewHelper extends AbstractViewHelper
 {
@@ -34,6 +36,10 @@ final class FundingViewHelper extends AbstractViewHelper
         $settings = $site->getSettings();
         $text = (string)$settings->get('kiosk.contact.funding', '');
         $logo = (string)$settings->get('kiosk.contact.fundingLogoSvg', '');
+        if (!str_contains($logo, '<svg')) {
+            $file = GeneralUtility::getFileAbsFileName('EXT:mk7site/Resources/Public/Images/funding-bw.svg');
+            $logo = is_file($file) ? (string)file_get_contents($file) : '';
+        }
         $class = trim('funding ' . (string)$this->arguments['class']);
 
         if (str_contains($logo, '<svg')) {
