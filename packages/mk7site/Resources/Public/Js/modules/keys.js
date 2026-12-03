@@ -28,7 +28,7 @@ export function toggleGrid() {
 }
 
 // Kürzel-Anzeige: ⌘ am Mac, sonst „Strg“ (Taste funktioniert überall mit beiden)
-const isMac = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
+const isMac = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
 const swap = (s) => s.replace(/⌘(\S?)/g, (_, c) => (c ? 'Strg ' + c : 'Strg'));
 function modLabels() {
   if (isMac) return;
