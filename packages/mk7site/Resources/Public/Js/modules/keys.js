@@ -27,7 +27,20 @@ export function toggleGrid() {
   document.body.append(overlay);
 }
 
+// Kürzel-Anzeige: ⌘ am Mac, sonst „Strg“ (Taste funktioniert überall mit beiden)
+const isMac = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
+const swap = (s) => s.replace(/⌘(\S?)/g, (_, c) => (c ? 'Strg ' + c : 'Strg'));
+function modLabels() {
+  if (isMac) return;
+  document.querySelectorAll('[data-mod]').forEach((el) => {
+    if (el.title) el.title = swap(el.title);
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) if (n.nodeValue.includes('⌘')) n.nodeValue = swap(n.nodeValue);
+  });
+}
+
 export function keys() {
+  modLabels();
   let prefix = null;
   addEventListener('keydown', (e) => {
     const t = e.target;
