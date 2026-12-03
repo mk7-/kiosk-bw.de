@@ -8,12 +8,13 @@
 				<f:if condition="{c.image}">
 					<figure class="media ratio" style="--ratio: 16/9"><img src="{c.image}" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
 				</f:if>
-				<p class="label">{c.apptypeLabel}</p>
+				<p class="label">{c.apptypeLabel}<f:if condition="{c.region} == 'extern'"> · Referenzfall außerhalb BW</f:if></p>
 				<h3><a href="{c.path}" class="stretched" itemprop="url"><span itemprop="name">{c.title}</span></a></h3>
 				<p class="summary">{c.summary}</p>
 				<p class="meta">
 					<f:if condition="{c.marketLabel}"><span>{c.marketLabel}</span></f:if>
-					<f:if condition="{c.regionLabel}"><span>{c.regionLabel}</span></f:if>
+					<f:if condition="{c.place}"><f:then><span>{c.place}</span></f:then><f:else><f:if condition="{c.regionLabel} && {c.region} != 'extern'"><span>{c.regionLabel}</span></f:if></f:else></f:if>
+					<f:if condition="{c.depth} == 'usecase'"><span class="fill">Use Case</span></f:if>
 				</p>
 			</article>
 		</li>

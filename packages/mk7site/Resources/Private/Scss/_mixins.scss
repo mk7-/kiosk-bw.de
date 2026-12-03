@@ -28,9 +28,8 @@ $bp: (s: 30rem, m: 48rem, l: 64rem, xl: 90rem);
 }
 
 @mixin focus {
-  outline: 2px solid var(--fg);
+  outline: var(--stroke) solid var(--fg);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 // Rasterlinie bei Anteil $fraction (0 = Inhaltsbeginn), z. B. line(0.5) → Mitte

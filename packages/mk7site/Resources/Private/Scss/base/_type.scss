@@ -1,5 +1,6 @@
 @use '../mixins' as *;
 
+// Typo nach Figma „Grundlagen“: H1 in der Display-Schrift, sonst Schibsted Grotesk 650
 h1, h2, h3, h4, h5 {
   font-weight: 650;
   line-height: 1.02;
@@ -10,12 +11,20 @@ h1, h2, h3, h4, h5 {
   hyphenate-limit-chars: 10 4 4;
   overflow-wrap: break-word;
 }
-h1 { font-size: var(--step-5); letter-spacing: -0.045em; line-height: 0.95; }
+h1, .display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--step-5);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
 h2 { font-size: var(--step-4); }
 h3 { font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.1; }
 h4 { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.2; }
-h5 { font-size: var(--step-0); }
+h5 { font-size: var(--step-0); letter-spacing: -0.01em; line-height: 1.2; }
 h1 em, h2 em { font-style: normal; color: var(--muted); }
+// Datum/Zahl groß (Termin-Tag): Mono 500
+.num { font-family: var(--font-mono); font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; }
 
 p, ul, ol, dl, blockquote, pre, table { text-wrap: pretty; }
 
@@ -24,7 +33,7 @@ p, ul, ol, dl, blockquote, pre, table { text-wrap: pretty; }
   color: var(--muted);
   &::before { content: '— '; }
 }
-.sub { font-size: var(--step-1); color: var(--muted); margin-top: 0.75em; }
+.sub { font-size: var(--step-3); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05; margin-top: 0.35em; }
 .lead, .lead p { font-size: var(--step-1); line-height: 1.4; letter-spacing: -0.01em; }
 .small { font-size: var(--step--1); }
 
@@ -41,8 +50,8 @@ div.text {
   li + li { margin-top: 0.35em; }
   ol { list-style: decimal-leading-zero; }
   ol li::marker { font-family: var(--font-mono); font-size: 0.85em; color: var(--muted); }
-  blockquote { border-left: 2px solid var(--fg); padding-left: 1em; font-size: var(--step-1); }
-  code, kbd { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 0.25rem; }
+  blockquote { border-left: var(--stroke) solid var(--fg); padding-left: 1em; font-size: var(--step-1); }
+  code, kbd { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 0.1em 0.35em; }
   table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
   th, td { text-align: left; padding: 0.6em 0.5em; border-bottom: 1px solid var(--line); vertical-align: top; }
   a.arrow::after { content: ' →'; }
@@ -61,8 +70,13 @@ kbd {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 0.15em 0.6em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  padding: 0.3em 0.75em;
   margin: 0 0.25em 0.35em 0;
+  &.fill, &.badge-like { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 }

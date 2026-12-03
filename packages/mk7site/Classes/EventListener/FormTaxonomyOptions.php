@@ -15,6 +15,7 @@ use TYPO3\CMS\Form\Event\AfterFormIsBuiltEvent;
  * Eine Quelle für die Teilmärkte: Feld „market“ bekommt die Werte aus Taxonomy::MARKET;
  * in der Formular-YAML stehen nur formularspezifische Zusatzoptionen (z. B. „weiß nicht“), die ans Ende kommen.
  * Platzhalter {privacy} in Labels → Link auf die Datenschutzseite (Site-Setting kiosk.pages.privacy).
+ * Case-Einreichung: ist kiosk.pages.submitThanks gesetzt, leitet das Formular nach dem Absenden dorthin weiter.
  */
 #[AsEventListener('mk7site/form-taxonomy-options')]
 final class FormTaxonomyOptions
@@ -32,6 +33,10 @@ final class FormTaxonomyOptions
         $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
         $site = $request instanceof ServerRequestInterface ? $request->getAttribute('site') : null;
         $privacy = $site instanceof Site ? (int)$site->getSettings()->get('kiosk.pages.privacy', 0) : 0;
+        $thanks = $site instanceof Site ? (int)$site->getSettings()->get('kiosk.pages.submitThanks', 0) : 0;
+        if ($thanks > 0 && $form->getIdentifier() === 'case-einreichung') {
+            $form->createFinisher('Redirect', ['pageUid' => $thanks]);
+        }
         foreach ($form->getElements() as $element) {
             $label = $element->getLabel();
             if (str_contains($label, '{privacy}')) {

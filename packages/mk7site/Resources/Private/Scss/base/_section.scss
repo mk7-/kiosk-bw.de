@@ -18,23 +18,28 @@ main > section:first-child.hero { padding-top: var(--header-h); }
 .h-half { min-height: 50svh; align-content: center; }
 .h-screen { min-height: 100svh; align-content: center; }
 
-// Farbschemata pro Section — funktionieren in Hell und Dunkel
+// Farbschemata pro Section (Figma „Farbschemata“): Seite · Gedämpft · Invertiert · Akzent · Fuß
+// Invertiert und Fuß sind in beiden Themen gleich (Violett bzw. Nachtviolett).
 .theme-muted { --bg: var(--surface); }
-.theme-invert {
-  --bg: var(--ink);
-  --fg: var(--paper);
-  --surface: color-mix(in srgb, var(--paper) 8%, var(--ink));
-  --muted: color-mix(in srgb, var(--paper) 62%, var(--ink));
-  --line: color-mix(in srgb, var(--paper) 18%, transparent);
+@mixin on-dark($bg) {
+  --bg: #{$bg};
+  --fg: #fafafa;
+  --surface: color-mix(in srgb, #fafafa 7%, #{$bg});
+  --muted: color-mix(in srgb, #fafafa 66%, #{$bg});
+  --line: color-mix(in srgb, #fafafa 18%, transparent);
+  --line-strong: color-mix(in srgb, #fafafa 70%, transparent);
   color-scheme: dark;
 }
-:root[data-theme='dark'] .theme-invert { color-scheme: light; }
+.theme-invert { @include on-dark(#32203f); }
+.theme-foot, body > footer { @include on-dark(var(--foot)); }
 .theme-accent {
   --bg: var(--accent);
   --fg: var(--on-accent);
-  --muted: color-mix(in srgb, var(--on-accent) 70%, var(--accent));
+  --muted: color-mix(in srgb, var(--on-accent) 72%, var(--accent));
   --line: color-mix(in srgb, var(--on-accent) 22%, transparent);
-  --surface: color-mix(in srgb, var(--on-accent) 8%, var(--accent));
+  --line-strong: color-mix(in srgb, var(--on-accent) 70%, transparent);
+  --surface: color-mix(in srgb, #fff 30%, var(--accent));
+  color-scheme: light;
 }
 
 // Trennlinie zwischen zwei Sections gleicher Farbe — dezent wie kisss

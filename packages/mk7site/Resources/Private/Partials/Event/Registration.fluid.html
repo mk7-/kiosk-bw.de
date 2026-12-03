@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Termin · Anmeldung (Figma 5.21, Gedämpft) – am Seitenende. Externer Dienst (Link) oder Formular der Plattform.</f:comment>
+<f:variable name="now" value="{f:format.date(date: 'now', format: 'U')}" />
+<f:variable name="isPast" value="{f:if(condition: '!{e.tbd} && {e.endTs -> mk7:or(alternative: e.startTs)} < {now}', then: 1, else: 0)}" />
+<f:variable name="closed" value="{f:if(condition: '{isPast} || ({e.regDeadlineTs} && {e.regDeadlineTs} < {now})', then: 1, else: 0)}" />
+<f:if condition="{e.registration} && !{e.tbd}">
+	<section class="event-register w-limited pt-l pb-l theme-muted" id="anmeldung" aria-labelledby="reg-title">
+		<hgroup class="head"><p class="label">Anmeldung</p><h2 id="reg-title">{f:if(condition: closed, then: 'Anmeldung geschlossen', else: 'Dabei sein')}</h2></hgroup>
+		<f:if condition="{closed}">
+			<f:then><p class="text">Für diesen Termin ist keine Anmeldung mehr möglich.<f:if condition="{settings.kiosk.pages.events}"> <f:link.page pageUid="{settings.kiosk.pages.events}">Zu den nächsten Terminen</f:link.page></f:if></p></f:then>
+			<f:else>
+				<div class="text">
+					<p>Die Teilnahme ist kostenlos.<f:if condition="{e.regUrl}"> Die Anmeldung läuft über einen externen Dienst.</f:if><f:if condition="{e.regDeadlineTs}"> Anmeldeschluss: {e.regDeadlineTs -> f:format.date(pattern: 'd. MMMM yyyy, HH:mm', locale: 'de-DE')} Uhr.</f:if></p>
+				</div>
+				<f:if condition="{e.regUrl}">
+					<f:then><p class="actions"><f:link.typolink parameter="{e.regUrl}" class="button" target="_blank" additionalAttributes="{rel: 'noopener'}">Kostenlos anmelden</f:link.typolink></p></f:then>
+					<f:else><f:cObject typoscriptObjectPath="lib.form.TerminAnmeldung" /></f:else>
+				</f:if>
+			</f:else>
+		</f:if>
+	</section>
+</f:if>
+</html>

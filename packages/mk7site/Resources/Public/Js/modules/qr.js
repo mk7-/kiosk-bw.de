@@ -5,7 +5,7 @@ export default async function qr() {
   const { default: qrcode } = await import('@mk7/site/vendor/qrcode.mjs');
   $$('[data-qr]').forEach((fig) => {
     const url = new URL(fig.dataset.qr, location.origin);
-    if (!url.searchParams.has('quelle')) url.searchParams.set('quelle', 'qr-' + (location.pathname.split('/').filter(Boolean).pop() || 'start'));
+    if (!url.searchParams.has('von')) url.searchParams.set('von', 'qr-' + (location.pathname.split('/').filter(Boolean).pop() || 'start'));
     const code = qrcode(0, 'M');
     code.addData(url.toString());
     code.make();

@@ -46,11 +46,14 @@ final class Catalog
         $now = time();
         $events = array_filter($this->all($site), static fn(array $e): bool => $e['type'] === 'event');
         $events = array_filter($events, static fn(array $e): bool => match ($when) {
-            'upcoming' => ($e['endTs'] ?: $e['startTs']) >= $now - 3600 * 6,
-            'past' => ($e['endTs'] ?: $e['startTs']) < $now - 3600 * 6,
+            // „Datum folgt“ (ohne Beginn) zählt als kommend
+            'upcoming' => !$e['startTs'] || ($e['endTs'] ?: $e['startTs']) >= $now - 3600 * 6,
+            'past' => $e['startTs'] && ($e['endTs'] ?: $e['startTs']) < $now - 3600 * 6,
             default => true,
         });
-        usort($events, static fn(array $a, array $b): int => $when === 'past' ? $b['startTs'] <=> $a['startTs'] : $a['startTs'] <=> $b['startTs']);
+        usort($events, static fn(array $a, array $b): int => $when === 'past'
+            ? $b['startTs'] <=> $a['startTs']
+            : [!$a['startTs'], $a['startTs']] <=> [!$b['startTs'], $b['startTs']]);
         return array_values($events);
     }
 
@@ -171,7 +174,10 @@ final class Catalog
             'endTs' => $end,
             'start' => $start ? date('c', $start) : null,
             'end' => $end ? date('c', $end) : null,
+            'dateText' => trim((string)($row['mk7_date_text'] ?? '')),
+            'tbd' => $type === 'event' && !$start,
             'registration' => (bool)($row['mk7_registration'] ?? false),
+            'regUrl' => trim((string)($row['mk7_reg_url'] ?? '')),
             'regDeadlineTs' => (int)($row['mk7_reg_deadline'] ?? 0),
             'regNote' => (string)($row['mk7_reg_note'] ?? ''),
             'license' => (string)($row['mk7_license'] ?? ''),

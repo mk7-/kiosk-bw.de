@@ -21,8 +21,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Legt den kompletten Seitenbaum mit Demo-Inhalten an (fiktiv, als „Demo“ gekennzeichnet):
- * Startseite mit allen Content Blocks, 5 Use Cases, 7 Termine, Karte, Einreichung,
- * Erkenntnisse, Über, Newsletter, Kontakt, Impressum, Datenschutz, 404 – und setzt
+ * Inhalte nach Figma (03.12.2026): Startseite, 5 Use Cases, 7 Termine (einer „Datum folgt“), Events,
+ * Workshops, Einreichen + Danke, Über, Karte, Erkenntnisse, Newsletter, Kontakt, Impressum, Datenschutz, 404,
+ * Bausteine-Ordner mit Störer – und setzt
  * die Seiten-IDs in den Site-Settings.
  *
  *   vendor/bin/typo3 mk7site:demo            (nur auf leerer Installation)
@@ -74,7 +75,7 @@ final class DemoContentCommand extends Command
 
         $io->section('Seitenbaum');
         $this->update('pages', $this->root, [
-            'title' => 'KI-OSK BW',
+            'title' => 'KI-osk BW',
             'nav_title' => 'Start',
             'seo_title' => 'KI um die Ecke – KI-Use-Cases der Kreativwirtschaft BW',
             'description' => 'Dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs: offene Use Cases, Tour durch die Regionen, Transfer-Workshops.',
@@ -83,7 +84,7 @@ final class DemoContentCommand extends Command
         ]);
 
         $p = [];
-        $p['cases'] = $this->page(['title' => 'Use Cases', 'slug' => '/use-cases', 'description' => 'Alle dokumentierten KI-Use-Cases der Kultur- und Kreativwirtschaft Baden-Württembergs – filterbar nach Anwendungstyp, Teilmarkt und Region.'], $this->root);
+        $p['cases'] = $this->page(['title' => 'Use Cases', 'slug' => '/use-cases', 'description' => 'Dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs – filterbar nach Anwendungstyp, Teilmarkt und Region.'], $this->root);
         // Use Cases und Termine: normale Seite (Navigation/SEO) + Inhaltselement mit allen Daten
         $cases = [];
         $caseData = [];
@@ -91,25 +92,28 @@ final class DemoContentCommand extends Command
             $cases[] = $uid = $this->page(['title' => $case['title'], 'slug' => $case['slug']], $p['cases'], end($cases) ?: null);
             $caseData[$uid] = $case;
         }
-        $p['events'] = $this->page(['title' => 'Termine', 'slug' => '/termine', 'description' => 'Tour-Stationen und Transfer-Workshops von KI-OSK BW 2027 – mit Anmeldung und Kalender.'], $this->root, $p['cases']);
+        $p['events'] = $this->page(['title' => 'Events', 'slug' => '/termine', 'description' => 'Stationen, Transfer-Workshops und Präsentationen des KI-osk BW – mit Anmeldung und Kalender.'], $this->root, $p['cases']);
         $events = [];
         $eventData = [];
         foreach (require __DIR__ . '/../../Resources/Private/Demo/events.php' as $i => $e) {
             $events[] = $uid = $this->page(['title' => $e['title'], 'slug' => $e['slug']], $p['events'], end($events) ?: null);
             $eventData[$uid] = $e + ['image' => 'imp-' . (($i % 6) + 1)];
         }
-        $p['map'] = $this->page(['title' => 'Karte', 'slug' => '/karte', 'description' => 'Alle Use Cases und Tour-Stationen auf der Karte Baden-Württembergs.'], $this->root, $p['events']);
-        $p['submit'] = $this->page(['title' => 'Case einreichen', 'slug' => '/einreichen', 'description' => 'Du nutzt KI in Kultur oder Kreativwirtschaft? Reich deinen Use Case in unter zwei Minuten ein.'], $this->root, $p['map']);
-        $p['insights'] = $this->page(['title' => 'Erkenntnisse', 'slug' => '/erkenntnisse', 'description' => 'Musteranalyse und Ergebnis-Landkarte: Was die Use Cases gemeinsam haben.'], $this->root, $p['submit']);
+        $p['workshops'] = $this->page(['title' => 'Workshops', 'slug' => '/workshops', 'description' => 'Transfer-Workshops: einen Use Case auf das eigene Büro, Studio oder Ensemble übertragen.'], $this->root, $p['events']);
+        $p['insights'] = $this->page(['title' => 'Erkenntnisse', 'slug' => '/erkenntnisse', 'nav_hide' => 1, 'description' => 'Musteranalyse und Ergebnis-Landkarte: Was die Use Cases gemeinsam haben.'], $this->root, $p['workshops']);
         $p['patterns'] = $this->page(['title' => 'Musteranalyse', 'slug' => '/erkenntnisse/musteranalyse', 'abstract' => 'Wiederkehrende Muster, Hürden und Gelingensbedingungen über alle Use Cases hinweg.'], $p['insights']);
         $p['landscape'] = $this->page(['title' => 'Ergebnis-Landkarte', 'slug' => '/erkenntnisse/ergebnis-landkarte', 'abstract' => 'Wo in Baden-Württemberg welche KI-Anwendungen entstehen – Regionen, Teilmärkte, Anwendungstypen.'], $p['insights'], $p['patterns']);
-        $p['about'] = $this->page(['title' => 'Über KI-OSK', 'slug' => '/ueber', 'description' => 'KI-OSK BW: Künstliche Intelligenz. Offen. Sichtbar. Konkret. – das Projekt, die Tour, das Team.'], $this->root, $p['insights']);
-        $p['newsletter'] = $this->page(['title' => 'Newsletter', 'slug' => '/newsletter', 'nav_hide' => 1], $this->root, $p['about']);
+        $p['about'] = $this->page(['title' => 'Über den KI-osk', 'nav_title' => 'KI-osk BW', 'slug' => '/ueber', 'description' => 'KI-osk BW zeigt, womit die Kultur- und Kreativwirtschaft in Baden-Württemberg schon arbeitet. Zum Nachnutzen und Übertragen.'], $this->root, $p['insights']);
+        $p['map'] = $this->page(['title' => 'Karte', 'slug' => '/karte', 'nav_hide' => 1, 'description' => 'Alle Use Cases und Stationen auf der Karte Baden-Württembergs.'], $this->root, $p['about']);
+        $p['submit'] = $this->page(['title' => 'Case einreichen', 'slug' => '/einreichen', 'nav_hide' => 1, 'description' => 'Was liegt bei dir in der Auslage? Reich deinen KI-Use-Case ein, am Handy in unter zwei Minuten.'], $this->root, $p['map']);
+        $p['thanks'] = $this->page(['title' => 'Danke', 'slug' => '/einreichen/danke', 'nav_hide' => 1, 'no_index' => 1, 'no_search' => 1], $p['submit']);
+        $p['newsletter'] = $this->page(['title' => 'Newsletter', 'slug' => '/newsletter', 'nav_hide' => 1], $this->root, $p['submit']);
         $p['contact'] = $this->page(['title' => 'Kontakt', 'slug' => '/kontakt', 'nav_hide' => 1], $this->root, $p['newsletter']);
         $p['imprint'] = $this->page(['title' => 'Impressum', 'slug' => '/impressum', 'nav_hide' => 1, 'no_index' => 1], $this->root, $p['contact']);
         $p['privacy'] = $this->page(['title' => 'Datenschutz', 'slug' => '/datenschutz', 'nav_hide' => 1], $this->root, $p['imprint']);
         $p['404'] = $this->page(['title' => 'Seite nicht gefunden', 'slug' => '/404', 'nav_hide' => 1, 'no_index' => 1, 'no_search' => 1], $this->root, $p['privacy']);
         $p['data'] = $this->page(['title' => 'Daten (Einreichungen, Newsletter)', 'doktype' => 254, 'slug' => '/daten'], $this->root, $p['404']);
+        $p['parts'] = $this->page(['title' => 'Bausteine (Störer u. a.)', 'doktype' => 254, 'slug' => '/bausteine'], $this->root, $p['data']);
         $io->text(sprintf('%d Seiten angelegt', count($p) + count($cases) + count($events)));
 
         $io->section('Inhalte');
@@ -119,6 +123,8 @@ final class DemoContentCommand extends Command
         foreach ($eventData as $uid => $e) {
             $this->event($uid, $e);
         }
+        $this->eventExtras($events[0], $events[1]);
+        $sticker = $this->ce($p['parts'], 'mk7_sticker', ['mk7_state' => 'mitmachen', 'mk7_form' => 'stamp', 'mk7_position' => 'top']);
         $this->home($p);
         $this->casesPage($p);
         $this->eventsPage($p);
@@ -131,11 +137,14 @@ final class DemoContentCommand extends Command
         $io->text(sprintf('%d Inhaltselemente angelegt', $this->n));
 
         $io->section('Site-Settings & Fehlerseite');
-        $this->siteWriter->writeSettings(self::SITE, ['kiosk' => ['pages' => [
-            'cases' => $p['cases'], 'events' => $p['events'], 'submit' => $p['submit'],
-            'newsletter' => $p['newsletter'], 'contact' => $p['contact'], 'imprint' => $p['imprint'],
-            'privacy' => $p['privacy'], 'submissionStorage' => $p['data'], 'newsletterStorage' => $p['data'],
-        ]]]);
+        $this->siteWriter->writeSettings(self::SITE, ['kiosk' => [
+            'pages' => [
+                'cases' => $p['cases'], 'events' => $p['events'], 'submit' => $p['submit'], 'submitThanks' => $p['thanks'],
+                'newsletter' => $p['newsletter'], 'contact' => $p['contact'], 'imprint' => $p['imprint'],
+                'privacy' => $p['privacy'], 'submissionStorage' => $p['data'], 'newsletterStorage' => $p['data'],
+            ],
+            'design' => ['sticker' => $sticker],
+        ]]);
         $this->errorPage($p['404']);
 
         $io->success('Fertig. Demo-Inhalte sind mit „(Demo)“ gekennzeichnet und können im Backend ersetzt werden.');
@@ -172,82 +181,112 @@ final class DemoContentCommand extends Command
 
     private function event(int $pid, array $e): void
     {
+        $tbd = ($e['start'] ?? '') === '';
         $this->ce($pid, 'mk7_event', [
             'header' => $e['title'], 'mk7_summary' => $e['summary'], 'mk7_kind' => $e['type'],
-            'mk7_start' => $this->ts($e['start']), 'mk7_end' => $this->ts($e['end']),
+            'mk7_start' => $tbd ? 0 : $this->ts($e['start']), 'mk7_end' => $tbd || $e['end'] === '' ? 0 : $this->ts($e['end']),
+            'mk7_date_text' => $e['date_text'] ?? '',
             'mk7_place' => $e['place'], 'mk7_address' => $e['address'], 'mk7_region' => $e['region'],
-            'mk7_lat' => $e['lat'], 'mk7_lng' => $e['lng'], 'mk7_registration' => 1, 'mk7_reg_note' => $e['note'],
-            'mk7_reg_deadline' => $this->ts($e['start']) - 86400 * 2,
+            'mk7_lat' => $e['lat'], 'mk7_lng' => $e['lng'], 'mk7_registration' => $e['registration'] ?? 1, 'mk7_reg_note' => $e['note'],
+            'mk7_reg_url' => $e['reg_url'] ?? '',
+            'mk7_reg_deadline' => $tbd ? 0 : $this->ts($e['start']) - 86400 * 2,
         ], files: ['assets' => [$e['image']]]);
+    }
+
+    /** Termin-Detail nach Figma: Blöcke auf der Terminseite (Ablauf, Ort, „Dazu gehört“, FAQ) */
+    private function eventExtras(int $station, int $workshop): void
+    {
+        $this->ce($station, 'mk7_text', ['mk7_label' => 'Worum es geht', 'header' => 'Was dich | erwartet', 'bodytext' => '<p>Ein Abend mit drei Anwendungen aus der Region, zum Anfassen und Nachfragen. Zwei, drei Sätze: Was diese Region mitbringt und was du an dem Abend siehst. (Beispieltext)</p>', 'mk7_text_cols' => 'aside']);
+        $this->ce($station, 'mk7_steps', ['mk7_label' => 'Ablauf', 'header' => 'Auslage, Theke, | Büdchen', 'mk7_steps_layout' => 'rows', 'mk7_theme' => 'accent', 'mk7_pt' => 'l', 'mk7_pb' => 'l'], collections: ['mk7_steps' => [
+            ['title' => 'Die Auslage', 'meta' => '18:30', 'text' => '<p>Die Macher zeigen ihre Anwendung, je zehn Minuten. (Beispieltext)</p>'],
+            ['title' => 'Über die Theke', 'meta' => '19:15', 'text' => '<p>Werkstatt-Tische, je Case einer. Du fragst, sie zeigen. (Beispieltext)</p>'],
+            ['title' => 'Vorm Büdchen', 'meta' => '20:15', 'text' => '<p>Austausch bei einem Getränk. (Beispieltext)</p>'],
+        ]]);
+        $this->ce($station, 'mk7_text', ['mk7_label' => 'Ort', 'header' => 'So kommst du hin', 'bodytext' => '<p><strong>Name des Orts, Straße, Stuttgart (folgt)</strong></p><p>Bahn und Bus, Parken, Barrierefreiheit: je ein Satz. (Beispieltext)</p>', 'mk7_text_cols' => 'aside']);
+        $this->ce($station, 'mk7_event_list', ['mk7_label' => 'Dazu gehört', 'header' => 'Eine Woche später: | der Workshop', 'mk7_when' => 'upcoming', 'mk7_event_type' => 'workshop', 'mk7_event_limit' => 3, 'mk7_first_large' => 0]);
+        $this->ce($station, 'mk7_accordion', ['mk7_label' => 'Gut zu wissen', 'header' => 'Kurz geklärt', 'mk7_is_faq' => 1, 'mk7_exclusive' => 1], collections: ['mk7_faq' => [
+            ['title' => 'Was kostet die Teilnahme?', 'text' => '<p>Nichts. Der Abend ist kostenlos.</p>', 'open' => 1],
+            ['title' => 'Für wen ist der Abend?', 'text' => '<p>Für alle aus der Kultur- und Kreativwirtschaft, die sehen wollen, wie andere KI einsetzen. (Beispieltext)</p>'],
+            ['title' => 'Wird fotografiert und gefilmt?', 'text' => '<p>Ja, für den Rückblick auf der Terminseite. Sag uns vor Ort Bescheid, wenn du nicht ins Bild willst. (Beispieltext)</p>'],
+            ['title' => 'An wen wende ich mich?', 'text' => '<p>Schreib uns über das Kontaktformular. (Beispieltext)</p>'],
+        ]]);
     }
 
     private function home(array $p): void
     {
         $r = $this->root;
         $this->ce($r, 'mk7_hero', [
-            'mk7_label' => 'KI um die Ecke',
-            'header' => 'Künstliche Intelligenz. | Offen. Sichtbar. | *Konkret.*',
+            'header' => 'Künstliche | Intelligenz. | Offen. Sichtbar. | *Konkret.*',
             'header_layout' => 1,
-            'bodytext' => '<p>Dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs – als offene Use Cases zum Nachmachen, auf Tour durch die Regionen und in Transfer-Workshops.</p>',
-            'mk7_link' => 't3://page?uid=' . $p['cases'], 'mk7_link_label' => 'Use Cases entdecken',
-            'mk7_link2' => 't3://page?uid=' . $p['submit'], 'mk7_link2_label' => 'Eigenen Case einreichen',
-            'mk7_hero_mode' => 'type', 'mk7_text_pos' => 'bottom-left', 'mk7_height' => 'full', 'mk7_scrim' => 'soft', 'mk7_scroll_hint' => 1,
-            'mk7_width' => 'full', 'mk7_pt' => '0', 'mk7_pb' => 'm', 'mk7_parallax' => '-0.08',
-        ], files: ['mk7_svg' => ['kiosk-lines'], 'assets' => ['hero']]);
-        $this->ce($r, 'mk7_marquee', ['header' => 'KI um die Ecke', 'mk7_speed' => 40, 'mk7_width' => 'full', 'mk7_pt' => 'xs', 'mk7_pb' => 'xs', 'mk7_theme' => 'invert', 'mk7_reveal' => '']);
-        $this->ce($r, 'mk7_facts', ['mk7_label' => 'Das Projekt 2027', 'header' => 'Fünf Use Cases. | Eine Tour durchs Land.', 'mk7_pt' => 'l'], collections: ['mk7_facts' => [
-            ['value' => '5', 'caption' => 'dokumentierte Use Cases', 'text' => 'Als offene, strukturierte Wissensprodukte – Markdown inklusive.'],
-            ['value' => '4', 'caption' => 'Anwendungstypen', 'text' => 'Generativ, Workflow, eigene Werkzeuge, Agenten.'],
-            ['value' => '11', 'caption' => 'Teilmärkte', 'text' => 'Von Musik bis Games – die ganze Kreativwirtschaft.'],
-            ['value' => '6', 'caption' => 'Tour-Stationen', 'text' => 'Plus Transfer-Workshops zum Selbermachen.'],
+            'bodytext' => '<p>Dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs – als offene Use Cases zum Nachmachen, an Abenden in den Regionen und in Transfer-Workshops.</p>',
+            'mk7_hero_mode' => 'split', 'mk7_text_pos' => 'center-left', 'mk7_height' => 'auto', 'mk7_scrim' => 'none',
+            'mk7_width' => 'full', 'mk7_pt' => '0', 'mk7_pb' => '0', 'mk7_reveal' => '',
+        ], files: ['assets' => ['hero']]);
+        $this->ce($r, 'mk7_facts', ['mk7_label' => 'Das Projekt 2027', 'header' => 'Fünf Use Cases. | Eine Tour durchs Land.'], collections: ['mk7_facts' => [
+            ['value' => '5', 'caption' => 'Use Cases', 'text' => 'dokumentiert, offen und nach einem Raster'],
+            ['value' => '4', 'caption' => 'Anwendungstypen', 'text' => 'von generativer Produktion bis zu agentischen Systemen'],
+            ['value' => '11', 'caption' => 'Teilmärkte', 'text' => 'der Kultur- und Kreativwirtschaft'],
+            ['value' => '5', 'caption' => 'Stationen', 'text' => 'in den Regionen Baden-Württembergs'],
         ]]);
-        $this->ce($r, 'mk7_case_list', ['mk7_label' => 'Use Cases', 'header' => 'Was andere schon | mit KI machen', 'bodytext' => '<p>Jeder Case folgt demselben Raster – von der Ausgangslage bis zum Prompt-Gerüst zum Kopieren. <a href="t3://page?uid=' . $p['cases'] . '" class="arrow">Alle Use Cases mit Filter und Karte</a></p>', 'mk7_show_filter' => 0, 'mk7_show_map' => 0, 'mk7_view' => 'grid', 'mk7_max_items' => 6]);
-        $this->ce($r, 'mk7_case_map', ['mk7_label' => 'Karte', 'header' => 'KI um die Ecke – | auch bei dir.', 'bodytext' => '<p>Use Cases und Tour-Stationen in ganz Baden-Württemberg. Die gestrichelte Linie zeigt die Route der Tour 2027.</p><p><a href="t3://page?uid=' . $p['events'] . '" class="button">Alle Termine</a></p>', 'mk7_layers' => 'both', 'mk7_route' => 1, 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
-        $this->ce($r, 'mk7_event_list', ['mk7_label' => 'Nächste Termine', 'header' => 'Komm vorbei.', 'mk7_when' => 'upcoming', 'mk7_event_limit' => 4, 'mk7_link' => 't3://page?uid=' . $p['events'], 'mk7_link_label' => 'Alle Termine & Workshops', 'mk7_link2' => '/termine.ics', 'mk7_link2_label' => 'Kalender abonnieren']);
-        $this->ce($r, 'mk7_carousel', ['mk7_label' => 'Impressionen', 'header' => 'So sieht KI | um die Ecke aus.', 'mk7_slider_mode' => 'carousel', 'mk7_per_view' => '2.5', 'mk7_nav' => 1, 'mk7_dots' => 1, 'mk7_wrap' => 0, 'mk7_counter' => 1, 'mk7_slide_ratio' => '4/3', 'mk7_pt' => 'l'], collections: ['mk7_slides' => array_map(
-            fn(int $i): array => ['title' => ['Werkbank', 'Live-Demo', 'Offene Fragerunde', 'Case-Einreichung am Stand', 'Transfer-Workshop', 'Ergebnisse'][$i - 1] . ' (Demo-Bild)', 'text' => '<p>Platzhalter – Fotos der Tour folgen.</p>', '_files' => ['media' => ['imp-' . $i]]],
-            range(1, 6)
-        )]);
-        $this->ce($r, 'mk7_text_media', ['mk7_label' => 'Nachnutzen', 'header' => 'Kopieren. Anpassen. | Ausprobieren.', 'bodytext' => '<p>Jeder Use Case kommt mit einem <strong>Adaptionsleitfaden</strong> und einem <strong>Prompt-Gerüst</strong>: Platzhalter ausfüllen, in dein eigenes KI-Modell kopieren, loslegen. Die Verarbeitung passiert bei dir – nicht auf dieser Plattform.</p><p>Und für Maschinen: jede Seite gibt es als Markdown, dazu <code>llms.txt</code>, JSON-API und Feeds.</p>', 'mk7_media_pos' => 'left', 'mk7_media_size' => 'half', 'mk7_ratio' => '4/5', 'mk7_valign' => 'center', 'mk7_parallax' => '-0.08', 'mk7_link' => '/llms.txt', 'mk7_link_label' => 'llms.txt ansehen'], files: ['assets' => ['case-2']]);
-        $this->ce($r, 'mk7_prompt', ['mk7_label' => 'Probier es aus', 'header' => 'Dein erster Prompt', 'bodytext' => '<p>Fülle die Felder aus und öffne den Prompt direkt in deinem KI-Werkzeug.</p>', 'mk7_code' => "Ich arbeite in der [TEILMARKT, z. B. Musikwirtschaft] in Baden-Württemberg.\nUnser Team: [TEAMGRÖSSE] Personen, Schwerpunkt [SCHWERPUNKT].\nWiederkehrende Aufgabe, die viel Zeit kostet: [AUFGABE].\n\nSchlage mir drei konkrete Wege vor, diese Aufgabe mit KI zu unterstützen – einen generativen, einen mit Workflow-Automatisierung und einen mit einem kleinen eigenen Werkzeug. Nenne jeweils Aufwand, Risiken und einen ersten Schritt für morgen.", 'mk7_code_lang' => 'prompt', 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
-        $this->ce($r, 'mk7_accordion', ['mk7_label' => 'FAQ', 'header' => 'Fragen & Antworten', 'mk7_is_faq' => 1, 'mk7_exclusive' => 1], collections: ['mk7_faq' => [
-            ['title' => 'Was ist KI-OSK BW?', 'text' => '<p>Ein Projekt, das dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs sichtbar und nachnutzbar macht – mit offenen Use Cases, einer Tour durch die Regionen und Transfer-Workshops.</p>', 'open' => 1],
-            ['title' => 'Kann ich die Use Cases frei nutzen?', 'text' => '<p>Ja. Die Dokumentationen stehen unter offener Lizenz (in der Regel CC BY 4.0). Jeder Case ist als Markdown abrufbar und kann direkt in ein eigenes KI-Modell übernommen werden.</p>'],
-            ['title' => 'Verarbeitet die Plattform meine Daten mit KI?', 'text' => '<p>Nein. Prompt-Gerüste füllst du in deinem Browser aus und nutzt sie in deinem eigenen KI-Werkzeug. „Frag KI-OSK“ durchsucht nur die öffentlichen Plattforminhalte – ohne KI-Modell, alles bleibt auf dem Server.</p>'],
-            ['title' => 'Wie reiche ich einen eigenen Use Case ein?', 'text' => '<p>Über das kurze Formular – auf dem Handy in unter zwei Minuten, per QR-Code direkt an den Tour-Stationen. Diktieren statt Tippen funktioniert über die Mikrofon-Taste der Tastatur.</p>'],
-            ['title' => 'Was kostet die Teilnahme an Tour und Workshops?', 'text' => '<p>Nichts. Das Projekt wird vom Land Baden-Württemberg gefördert. Für Workshops ist eine Anmeldung nötig, weil die Plätze begrenzt sind.</p>'],
+        $this->ce($r, 'mk7_marquee', ['header' => 'Aufdecken | Aufbereiten | Aufmachen | Übertragen', 'mk7_speed' => 40, 'mk7_width' => 'full', 'mk7_pt' => '0', 'mk7_pb' => '0', 'mk7_theme' => 'accent', 'mk7_reveal' => '']);
+        $this->ce($r, 'mk7_case_list', ['mk7_label' => 'Use Cases', 'header' => 'Was andere mit | KI machen', 'bodytext' => '<p>Jeder Case folgt demselben Raster – von der Ausgangslage bis zum Prompt-Gerüst zum Kopieren. <a href="t3://page?uid=' . $p['cases'] . '" class="arrow">Alle Use Cases mit Filter und Karte</a></p>', 'mk7_show_filter' => 0, 'mk7_show_map' => 0, 'mk7_view' => 'grid', 'mk7_max_items' => 4, 'mk7_order' => 'random']);
+        $this->ce($r, 'mk7_case_map', ['mk7_label' => 'Karte', 'header' => 'KI um die Ecke – | auch bei dir.', 'bodytext' => '<p>Use Cases und Stationen in ganz Baden-Württemberg.</p><p><a href="t3://page?uid=' . $p['map'] . '" class="button signal">Zur Karte</a></p>', 'mk7_layers' => 'both', 'mk7_route' => 1, 'mk7_theme' => 'accent', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
+        $this->ce($r, 'mk7_event_list', ['mk7_label' => 'Nächste Events und Workshops', 'header' => 'Komm vorbei.', 'mk7_when' => 'upcoming', 'mk7_event_limit' => 3, 'mk7_first_large' => 1, 'mk7_link' => 't3://page?uid=' . $p['events'], 'mk7_link_label' => 'Alle Events', 'mk7_link2' => 't3://page?uid=' . $p['workshops'], 'mk7_link2_label' => 'Alle Workshops']);
+        $this->ce($r, 'mk7_text_media', ['mk7_label' => 'Nachnutzen', 'header' => 'Kopieren. | Anpassen. | Ausprobieren.', 'bodytext' => '<p>Jeder Use Case kommt mit Leitfaden und Prompt-Gerüst. Alles ist offen und als Markdown zu haben.</p>', 'mk7_media_pos' => 'left', 'mk7_media_size' => 'half', 'mk7_ratio' => '4/3', 'mk7_valign' => 'start', 'mk7_link' => 't3://page?uid=' . $p['cases'], 'mk7_link_label' => 'Zu den Use Cases'], files: ['assets' => ['case-2']]);
+        $this->ce($r, 'mk7_accordion', ['mk7_label' => 'Fragen', 'header' => 'Kurz geklärt', 'mk7_is_faq' => 1, 'mk7_exclusive' => 1], collections: ['mk7_faq' => [
+            ['title' => 'Was kostet die Teilnahme?', 'text' => '<p>Nichts. Events und Workshops sind kostenlos.</p>', 'open' => 1],
+            ['title' => 'Wer kann einen Use Case einreichen?', 'text' => '<p>Solo-Selbstständige, Agenturen, Studios und Unternehmen bis 250 Leute aus der Kultur- und Kreativwirtschaft in Baden-Württemberg.</p>'],
+            ['title' => 'Was passiert nach der Einreichung?', 'text' => '<p>Wir melden uns per Mail, in wenigen Tagen. Mit der Einreichung wird nichts veröffentlicht.</p>'],
+            ['title' => 'Darf ich die Cases nachnutzen?', 'text' => '<p>Ja. Die Texte stehen unter offener Lizenz, jeder Case ist auch als Markdown abrufbar.</p>'],
+            ['title' => 'Wer steht hinter dem KI-osk?', 'text' => '<p>structureffect aus Stuttgart, gefördert vom Land Baden-Württemberg.</p>'],
         ]]);
-        $this->ce($r, 'mk7_callout', ['mk7_label' => 'Mitmachen', 'header' => 'Du nutzt schon KI? | Zeig es uns.', 'bodytext' => '<p>Reich deinen Use Case ein – kurz, mobil, ohne Anmeldung. Die besten werden dokumentiert und gehen mit auf Tour.</p>', 'mk7_link' => 't3://page?uid=' . $p['submit'], 'mk7_link_label' => 'Use Case einreichen', 'mk7_qr' => 1, 'mk7_theme' => 'invert', 'mk7_pt' => 'xl', 'mk7_pb' => 'xl'], files: ['mk7_callout_svg' => ['kiosk-mark']]);
-        $this->ce($r, 'mk7_form', ['mk7_label' => 'Newsletter', 'header' => 'Nichts verpassen.', 'bodytext' => '<p>Neue Use Cases, nächste Stationen, Workshop-Plätze – etwa einmal im Monat.</p>', 'mk7_form_id' => 'Newsletter']);
-        $this->ce($r, 'mk7_logos', ['mk7_label' => 'Gefördert & getragen von', 'header' => '', 'mk7_logos_mono' => 1, 'mk7_pt' => 's', 'mk7_pb' => 'l'], collections: ['mk7_logos' => [
-            ['name' => 'Förderer (Platzhalter-Logo)', '_files' => ['logo' => ['logo-1']]],
-            ['name' => 'Träger (Platzhalter-Logo)', '_files' => ['logo' => ['logo-2']]],
-            ['name' => 'Partner (Platzhalter-Logo)', '_files' => ['logo' => ['logo-3']]],
-        ]]);
+        $this->ce($r, 'mk7_callout', ['mk7_label' => 'Mitmachen', 'header' => 'Du nutzt schon | KI? Zeig es uns.', 'bodytext' => '<p>Reich deinen Use Case ein, am Handy in unter zwei Minuten. Mit der Einreichung wird nichts veröffentlicht.</p>', 'mk7_link' => 't3://page?uid=' . $p['submit'], 'mk7_link_label' => 'Use Case einreichen', 'mk7_qr' => 0, 'mk7_theme' => 'invert', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
+        $this->ce($r, 'mk7_logos', ['mk7_label' => 'Förderung', 'header' => '', 'mk7_logos_funding' => 1]);
+        $this->ce($r, 'mk7_form', ['mk7_label' => 'Newsletter', 'header' => 'Neues | vom KI-osk', 'mk7_form_id' => 'Newsletter']);
     }
 
     private function casesPage(array $p): void
     {
         $this->ce($p['cases'], 'mk7_case_list', ['mk7_label' => 'Use Cases', 'header' => 'Alle Use Cases', 'header_layout' => 1, 'bodytext' => '<p class="lead">Filtere nach Anwendungstyp, Teilmarkt und Region – oder such nach Werkzeugen und Orten. Jede Auswahl hat eine eigene URL zum Teilen.</p>', 'mk7_show_filter' => 1, 'mk7_show_map' => 1, 'mk7_map_events' => 1, 'mk7_view' => 'grid', 'mk7_pb' => 'l']);
-        $this->ce($p['cases'], 'mk7_callout', ['header' => 'Dein Case fehlt?', 'bodytext' => '<p>Reich ihn ein – in unter zwei Minuten.</p>', 'mk7_link' => 't3://page?uid=' . $p['submit'], 'mk7_link_label' => 'Use Case einreichen', 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
+        $this->ce($p['cases'], 'mk7_callout', ['mk7_label' => 'Mitmachen', 'header' => 'Fehlt jemand?', 'bodytext' => '<p>Reich deinen Use Case ein, am Handy in unter zwei Minuten.</p>', 'mk7_link' => 't3://page?uid=' . $p['submit'], 'mk7_link_label' => 'Use Case einreichen', 'mk7_theme' => 'invert', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
     }
 
     private function eventsPage(array $p): void
     {
-        $this->ce($p['events'], 'mk7_text', ['mk7_label' => 'Tour & Workshops 2027', 'header' => 'Termine', 'header_layout' => 1, 'bodytext' => '<p class="lead">KI-OSK kommt zu dir: Tour-Stationen in sechs Regionen und Transfer-Workshops, in denen du einen Use Case auf deine Arbeit überträgst. Alle Termine gibt es auch als <a href="/termine.ics">Kalender-Abo (iCal)</a>.</p>', 'mk7_pb' => 's']);
-        $this->ce($p['events'], 'mk7_event_list', ['header' => 'Kommende Termine', 'header_layout' => 100, 'mk7_when' => 'upcoming', 'mk7_pt' => 's']);
-        $this->ce($p['events'], 'mk7_case_map', ['mk7_label' => 'Route', 'header' => 'Die Tour auf der Karte', 'mk7_layers' => 'events', 'mk7_route' => 1, 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
-        $this->ce($p['events'], 'mk7_event_list', ['mk7_label' => 'Archiv', 'header' => 'Vergangene Termine', 'mk7_when' => 'past']);
+        $this->ce($p['events'], 'mk7_text', ['mk7_label' => 'Termine', 'header' => 'Komm vorbei.', 'header_layout' => 1, 'bodytext' => '<p class="lead">Stationen, Transfer-Workshops und Präsentationen. Neue Termine kommen per Newsletter – oder als <a href="/termine.ics">Kalender-Abo</a>.</p>', 'mk7_pb' => '0']);
+        $this->ce($p['events'], 'mk7_event_list', ['header' => 'Kommende Termine', 'header_layout' => 100, 'mk7_when' => 'upcoming', 'mk7_first_large' => 1]);
+        $this->ce($p['events'], 'mk7_event_list', ['mk7_label' => 'Rückblick', 'header' => 'Schon gelaufen', 'mk7_when' => 'past', 'mk7_first_large' => 0]);
+        $this->ce($p['events'], 'mk7_form', ['mk7_label' => 'Newsletter', 'header' => 'Neues | vom KI-osk', 'mk7_form_id' => 'Newsletter']);
+
+        $this->ce($p['workshops'], 'mk7_text', ['mk7_label' => 'Transfer', 'header' => 'Workshops', 'header_layout' => 1, 'bodytext' => '<p class="lead">Eine Woche nach jeder Station: einen Use Case auf das eigene Büro, Studio oder Ensemble übertragen. Kostenlos, mit Anmeldung. (Beispieltext)</p>', 'mk7_pb' => '0']);
+        $this->ce($p['workshops'], 'mk7_event_list', ['header' => 'Kommende Workshops', 'header_layout' => 100, 'mk7_when' => 'upcoming', 'mk7_event_type' => 'workshop', 'mk7_first_large' => 1, 'mk7_link' => 't3://page?uid=' . $p['events'], 'mk7_link_label' => 'Alle Events']);
+        $this->ce($p['workshops'], 'mk7_form', ['mk7_label' => 'Newsletter', 'header' => 'Neues | vom KI-osk', 'mk7_form_id' => 'Newsletter']);
     }
 
     private function mapPage(array $p): void
     {
-        $this->ce($p['map'], 'mk7_case_map', ['mk7_label' => 'Baden-Württemberg', 'header' => 'Karte', 'header_layout' => 1, 'bodytext' => '<p class="lead">Alle verorteten Use Cases (gefüllt) und Tour-Stationen (Ring). Ohne Kartenkacheln, ohne Drittanbieter – deine IP-Adresse bleibt hier.</p>', 'mk7_layers' => 'both', 'mk7_route' => 1, 'mk7_pb' => 'l']);
+        $this->ce($p['map'], 'mk7_case_map', ['mk7_label' => 'Baden-Württemberg', 'header' => 'Karte', 'header_layout' => 1, 'bodytext' => '<p class="lead">Alle verorteten Use Cases und Stationen. Ohne Kartenkacheln, ohne Drittanbieter.</p>', 'mk7_layers' => 'both', 'mk7_route' => 1, 'mk7_pb' => 'l']);
     }
 
     private function submitPage(array $p): void
     {
-        $this->ce($p['submit'], 'mk7_form', ['mk7_label' => 'Mitmachen', 'header' => 'Use Case | einreichen', 'header_layout' => 1, 'bodytext' => '<p class="lead">Du nutzt KI in Kultur oder Kreativwirtschaft? Erzähl uns davon – in unter zwei Minuten.</p><p>Stichworte reichen. Am Handy kannst du über die Mikrofon-Taste deiner Tastatur diktieren. Wir melden uns mit Rückfragen.</p>', 'mk7_form_id' => 'CaseEinreichung', 'mk7_pb' => 'l']);
+        $s = $p['submit'];
+        $intro = $this->ce($s, 'mk7_callout', ['mk7_label' => 'Mitmachen', 'header' => 'Was liegt bei dir | in der Auslage?', 'header_layout' => 1, 'bodytext' => '<p>Zeig, womit du arbeitest. Am Handy in unter zwei Minuten. Mit der Einreichung wird nichts veröffentlicht.</p>', 'mk7_link_label' => 'Use Case einreichen', 'mk7_qr' => 0, 'mk7_theme' => 'invert', 'mk7_width' => 'full', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
+        $this->ce($s, 'mk7_cards', ['header' => '', 'mk7_card_cols' => 3, 'mk7_variant' => 'lined'], collections: ['mk7_cards' => [
+            ['title' => 'Wen wir suchen', 'text' => 'Solo-Selbstständige, Agenturen, Studios und Unternehmen bis 250 Leute aus der Kultur- und Kreativwirtschaft in Baden-Württemberg. (Beispieltext)'],
+            ['title' => 'Worauf wir schauen', 'text' => 'Die Anwendung läuft im Alltag. Und andere können sie übertragen. (Beispieltext)'],
+            ['title' => 'Nicht dabei', 'text' => 'Studierendenprojekte und Ideen, die noch nicht im Einsatz sind. (Beispieltext)'],
+        ]]);
+        $this->ce($s, 'mk7_steps', ['mk7_label' => 'Was danach passiert', 'header' => 'Vier Schritte', 'mk7_steps_layout' => 'columns', 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l'], collections: ['mk7_steps' => [
+            ['title' => 'Wir melden uns', 'text' => '<p>Per Mail, in wenigen Tagen.</p>'],
+            ['title' => 'Wir sprechen', 'text' => '<p>Eine halbe Stunde, du zeigst deine Anwendung.</p>'],
+            ['title' => 'Du kommst auf die Landkarte', 'text' => '<p>Nur mit deiner Zustimmung.</p>'],
+            ['title' => 'Vielleicht wirst du Use Case', 'text' => '<p>Einer von fünf. Dann zeigst du ihn an einer Station.</p>'],
+        ]]);
+        $form = $this->ce($s, 'mk7_form', ['mk7_label' => 'Einreichen', 'header' => 'Dein Case | in zwei | Minuten', 'bodytext' => '<p>Sechs Felder. Du kannst auch diktieren.</p><p><small>Christian Vögtlin meldet sich bei dir. (Foto und ein Satz folgen)</small></p>', 'mk7_form_id' => 'CaseEinreichung', 'mk7_pb' => 'l']);
+        $this->update('tt_content', $intro, ['mk7_link' => 't3://page?uid=' . $s . '#c' . $form]);
+
+        $this->ce($p['thanks'], 'mk7_text', ['mk7_label' => 'Danke', 'header' => 'Dein Case ist bei uns.', 'header_layout' => 1, 'bodytext' => '<p class="lead">Wir melden uns per Mail. Veröffentlicht wird nichts ohne deine Zustimmung. (Beispieltext)</p><p><small>Du kennst jemanden? Schick ihm diesen Link: <a href="t3://page?uid=' . $s . '">kiosk-bw.de/einreichen</a></small></p>', 'mk7_link' => 't3://page?uid=' . $p['newsletter'], 'mk7_link_label' => 'Newsletter abonnieren', 'mk7_link2' => 't3://page?uid=' . $p['cases'], 'mk7_link2_label' => 'Use Cases ansehen', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
     }
 
     private function insights(array $p): void
@@ -277,30 +316,39 @@ final class DemoContentCommand extends Command
     private function about(array $p): void
     {
         $a = $p['about'];
-        $this->ce($a, 'mk7_hero', ['mk7_label' => 'Über das Projekt', 'header' => 'Künstliche Intelligenz. | Offen. Sichtbar. Konkret.', 'header_layout' => 1, 'bodytext' => '<p>KI-OSK BW macht sichtbar, wie Kreative in Baden-Württemberg KI heute schon einsetzen – und hilft anderen, es ihnen gleichzutun.</p>', 'mk7_hero_mode' => 'cover', 'mk7_text_pos' => 'bottom-left', 'mk7_height' => 'tall', 'mk7_scrim' => 'soft', 'mk7_width' => 'full', 'mk7_pt' => '0', 'mk7_pb' => '0', 'mk7_parallax' => '-0.1'], files: ['assets' => ['imp-3']]);
-        $this->ce($a, 'mk7_text', ['mk7_label' => 'Idee', 'header' => 'KI um die Ecke', 'bodytext' => '<p>Zwischen Hype und Skepsis fehlt oft das Konkrete: Wer macht was, mit welchem Werkzeug, mit welchem Aufwand – und was kam dabei heraus? KI-OSK BW dokumentiert genau das, in einem festen Raster, offen lizenziert und maschinenlesbar.</p><p>2027 geht das Projekt mit einer mobilen Tour in fünf bis sechs Regionen, Transfer-Workshops und dieser Plattform als zentralem Ort an den Start.</p>', 'mk7_text_cols' => 'aside', 'mk7_pt' => 'l']);
-        $this->ce($a, 'mk7_steps', ['mk7_label' => 'Ablauf 2027', 'header' => 'Das Projektjahr', 'mk7_steps_layout' => 'columns'], collections: ['mk7_steps' => [
-            ['title' => 'Plattform live', 'meta' => 'Januar 2027', 'text' => '<p>Use Cases, Termine, Einreichung.</p>'],
-            ['title' => 'Tour startet', 'meta' => 'Februar 2027 · Stuttgart', 'text' => '<p>Erste Station, danach monatlich in einer neuen Region.</p>'],
-            ['title' => 'Vollausbau', 'meta' => 'April 2027', 'text' => '<p>Filter, Karte, Adaptionsfunktion, Musteranalyse.</p>'],
-            ['title' => 'Transfer', 'meta' => 'ab Mai 2027', 'text' => '<p>Workshops, Ergebnis-Landkarte, Weiterbetrieb.</p>'],
+        $this->ce($a, 'mk7_hero', ['mk7_label' => 'Über den KI-osk', 'header' => 'Künstliche | Intelligenz. | Offen. Sichtbar. | *Konkret.*', 'header_layout' => 1, 'bodytext' => '<p>KI-osk BW zeigt, womit die Kultur- und Kreativwirtschaft in Baden-Württemberg schon arbeitet. Zum Nachnutzen und Übertragen. (Beispieltext)</p>', 'mk7_hero_mode' => 'type', 'mk7_text_pos' => 'center-left', 'mk7_height' => 'auto', 'mk7_scrim' => 'none', 'mk7_width' => 'full', 'mk7_pt' => 'm', 'mk7_pb' => 'm', 'mk7_reveal' => '']);
+        $this->ce($a, 'mk7_text', ['mk7_label' => 'Warum', 'header' => 'Die guten Fälle | gibt es schon', 'bodytext' => '<p>Sie sind unsichtbar, nicht dokumentiert und nicht übertragbar. Rund zwei Drittel der Branche sind Kleinstunternehmen. Allein schafft das keiner. (Beispieltext, Zahl nur mit Quelle Standortstudie 2025)</p>', 'mk7_text_cols' => 'aside']);
+        $this->ce($a, 'mk7_steps', ['mk7_label' => 'Wie', 'header' => 'Aufdecken, aufbereiten, | aufmachen, übertragen', 'mk7_steps_layout' => 'columns', 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l'], collections: ['mk7_steps' => [
+            ['title' => 'Aufdecken', 'text' => '<p>Scouting und Call für Use Cases.</p>'],
+            ['title' => 'Aufbereiten', 'text' => '<p>Jeder Case nach demselben Raster.</p>'],
+            ['title' => 'Aufmachen', 'text' => '<p>Abende in den Regionen.</p>'],
+            ['title' => 'Übertragen', 'text' => '<p>Workshops eine Woche später.</p>'],
         ]]);
-        $this->ce($a, 'mk7_quote', ['bodytext' => 'Wir wollen nicht über KI reden, sondern zeigen, was im Nachbarbüro schon funktioniert – und wie man es selbst ausprobiert.', 'mk7_author' => 'Alex Beispiel', 'mk7_role' => 'structureffect, Projektleitung (Demo-Zitat)', 'mk7_theme' => 'muted', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
-        $this->ce($a, 'mk7_cards', ['mk7_label' => 'Mehr', 'header' => 'Weiter geht’s', 'mk7_card_cols' => 3, 'mk7_variant' => 'lined', 'mk7_card_ratio' => '4/3'], collections: ['mk7_cards' => [
-            ['label' => 'Entdecken', 'title' => 'Alle Use Cases', 'text' => 'Filtern nach Anwendungstyp, Teilmarkt und Region.', 'link' => 't3://page?uid=' . $p['cases'], '_files' => ['media' => ['case-1']]],
-            ['label' => 'Vor Ort', 'title' => 'Tour & Workshops', 'text' => 'Sechs Stationen, Transfer-Workshops, kostenfrei.', 'link' => 't3://page?uid=' . $p['events'], '_files' => ['media' => ['imp-2']]],
-            ['label' => 'Mitmachen', 'title' => 'Case einreichen', 'text' => 'In unter zwei Minuten – auch per Diktat.', 'link' => 't3://page?uid=' . $p['submit'], '_files' => ['media' => ['imp-5']]],
+        $this->ce($a, 'mk7_facts', ['mk7_label' => 'Was rauskommt', 'header' => 'Offen für alle'], collections: ['mk7_facts' => [
+            ['value' => '5', 'caption' => 'Use Cases', 'text' => 'ausführlich dokumentiert'],
+            ['value' => '15', 'caption' => 'Anwendungen', 'text' => 'auf der Landkarte'],
+            ['value' => '5', 'caption' => 'Stationen', 'text' => 'in den Regionen'],
+            ['value' => '4', 'caption' => 'Transfer-Workshops', 'text' => 'je eine Woche nach der Station'],
         ]]);
-        $this->ce($a, 'mk7_media', ['mk7_label' => 'Galerie', 'header' => 'Bildsprache (Platzhalter)', 'mk7_gallery' => 'mosaic', 'mk7_media_ratio' => '4/3', 'mk7_media_caption' => 0, 'mk7_lightbox' => 1], files: ['assets' => ['imp-1', 'imp-4', 'imp-6', 'case-3', 'case-5']]);
+        $this->ce($a, 'mk7_cards', ['mk7_label' => 'Wie wir auswählen', 'header' => 'Vier Anwendungstypen, | sieben Kriterien', 'bodytext' => '<p>Höchstens zwei Cases je Teilmarkt. Studierendenprojekte sind nicht dabei. Die sieben Kriterien folgen in einfacher Sprache. (Beispieltext)</p>', 'mk7_card_cols' => 4, 'mk7_variant' => 'lined'], collections: ['mk7_cards' => [
+            ['title' => 'Generative Produktion', 'text' => 'Bilder, Texte, Ton und Film entstehen mit KI.'],
+            ['title' => 'Prozess- und Workflow-KI', 'text' => 'KI nimmt Arbeitsschritte ab.'],
+            ['title' => 'Eigene Werkzeuge', 'text' => 'Selbst gebaut, für den eigenen Bedarf.'],
+            ['title' => 'Agentische Systeme', 'text' => 'KI erledigt Aufgaben in mehreren Schritten.'],
+        ]]);
+        $this->ce($a, 'mk7_quote', ['bodytext' => 'Ein Kiosk ist da, wo die Leute sind. Was über die Theke geht, nimmt man mit.', 'mk7_author' => 'KI um die Ecke', 'mk7_role' => '', 'mk7_theme' => 'accent', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
+        $this->ce($a, 'mk7_text_media', ['mk7_label' => 'Wer dahinter steht', 'header' => 'Christian Vögtlin', 'bodytext' => '<p>Gründer von structureffect, Stuttgart. Drei Sätze folgen. (Platzhalter)</p><p><small>Die Marke bleibt bei structureffect, damit der KI-osk nach 2027 weiterläuft.</small></p>', 'mk7_media_pos' => 'left', 'mk7_media_size' => 'half', 'mk7_ratio' => '4/3', 'mk7_valign' => 'start'], files: ['assets' => ['imp-3']]);
+        $this->ce($a, 'mk7_text', ['mk7_label' => 'Offen', 'header' => 'Offen heißt offen', 'bodytext' => '<p>Texte unter CC BY 4.0 (Annahme). Quellcode unter GPL-2.0-or-later. Jede Seite gibt es auch als Markdown, dazu <a href="/llms.txt">llms.txt</a>, <a href="/cases.json">cases.json</a> und ein <a href="/termine.ics">Kalender-Abo</a>.</p>', 'mk7_text_cols' => 'aside']);
+        $this->ce($a, 'mk7_text', ['mk7_label' => 'Kontakt', 'header' => 'Schreib uns', 'bodytext' => '<p><strong>E-Mail-Adresse folgt</strong></p>', 'mk7_link' => 't3://page?uid=' . $p['contact'], 'mk7_link_label' => 'Zum Kontaktformular', 'mk7_pb' => 'l']);
     }
 
     private function simple(array $p): void
     {
-        $this->ce($p['newsletter'], 'mk7_form', ['mk7_label' => 'Newsletter', 'header' => 'Neues von KI-OSK', 'header_layout' => 1, 'bodytext' => '<p class="lead">Neue Use Cases, nächste Stationen, freie Workshop-Plätze – etwa einmal im Monat. Mit Double-Opt-in, jederzeit abbestellbar.</p>', 'mk7_form_id' => 'Newsletter', 'mk7_pb' => 'l']);
-        $this->ce($p['contact'], 'mk7_form', ['mk7_label' => 'Kontakt', 'header' => 'Schreib uns.', 'header_layout' => 1, 'bodytext' => '<p class="lead">Fragen zum Projekt, zur Tour oder zu einem Use Case?</p><p>structureffect · Stuttgart<br><a href="mailto:kontakt@kiosk-bw.de">kontakt@kiosk-bw.de</a></p>', 'mk7_form_id' => 'Kontakt', 'mk7_pb' => 'l']);
-        $this->ce($p['imprint'], 'mk7_text', ['header' => 'Impressum', 'header_layout' => 1, 'bodytext' => '<p><strong>Platzhalter – Text wird von structureffect geliefert.</strong></p><h2>Angaben gemäß § 5 DDG</h2><p>structureffect<br>Alex Beispiel<br>[Straße Nr.]<br>[PLZ] Stuttgart</p><h2>Kontakt</h2><p>E-Mail: kontakt@kiosk-bw.de</p><h2>Förderung</h2><p>Gefördert durch das Ministerium für Wirtschaft, Arbeit und Tourismus Baden-Württemberg.</p><h2>Lizenz der Inhalte</h2><p>Die Use-Case-Dokumentationen stehen, soweit nicht anders angegeben, unter CC BY 4.0.</p>', 'mk7_pb' => 'l']);
-        $this->ce($p['privacy'], 'mk7_text', ['header' => 'Datenschutz', 'header_layout' => 1, 'bodytext' => '<p><strong>Platzhalter – Text wird von structureffect bzw. Datenschutzberatung geliefert.</strong> Technische Eckdaten für die Erstellung:</p><ul><li>Hosting in Deutschland/EU, Auftragsverarbeitungsvertrag.</li><li>Keine externen CDNs: Schriften, Skripte und Karte werden lokal ausgeliefert.</li><li>Karte als eigenes SVG – keine Kartenkacheln von Drittanbietern. Optional „Detailkarte laden“: erst nach Klick werden Kacheln von basemap.de (Bundesamt für Kartographie und Geodäsie) geladen, dabei wird die IP-Adresse an den BKG-Server übertragen; die Auswahl wird nur im Browser (localStorage) gespeichert und ist widerrufbar.</li><li>Web-Analyse mit selbst gehostetem Matomo, cookielos.</li><li>YouTube/Vimeo erst nach Klick (Zwei-Klick-Lösung, youtube-nocookie).</li><li>Formulare: Einreichung, Anmeldung, Kontakt, Newsletter (Double-Opt-in) – Speicherung im CMS.</li><li>Suche und „Frag KI-OSK“: laufen vollständig auf dem eigenen Server, ohne KI-Modell und ohne Drittanbieter; die Frage wird nicht gespeichert.</li><li>Sprachsteuerung: nutzt die Spracherkennung des Browsers; je nach Browser verarbeitet der Hersteller das Audio. Nutzer:innen werden vor der ersten Nutzung darauf hingewiesen.</li><li>Vorlesen: Sprachsynthese des Geräts, lokal.</li></ul>', 'mk7_pb' => 'l']);
-        $this->ce($p['404'], 'mk7_hero', ['mk7_label' => '404', 'header' => 'Hier ist | nichts um die Ecke.', 'header_layout' => 1, 'bodytext' => '<p>Die Seite gibt es nicht (mehr). Drück <kbd>/</kbd> zum Suchen – oder starte bei den Use Cases.</p>', 'mk7_link' => 't3://page?uid=' . $p['cases'], 'mk7_link_label' => 'Zu den Use Cases', 'mk7_link2' => 't3://page?uid=' . $this->root, 'mk7_link2_label' => 'Startseite', 'mk7_hero_mode' => 'type', 'mk7_text_pos' => 'center-left', 'mk7_height' => 'tall', 'mk7_width' => 'full'], files: ['mk7_svg' => ['kiosk-lines']]);
+        $this->ce($p['newsletter'], 'mk7_form', ['mk7_label' => 'Newsletter', 'header' => 'Neues | vom KI-osk', 'header_layout' => 1, 'bodytext' => '<p class="lead">Neue Use Cases, nächste Stationen, freie Workshop-Plätze – etwa einmal im Monat. Mit Double-Opt-in, jederzeit abbestellbar.</p>', 'mk7_form_id' => 'Newsletter', 'mk7_pb' => 'l']);
+        $this->ce($p['contact'], 'mk7_form', ['mk7_label' => 'Kontakt', 'header' => 'Schreib uns.', 'header_layout' => 1, 'bodytext' => '<p class="lead">Fragen zum Projekt, zu den Stationen oder zu einem Use Case?</p><p>structureffect · Stuttgart<br>E-Mail-Adresse folgt</p>', 'mk7_form_id' => 'Kontakt', 'mk7_pb' => 'l']);
+        $this->ce($p['imprint'], 'mk7_text', ['mk7_label' => 'Rechtliches', 'header' => 'Impressum', 'header_layout' => 1, 'bodytext' => '<p><strong>Platzhalter – Text wird von structureffect geliefert.</strong></p><h2>Angaben gemäß § 5 DDG</h2><p>structureffect<br>[Name]<br>[Straße Nr.]<br>[PLZ] Stuttgart</p><h2>Kontakt</h2><p>E-Mail folgt</p><h2>Förderung</h2><p>Gefördert durch das Ministerium für Wirtschaft, Arbeit und Tourismus Baden-Württemberg.</p><h2>Lizenz der Inhalte</h2><p>Die Use-Case-Dokumentationen stehen, soweit nicht anders angegeben, unter CC BY 4.0.</p>', 'mk7_text_cols' => 'aside', 'mk7_pb' => 'l']);
+        $this->ce($p['privacy'], 'mk7_text', ['mk7_label' => 'Rechtliches', 'header' => 'Datenschutz', 'header_layout' => 1, 'bodytext' => '<p><strong>Platzhalter – Text wird von structureffect bzw. Datenschutzberatung geliefert.</strong> Technische Eckdaten für die Erstellung:</p><ul><li>Hosting in Deutschland/EU, Auftragsverarbeitungsvertrag.</li><li>Keine externen CDNs: Schriften, Skripte und Karte werden lokal ausgeliefert.</li><li>Karte als eigenes SVG – keine Kartenkacheln von Drittanbietern.</li><li>Web-Analyse mit selbst gehostetem Matomo, cookielos.</li><li>YouTube/Vimeo erst nach Klick (Zwei-Klick-Lösung, youtube-nocookie).</li><li>Formulare: Einreichung, Kontakt, Newsletter (Double-Opt-in) – Speicherung im CMS. Die Anmeldung zu Events läuft über einen externen Dienst (eigene Datenschutzhinweise).</li><li>Suche und „Frag KI-OSK“: laufen vollständig auf dem eigenen Server, ohne KI-Modell und ohne Drittanbieter; die Frage wird nicht gespeichert.</li><li>Vorlesen: Sprachsynthese des Geräts, lokal.</li></ul>', 'mk7_text_cols' => 'aside', 'mk7_pb' => 'l']);
+        $this->ce($p['404'], 'mk7_callout', ['mk7_label' => '404', 'header' => 'Hier ist zu.', 'header_layout' => 1, 'bodytext' => '<p>Die Seite gibt es nicht (mehr). Drück <kbd>/</kbd> zum Suchen – oder schau bei den Use Cases vorbei.</p>', 'mk7_link' => 't3://page?uid=' . $p['cases'], 'mk7_link_label' => 'Zu den Use Cases', 'mk7_link2' => 't3://page?uid=' . $this->root, 'mk7_link2_label' => 'Startseite', 'mk7_qr' => 0, 'mk7_theme' => 'invert', 'mk7_width' => 'full', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
     }
 
     /** Ein zusätzlicher Inhaltsblock je Use Case (zeigt: Raster + freie Blöcke kombinierbar) */

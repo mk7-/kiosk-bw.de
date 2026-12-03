@@ -173,7 +173,7 @@ final class MarkdownRenderer
         $fmt = new \IntlDateFormatter('de_DE', \IntlDateFormatter::FULL, \IntlDateFormatter::SHORT, 'Europe/Berlin');
         $rows = array_filter([
             'Art' => $e['eventTypeLabel'],
-            'Beginn' => $e['startTs'] ? $fmt->format($e['startTs']) . ' Uhr' : '',
+            'Beginn' => $e['startTs'] ? $fmt->format($e['startTs']) . ' Uhr' : ($e['dateText'] ?: 'Datum folgt'),
             'Ende' => $e['endTs'] ? $fmt->format($e['endTs']) . ' Uhr' : '',
             'Ort' => $e['place'],
             'Adresse' => str_replace("\n", ', ', $e['address']),

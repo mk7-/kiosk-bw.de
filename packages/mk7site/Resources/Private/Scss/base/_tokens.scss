@@ -1,80 +1,86 @@
 // ---------------------------------------------------------------------
-// Design-Tokens — monochrom, Hell/Dunkel per [data-theme], Sections invertierbar
+// Design-Tokens — nach Figma „KI-osk BW · 01 Grundlagen“ (Stand 03.12.2026)
+// Grundfarben je Thema (Hell/Dunkel per [data-theme]); Farbschemata pro Section in _section.scss.
 // Raster-Werte (--cols, --maxw, --gap, --gutter, --accent-brand) setzt TYPO3
 // aus den Site-Settings direkt am <html>-Element.
 // ---------------------------------------------------------------------
 :root {
-  --paper: #ffffff;
-  --ink: #0d0d0d;
-  --paper-2: #f1f1ee;
-  --ink-2: #1a1a1a;
-  --grey: #6e6e6a;
-  --grey-light: #a4a4a0;
+  // Grundfarben · Thema Hell
+  --paper: #fafafa;
+  --ink: #32203f;
+  --paper-2: #eef8f8;        // Schimmer (Aqua-Hauch)
+  --ink-2: #4b3859;
+  --grey: #6f6677;
+  --grey-light: #aba4b2;
+  --accent-2: #ff564a;       // Koralle: Kontur-Knopf, Linien, Kennzahlen, Störer
+  --foot: #170d1e;           // Fuß: immer dunkel
 
+  // abgeleitet
   --bg: var(--paper);
   --fg: var(--ink);
   --surface: var(--paper-2);
   --muted: var(--grey);
   --line: color-mix(in srgb, var(--fg) 14%, transparent);
   --line-strong: color-mix(in srgb, var(--fg) 70%, transparent);
-  --accent: var(--accent-brand, #111);
-  --on-accent: #fff;
-  --scrim: rgb(0 0 0 / 0.45);
+  --accent: var(--accent-brand, #a0dadb);   // Aqua
+  --on-accent: #32203f;
+  --scrim: rgb(23 13 30 / 0.5);
 
   --cols: 12;
-  --maxw: 90rem;
-  --gap: clamp(0.5rem, 1.6vw, 1.5rem);
-  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --maxw: 77.25rem;          // 1236 px Inhaltsbreite bei 1440
+  --gap: clamp(0.75rem, 0.5079rem + 1.033vw, 1.4375rem);   // 12 → 23 px
+  --gutter: clamp(1rem, 0.1197rem + 3.756vw, 3.5rem);      // Rand 40 → 102 px (inkl. Abstand)
   --header-h: 4.25rem;
 
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  // Display (H1, Kennzahlen): PP Stylo Black, solange die Lizenzdatei fehlt Schibsted Grotesk Black
+  --font-display: 'PP Stylo', 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 850;
 
-  // Fluid Type-Scale (min 360px → max 1600px)
-  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
-  --step--1: clamp(0.8rem, 0.78rem + 0.12vw, 0.9rem);
-  --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.1875rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
-  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 2.1rem);
-  --step-3: clamp(1.9rem, 1.5rem + 1.9vw, 3.4rem);
-  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 5.4rem);
-  --step-5: clamp(2.9rem, 1.8rem + 5.4vw, 8.2rem);
+  // Schriftgrößen fluid: Handy 375 → Desktop 1440 (Figma „Maße“)
+  --step--2: clamp(0.7188rem, 0.6967rem + 0.0939vw, 0.7812rem);  // 11,5 → 12,5
+  --step--1: clamp(0.8125rem, 0.7905rem + 0.0939vw, 0.875rem);   // 13 → 14
+  --step-0: clamp(1rem, 0.945rem + 0.2347vw, 1.1562rem);          // 16 → 18,5
+  --step-1: clamp(1.2188rem, 1.12rem + 0.4225vw, 1.5rem);         // 19,5 → 24
+  --step-2: clamp(1.4688rem, 1.26rem + 0.892vw, 2.0625rem);       // 23,5 → 33
+  --step-3: clamp(1.9375rem, 1.486rem + 1.925vw, 3.2188rem);      // 31 → 51,5
+  --step-4: clamp(2.5rem, 1.708rem + 3.38vw, 4.75rem);            // 40 → 76
+  --step-5: clamp(3.0625rem, 1.797rem + 5.399vw, 6.6562rem);      // 49 → 106,5
 
-  // Abstände (vh-basiert wie kisss.site, mit Grenzen)
+  // Abschnittsabstände: in der Redaktion nur M (Seitenfarbe) und L (eigene Fläche)
   --space-0: 0px;
   --space-xs: clamp(0.75rem, 2vh, 1.5rem);
-  --space-s: clamp(1.5rem, 5vh, 3.5rem);
-  --space-m: clamp(3rem, 10vh, 7rem);
-  --space-l: clamp(4.5rem, 16vh, 11rem);
+  --space-s: clamp(1.5rem, 1.324rem + 0.7512vw, 2rem);            // Element · 24 → 32
+  --space-m: clamp(3.5rem, 2.752rem + 3.192vw, 5.625rem);         // M · 56 → 90
+  --space-l: clamp(5rem, 3.592rem + 6.009vw, 9rem);               // L · 80 → 144
   --space-xl: clamp(6rem, 24vh, 16rem);
+  --space-el: var(--space-s);
 
-  --radius: 0.375rem;
+  --radius: 0;
+  --radius-pill: 99px;
+  --stroke: 2px;             // Linienstärke standard
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   --dur: 0.6s;
 
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
-  --paper: #0c0c0b;
-  --ink: #f2f2ee;
-  --paper-2: #181816;
-  --ink-2: #e6e6e1;
-  --grey: #9d9d97;
-  --grey-light: #5f5f5a;
-  --accent: color-mix(in srgb, var(--accent-brand, #111) 0%, var(--ink));
-  --on-accent: var(--paper);
-  --scrim: rgb(0 0 0 / 0.55);
+@mixin dark {
+  --paper: #170d1e;
+  --ink: #fafafa;
+  --paper-2: #241730;
+  --ink-2: #e4e4e4;
+  --grey: #aba4b2;
+  --grey-light: #6f6677;
+  --on-accent: #32203f;
+  --scrim: rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
+:root[data-theme='dark'] { @include dark; }
+
 // Ohne JS: Systemeinstellung respektieren
 @media (prefers-color-scheme: dark) {
-  :root.no-js {
-    --paper: #0c0c0b;
-    --ink: #f2f2ee;
-    --paper-2: #181816;
-    --grey: #9d9d97;
-    color-scheme: dark;
-  }
+  :root.no-js { @include dark; }
 }

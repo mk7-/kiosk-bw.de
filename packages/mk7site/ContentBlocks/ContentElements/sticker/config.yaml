@@ -1,0 +1,58 @@
+name: mk7/sticker
+typeName: mk7_sticker
+title: 'Störer'
+description: 'Einreichen-Anker außerhalb der Navigation: Pille oder Stempel, im Inhalt oder fix oben, unten oder rechts. Drei vorbereitete Zustände (Mitmachen · Anschauen · Teilnehmen) oder eigener Text.'
+group: mk7
+prefixFields: true
+prefixType: vendor
+fields:
+  - identifier: palette_sticker_content
+    type: Palette
+    label: 'Zustand & Text'
+    fields:
+      - identifier: state
+        type: Select
+        renderType: selectSingle
+        label: 'Zustand'
+        default: mitmachen
+        onChange: reload
+        items:
+          - { label: 'Mitmachen · Use Case einreichen (Livegang, Call)', value: mitmachen }
+          - { label: 'Anschauen · Use Case entdecken (sobald Cases online sind)', value: anschauen }
+          - { label: 'Teilnehmen · Nächstes Event (vor jeder Station)', value: teilnehmen }
+          - { label: 'Eigener Text und Link', value: eigen }
+      - type: Linebreak
+      - identifier: kicker
+        type: Text
+        label: 'Etikett (leer = Vorgabe des Zustands)'
+        placeholder: 'Mitmachen'
+      - identifier: title
+        type: Text
+        label: 'Titel (leer = Vorgabe des Zustands)'
+        placeholder: 'Use Case einreichen'
+      - type: Linebreak
+      - identifier: link
+        type: Link
+        label: 'Ziel (leer = Vorgabe: Einreichen-Seite, Use Cases bzw. nächster Termin)'
+  - identifier: palette_sticker_layout
+    type: Palette
+    label: 'Darstellung'
+    fields:
+      - identifier: form
+        type: Select
+        renderType: selectSingle
+        label: 'Form'
+        default: stamp
+        items:
+          - { label: 'Stempel (groß, zweizeilig)', value: stamp }
+          - { label: 'Pille (eine Zeile)', value: pill }
+      - identifier: position
+        type: Select
+        renderType: selectSingle
+        label: 'Position'
+        default: top
+        items:
+          - { label: 'Fix oben rechts – rückt beim Scrollen hinaus, kommt beim Überfahren zurück', value: top }
+          - { label: 'Fix unten rechts – rückt beim Scrollen hinaus, kommt beim Überfahren zurück', value: bottom }
+          - { label: 'Fix am rechten Rand – ragt als Lasche hinein', value: right }
+          - { label: 'Im Inhalt (an dieser Stelle der Seite)', value: inline }

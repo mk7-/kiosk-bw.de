@@ -3,7 +3,7 @@
 <f:section name="Main">
 	<f:render partial="Head" arguments="{data: data}" />
 	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
-	<f:variable name="cases" value="{mk7:catalog(type: 'case', limit: data.max_items)}" />
+	<f:variable name="cases" value="{mk7:catalog(type: 'case', limit: data.max_items, order: data.order)}" />
 	<f:if condition="{data.show_filter}">
 		<f:render partial="Filter" arguments="{uid: data.uid, preset: data.preset, total: '{cases -> f:count()}'}" />
 	</f:if>

@@ -1,49 +1,53 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-  Termin: Kopf (Wann/Wo/Hinweis, Kalender, Route) · Anmeldung (EXT:form, Datensätze auf dieser Seite).
-  Der Seiten-Cache läuft zu Anmeldeschluss/Beginn/Ende automatisch ab (EventCacheLifetime).
+  Termin · Kopf (Figma 5.21): Brotkrumen, Abzeichen, Titel, Vorspann, Faktenleiste (Datum, Ort, Art, Teilnahme),
+  Anmelden · Kalender · Route, Titelbild. Der Abschnitt „Anmeldung“ steht am Seitenende (Partial Event/Registration,
+  ausgegeben im Seitenlayout). Seiten-Cache läuft zu Anmeldeschluss/Beginn/Ende ab (EventCacheLifetime).
 </f:comment>
 <f:variable name="e" value="{mk7:catalog(type: 'event', uid: data.pid)}" />
 <f:variable name="now" value="{f:format.date(date: 'now', format: 'U')}" />
-<f:variable name="isPast" value="{f:if(condition: '{e.endTs -> mk7:or(alternative: e.startTs)} < {now}', then: 1, else: 0)}" />
-<f:variable name="regClosed" value="{f:if(condition: '{isPast} || ({e.regDeadlineTs} && {e.regDeadlineTs} < {now})', then: 1, else: 0)}" />
+<f:variable name="isPast" value="{f:if(condition: '!{e.tbd} && {e.endTs -> mk7:or(alternative: e.startTs)} < {now}', then: 1, else: 0)}" />
+<f:variable name="regOpen" value="{f:if(condition: '{e.registration} && !{e.tbd} && !{isPast} && (!{e.regDeadlineTs} || {e.regDeadlineTs} > {now})', then: 1, else: 0)}" />
 
-<section id="c{data.uid}" class="event w-limited pt-l pb-s" aria-labelledby="event-title-{data.uid}">
-	<f:if condition="{settings.kiosk.pages.events}">
-		<p class="crumb"><f:link.page pageUid="{settings.kiosk.pages.events}">← Alle Termine</f:link.page></p>
-	</f:if>
-	<hgroup>
-		<p class="label">{e.eventTypeLabel}<f:if condition="{isPast}"> · vergangen</f:if></p>
-		<h1 id="event-title-{data.uid}">{data.header}</h1>
-	</hgroup>
+<section id="c{data.uid}" class="event w-limited pt-m pb-m" aria-labelledby="event-title-{data.uid}">
+	<nav class="crumb" aria-label="Brotkrumen">
+		<f:if condition="{settings.kiosk.pages.events}"><f:link.page pageUid="{settings.kiosk.pages.events}">Termine</f:link.page> / </f:if>{e.eventTypeLabel}<f:if condition="{e.place}"> / {e.place}</f:if>
+	</nav>
+	<p class="tags">
+		<span class="tag fill">{e.eventTypeLabel}</span>
+		<f:if condition="{regOpen}"><span class="tag">Anmeldung offen</span></f:if>
+		<f:if condition="{isPast}"><span class="tag">Vorbei</span></f:if>
+		<f:if condition="{e.tbd}"><span class="tag">Bald</span></f:if>
+	</p>
+	<h1 id="event-title-{data.uid}" class="title">{data.header}</h1>
 	<p class="lead">{data.mk7_summary}</p>
 	<dl class="facts">
-		<div><dt>Wann</dt><dd><time datetime="{e.start}">{e.startTs -> f:format.date(pattern: 'EEEE, d. MMMM yyyy', locale: 'de-DE')}<br>{e.startTs -> f:format.date(format: 'H:i')}<f:if condition="{e.endTs}"> – {e.endTs -> f:format.date(format: 'H:i')}</f:if> Uhr</time></dd></div>
-		<f:if condition="{e.place}"><div><dt>Wo</dt><dd>{e.place}<f:if condition="{e.address}"><br><small>{e.address -> f:format.nl2br()}</small></f:if></dd></div></f:if>
-		<f:if condition="{e.regionLabel}"><div><dt>Region</dt><dd>{e.regionLabel}</dd></div></f:if>
-		<f:if condition="{e.regNote}"><div><dt>Hinweis</dt><dd>{e.regNote}</dd></div></f:if>
+		<div><dt>Datum</dt><dd>
+			<f:if condition="{e.tbd}">
+				<f:then>{e.dateText -> mk7:or(alternative: 'Datum folgt')}</f:then>
+				<f:else><time datetime="{e.start}">{e.startTs -> f:format.date(pattern: 'EEE d.MM.yyyy', locale: 'de-DE')} · {e.startTs -> f:format.date(format: 'H:i')}<f:if condition="{e.endTs}"> bis {e.endTs -> f:format.date(format: 'H:i')}</f:if> Uhr</time></f:else>
+			</f:if>
+		</dd></div>
+		<div><dt>Ort</dt><dd>{e.place -> mk7:or(alternative: 'Ort folgt')}<f:if condition="{e.address}">, {e.address -> f:format.stripTags() -> f:replace(search: '\n', replace: ', ')}</f:if></dd></div>
+		<div><dt>Art</dt><dd>{e.eventTypeLabel}</dd></div>
+		<div><dt>Teilnahme</dt><dd>{e.regNote -> mk7:or(alternative: '{f:if(condition: e.registration, then: \'kostenlos, mit Anmeldung\', else: \'kostenlos\')}')}</dd></div>
 	</dl>
 	<p class="actions">
-		<f:if condition="{e.registration} && !{regClosed}"><a class="button" href="#anmeldung">Jetzt anmelden</a></f:if>
-		<a class="button ghost" href="{e.path}.ics" download>+ In den Kalender</a>
-		<f:if condition="{e.lat}"><a class="button ghost" href="https://www.openstreetmap.org/?mlat={e.lat}&amp;mlon={e.lng}#map=16/{e.lat}/{e.lng}" rel="noopener" target="_blank">Route (OpenStreetMap)</a></f:if>
+		<f:if condition="{regOpen}">
+			<f:if condition="{e.regUrl}">
+				<f:then><f:link.typolink parameter="{e.regUrl}" class="button" target="_blank" additionalAttributes="{rel: 'noopener'}">Kostenlos anmelden</f:link.typolink></f:then>
+				<f:else><a class="button" href="#anmeldung">Kostenlos anmelden</a></f:else>
+			</f:if>
+		</f:if>
+		<f:if condition="!{e.tbd}"><a class="button ghost" href="{e.path}.ics" download>Kalender (iCal)</a></f:if>
+		<f:if condition="{data.mk7_route_url.url}">
+			<f:then><f:link.typolink parameter="{data.mk7_route_url}" class="button ghost">Route planen</f:link.typolink></f:then>
+			<f:else><f:if condition="{e.lat}"><a class="button ghost" href="https://www.openstreetmap.org/?mlat={e.lat}&amp;mlon={e.lng}#map=16/{e.lat}/{e.lng}" rel="noopener" target="_blank">Route planen</a></f:if></f:else>
+		</f:if>
 	</p>
 	<f:if condition="{data.assets.0}">
 		<f:render partial="Media" arguments="{file: data.assets.0, ratio: '16/9', eager: 1, class: 'visual'}" />
 	</f:if>
 	<f:render partial="Page/Tools" arguments="{pageId: data.pid, isRoot: 0, title: data.header, settings: settings, inline: 1}" />
 </section>
-
-<f:if condition="{e.registration}">
-	<section class="event-register w-limited pt-l pb-l theme-muted" id="anmeldung" aria-labelledby="reg-title-{data.uid}">
-		<hgroup><p class="label">Anmeldung</p><h2 id="reg-title-{data.uid}">{f:if(condition: regClosed, then: 'Anmeldung geschlossen', else: 'Dabei sein')}</h2></hgroup>
-		<f:if condition="{regClosed}">
-			<f:then><p class="text">Für diesen Termin ist keine Anmeldung mehr möglich.<f:if condition="{settings.kiosk.pages.events}"> <f:link.page pageUid="{settings.kiosk.pages.events}">Zu den nächsten Terminen</f:link.page></f:if></p></f:then>
-			<f:else>
-				<f:if condition="{e.regDeadlineTs}"><p class="text">Anmeldeschluss: {e.regDeadlineTs -> f:format.date(pattern: 'd. MMMM yyyy, HH:mm', locale: 'de-DE')} Uhr</p></f:if>
-				<f:cObject typoscriptObjectPath="lib.form.TerminAnmeldung" />
-			</f:else>
-		</f:if>
-	</section>
-</f:if>
 </html>

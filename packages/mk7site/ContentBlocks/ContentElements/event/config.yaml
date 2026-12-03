@@ -1,7 +1,7 @@
 name: mk7/event
 typeName: mk7_event
 title: 'Termin (Tour-Station / Workshop)'
-description: 'Termin mit Anmeldeformular, Teilnehmerliste (Export im Listenmodul), iCal und Karte. Pro Seite einmal einsetzen.'
+description: 'Termin mit Anmeldung (externer Dienst oder Formular), iCal und Karte. „Datum folgt“ möglich. Pro Seite einmal einsetzen.'
 group: mk7
 prefixFields: true
 prefixType: vendor
@@ -38,13 +38,19 @@ fields:
         prefixField: false
         type: DateTime
         format: datetime
-        required: true
-        label: 'Beginn'
+        label: 'Beginn (leer = „Datum folgt“)'
       - identifier: mk7_end
         prefixField: false
         type: DateTime
         format: datetime
         label: 'Ende'
+      - type: Linebreak
+      - identifier: mk7_date_text
+        prefixField: false
+        type: Text
+        label: 'Datum als Text, solange kein Beginn feststeht'
+        placeholder: 'Datum folgt'
+        description: 'Z. B. „Datum folgt“ oder „Februar 2027“. Der Termin steht dann am Ende der kommenden Termine, ohne Anmeldeknopf und ohne iCal.'
   - identifier: palette_event_reg
     type: Palette
     label: 'Anmeldung'
@@ -54,7 +60,12 @@ fields:
         type: Checkbox
         renderType: checkboxToggle
         default: 1
-        label: 'Anmeldeformular anzeigen'
+        label: 'Anmeldung offen'
+      - identifier: mk7_reg_url
+        prefixField: false
+        type: Link
+        label: 'Anmeldung beim externen Dienst (Link)'
+        description: 'Der Knopf „Anmelden“ führt dorthin. Leer = Anmeldeformular der Plattform.'
       - identifier: mk7_reg_deadline
         prefixField: false
         type: DateTime
@@ -69,6 +80,11 @@ fields:
     label: 'Titelbild'
     maxitems: 1
     allowed: common-image-types,common-media-types
+  - identifier: mk7_route_url
+    prefixField: false
+    type: Link
+    label: 'Route planen (Link, z. B. Karten-App oder Anfahrtsseite)'
+    description: 'Leer = OpenStreetMap-Link aus den Koordinaten.'
   - identifier: mk7/geo
     type: Basic
   - identifier: mk7_address

@@ -9,6 +9,12 @@ basics:
 fields:
   - identifier: mk7/head
     type: Basic
+  - identifier: logos_funding
+    type: Checkbox
+    renderType: checkboxToggle
+    default: 0
+    label: 'Förderhinweis (Logo des Ministeriums) zeigen'
+    description: 'Logo aus den Site-Einstellungen – schwarz auf hell, weiß im dunklen Modus.'
   - identifier: logos
     type: Collection
     label: 'Logos'

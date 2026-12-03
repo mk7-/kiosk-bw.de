@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+  Störer: body > main > aside.sticker (fix positioniert) bzw. section.sticker (im Inhalt).
+  Vorgaben je Zustand; Etikett, Titel und Ziel lassen sich überschreiben.
+</f:comment>
+<f:switch expression="{data.state}">
+	<f:case value="anschauen"><f:variable name="kicker" value="Anschauen" /><f:variable name="title" value="Use Case entdecken" /><f:variable name="target" value="{f:uri.page(pageUid: settings.kiosk.pages.cases)}" /></f:case>
+	<f:case value="teilnehmen">
+		<f:variable name="kicker" value="Teilnehmen" /><f:variable name="title" value="Nächstes Event" />
+		<f:variable name="next" value="{mk7:catalog(type: 'event', when: 'upcoming', limit: 1)}" />
+		<f:variable name="target" value="{f:if(condition: next.0.url, then: next.0.url, else: '{f:uri.page(pageUid: settings.kiosk.pages.events)}')}" />
+	</f:case>
+	<f:case value="eigen"><f:variable name="kicker" value="" /><f:variable name="title" value="" /><f:variable name="target" value="" /></f:case>
+	<f:defaultCase><f:variable name="kicker" value="Mitmachen" /><f:variable name="title" value="Use Case einreichen" /><f:variable name="target" value="{f:uri.page(pageUid: settings.kiosk.pages.submit)}" /></f:defaultCase>
+</f:switch>
+<f:variable name="kicker" value="{data.kicker -> mk7:or(alternative: kicker)}" />
+<f:variable name="title" value="{data.title -> mk7:or(alternative: title)}" />
+<f:variable name="href"><f:if condition="{data.link.url}"><f:then>{f:uri.typolink(parameter: data.link)}</f:then><f:else>{target}</f:else></f:if></f:variable>
+<f:if condition="{title} && {href}">
+	<f:if condition="{data.position} == 'inline'">
+		<f:then><section id="c{data.uid}" class="sticker form-{data.form -> mk7:or(alternative: 'stamp')} pos-inline"><f:render section="Link" arguments="{_all}" /></section></f:then>
+		<f:else><aside id="c{data.uid}" class="sticker form-{data.form -> mk7:or(alternative: 'stamp')} pos-{data.position -> mk7:or(alternative: 'top')}" aria-label="{kicker -> mk7:or(alternative: title)}"><f:render section="Link" arguments="{_all}" /></aside></f:else>
+	</f:if>
+</f:if>
+<f:section name="Link"><a href="{href}" data-sticker="{data.state}"><f:if condition="{kicker} && {data.form} != 'pill'"><small>{kicker}</small></f:if><b>{title}</b><i aria-hidden="true">→</i></a></f:section>
+</html>

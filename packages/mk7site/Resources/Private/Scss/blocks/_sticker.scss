@@ -1,0 +1,37 @@
+@use '../mixins' as *;
+
+// Störer (Figma „Störer“: Pille / Stempel) – Koralle, außerhalb der Navigation.
+// Fix oben/unten: rückt beim Scrollen (html.is-scrolled) zur Seite hinaus, kommt beim Überfahren/Fokus zurück.
+.sticker {
+  a {
+    display: inline-grid; justify-items: center; align-content: center; gap: 0.15rem;
+    background: var(--accent-2); color: #32203f;
+    border-radius: var(--radius-pill);
+    text-decoration: none; text-align: center; line-height: 1.1;
+    box-shadow: 0 14px 30px -16px rgb(23 13 30 / 0.55);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s;
+    &:hover { transform: rotate(-2deg) scale(1.03); }
+    &:focus-visible { outline: var(--stroke) solid var(--fg); outline-offset: 4px; }
+  }
+  small { @include label; font-size: var(--step--2); }
+  b { font-weight: 550; font-size: var(--step-0); }
+  i { font-style: normal; font-weight: 500; }
+
+  &.form-stamp a { min-width: 13.5rem; min-height: 5.25rem; padding: 0.8rem 1.6rem; b { font-size: var(--step-1); letter-spacing: -0.01em; } }
+  &.form-pill a { grid-auto-flow: column; gap: 0.55em; min-height: 3.25rem; padding: 0.75em 1.35em; }
+
+  // Positionen
+  &:is(.pos-top, .pos-bottom, .pos-right) {
+    position: fixed; z-index: 45; right: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+    transition: translate 0.5s var(--ease);
+    html.menu-open & { visibility: hidden; }
+  }
+  &.pos-top { top: calc(var(--header-h) + 1rem); }
+  &.pos-bottom { bottom: 1.25rem; }
+  &.pos-right { right: 0; top: 50%; a { border-radius: var(--radius-pill) 0 0 var(--radius-pill); } }
+
+  html.is-scrolled &:is(.pos-top, .pos-bottom):not(:hover, :focus-within) { translate: calc(100% + var(--gutter) - 2.75rem) 0; }
+  html.is-scrolled &.pos-right:not(:hover, :focus-within) { translate: calc(100% - 2.75rem) 0; }
+  @media (prefers-reduced-motion: reduce) { &, a { transition: none; } }
+}
+main > section.sticker { justify-items: start; }

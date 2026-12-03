@@ -3,7 +3,7 @@
 	<a class="brand" href="{f:uri.page(pageUid: site.rootPageId)}" rel="home" aria-label="{settings.kiosk.brand.name} – Startseite">
 		<f:if condition="{settings.kiosk.brand.logoSvg}">
 			<f:then><mk7:svg code="{settings.kiosk.brand.logoSvg}" class="logo" /></f:then>
-			<f:else><span class="wordmark" aria-hidden="true"><b>KI-OSK</b><i>BW</i></span></f:else>
+			<f:else><span class="wordmark" aria-hidden="true"><b>KI-osk</b><i>BW</i></span></f:else>
 		</f:if>
 		<span class="claim">{settings.kiosk.brand.claim}</span>
 	</a>
@@ -26,14 +26,10 @@
 	<p class="tools">
 		<button type="button" class="icon" data-palette-open aria-keyshortcuts="Control+K Meta+K /" title="Suchen & Fragen (⌘K)">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-			<span class="visually-hidden">Suchen und Fragen</span><kbd aria-hidden="true">⌘K</kbd>
+			<span class="visually-hidden">Suchen und Fragen</span>
 		</button>
-		<f:if condition="{settings.kiosk.ai.voice}">
-			<button type="button" class="icon" data-voice="nav" title="Sprachsteuerung" hidden>
-				<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-				<span class="visually-hidden">Sprachsteuerung starten</span>
-			</button>
-		</f:if>
+		<button type="button" class="kbd" data-palette-open title="Befehle &amp; Suche (⌘K)" aria-hidden="true" tabindex="-1">⌘K
+		</button>
 		<button type="button" class="icon" data-theme-toggle title="Hell / Dunkel">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>
 			<span class="visually-hidden">Farbschema wechseln</span>

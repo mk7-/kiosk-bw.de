@@ -25,11 +25,11 @@ main > section.hero {
 
   // Horizontale Position (Desktop) — relativ zum Raster
   @include up(m) {
-    &[class*='-left']:not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: content-start / span #{cols(0.75)}; }
-    &[class*='-center']:not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: col #{line(0.125)} / span #{cols(0.75)}; justify-self: center; text-align: center; }
-    &[class*='-right']:not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: col #{line(0.34)} / content-end; justify-self: end; text-align: right; }
-    &[class*='-center'] .actions { justify-content: center; }
-    &[class*='-right'] .actions { justify-content: flex-end; }
+    &:is(.pos-top-left, .pos-center-left, .pos-bottom-left):not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: content-start / span #{cols(0.75)}; }
+    &:is(.pos-top-center, .pos-center-center, .pos-bottom-center):not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: col #{line(0.125)} / span #{cols(0.75)}; justify-self: center; text-align: center; }
+    &:is(.pos-top-right, .pos-center-right, .pos-bottom-right):not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: col #{line(0.34)} / content-end; justify-self: end; text-align: right; }
+    &:is(.pos-top-center, .pos-center-center, .pos-bottom-center) .actions { justify-content: center; }
+    &:is(.pos-top-right, .pos-center-right, .pos-bottom-right) .actions { justify-content: flex-end; }
   }
 
   // Hintergrund-SVG (inline, färbt sich mit)

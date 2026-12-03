@@ -8,7 +8,11 @@
 
 <f:page.headerData>
 	<link rel="alternate" type="text/markdown" title="Diese Seite als Markdown" href="{f:if(condition: '{page.id} == {site.rootPageId}', then: '/index', else: '{f:uri.page(pageUid: page.id)}')}.md">
-	<link rel="preload" href="{f:uri.resource(path: 'EXT:mk7site/Resources/Public/Fonts/Geist-Variable.woff2')}" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="{f:uri.resource(path: 'EXT:mk7site/Resources/Public/Fonts/SchibstedGrotesk-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+	<f:if condition="{settings.kiosk.design.displayFont}">
+		<f:comment>PP Stylo Black (Pangram Pangram, Weblizenz) – Datei liegt in Resources/Public/Fonts/PPStylo-Black.woff2</f:comment>
+		<style nonce="{f:security.nonce()}">@font-face{font-family:'PP Stylo';src:url('{f:uri.resource(path: 'EXT:mk7site/Resources/Public/Fonts/PPStylo-Black.woff2')}') format('woff2');font-weight:850 900;font-display:swap}</style>
+	</f:if>
 	<mk7:jsonLd page="{page.id}" breadcrumb="{breadcrumb}" />
 	<f:if condition="{settings.kiosk.matomo.url} && {settings.kiosk.matomo.siteId}">
 		<f:comment>Matomo selbst gehostet, cookielos (kein Consent-Banner nötig)</f:comment>
@@ -34,6 +38,8 @@
 <f:render partial="Header" arguments="{_all}" />
 <main id="main" tabindex="-1" data-page="{page.id}" data-type="{page.pageRecord.doktype}">
 	<f:render section="Main" arguments="{_all}" />
+	<f:if condition="{metaEntry.type} == 'event'"><f:render partial="Event/Registration" arguments="{e: metaEntry, settings: settings}" /></f:if>
+	<f:cObject typoscriptObjectPath="lib.sticker" />
 </main>
 <f:render partial="Footer" arguments="{_all}" />
 <f:render partial="Palette" arguments="{_all}" />

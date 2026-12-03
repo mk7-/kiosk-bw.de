@@ -34,7 +34,7 @@ settings:
   kiosk.brand.name:
     label: 'Projektname'
     type: string
-    default: 'KI-OSK BW'
+    default: 'KI-osk BW'
     category: kiosk.brand
   kiosk.brand.claim:
     label: 'Claim'
@@ -73,23 +73,35 @@ settings:
   kiosk.design.maxWidth:
     label: 'Raster: maximale Inhaltsbreite (CSS)'
     type: string
-    default: '90rem'
+    default: '77.25rem'
     category: kiosk.design
   kiosk.design.gap:
     label: 'Raster: Spaltenabstand (CSS)'
     type: string
-    default: 'clamp(0.75rem, 1.6vw, 1.5rem)'
+    default: 'clamp(0.75rem, 0.5079rem + 1.033vw, 1.4375rem)'
     category: kiosk.design
   kiosk.design.gutter:
     label: 'Raster: Seitenrand (CSS)'
     type: string
-    default: 'clamp(1rem, 4vw, 3.5rem)'
+    default: 'clamp(1rem, 0.1197rem + 3.756vw, 3.5rem)'
     category: kiosk.design
   kiosk.design.accent:
     label: 'Akzentfarbe'
-    description: 'Monochrom-CI: Standard ist Schwarz. Wird für Fokus, Marker und Akzentflächen genutzt.'
+    description: 'Aqua aus dem Design (accent-brand). Für Akzentflächen, Laufband und gefüllte Pillen. Die Koralle (accent-2) steht fest im CSS.'
     type: color
-    default: '#111111'
+    default: '#a0dadb'
+    category: kiosk.design
+  kiosk.design.displayFont:
+    label: 'Display-Schrift PP Stylo einbinden'
+    description: 'Nur aktivieren, wenn die lizenzierte Datei Resources/Public/Fonts/PPStylo-Black.woff2 vorhanden ist. Sonst Schibsted Grotesk Black.'
+    type: bool
+    default: false
+    category: kiosk.design
+  kiosk.design.sticker:
+    label: 'Störer auf allen Seiten (UID des Inhaltselements „Störer“)'
+    description: 'Ein Störer-Element (z. B. im Ordner „Bausteine“) wird auf jeder Seite ausgegeben. Zustand umschalten = dieses Element bearbeiten. 0 = aus.'
+    type: int
+    default: 0
     category: kiosk.design
   kiosk.design.theme:
     label: 'Standard-Farbschema'
@@ -139,6 +151,12 @@ settings:
     category: kiosk.pages
   kiosk.pages.submit:
     label: 'Seite: Case einreichen'
+    type: int
+    default: 0
+    category: kiosk.pages
+  kiosk.pages.submitThanks:
+    label: 'Seite: Danke nach der Case-Einreichung'
+    description: 'Nach dem Absenden leitet das Formular hierhin weiter. 0 = Danke-Text unter dem Formular.'
     type: int
     default: 0
     category: kiosk.pages
@@ -198,6 +216,18 @@ settings:
     label: 'Förderhinweis (Footer)'
     type: text
     default: 'Gefördert durch das Ministerium für Wirtschaft, Arbeit und Tourismus Baden-Württemberg.'
+    category: kiosk.contact
+  kiosk.contact.fundingLogoSvg:
+    label: 'Förderlogo als SVG-Code'
+    description: 'Logo des Ministeriums inkl. „Gefördert durch“. Farben als currentColor – dann schwarz auf hell, weiß im Fuß und im dunklen Modus. Leer = Textfassung.'
+    type: text
+    default: ''
+    category: kiosk.contact
+  kiosk.contact.sourceUrl:
+    label: 'Quellcode (Repository-URL)'
+    description: 'Link „Quellcode · GPL-2.0-or-later“ im Fuß. Leer = ausgeblendet.'
+    type: string
+    default: ''
     category: kiosk.contact
   kiosk.contact.social:
     label: 'Social-Media-Links (eine URL pro Zeile)'

@@ -6,13 +6,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding: 0.75em 1.35em;
-  border: 1px solid var(--fg);
-  border-radius: 99px;
+  border: var(--stroke) solid var(--b-bd, var(--b-bg));
+  border-radius: var(--radius-pill);
   background: var(--b-bg);
   color: var(--b-fg);
-  font-weight: 550;
+  font-weight: 500;
   font-size: var(--step-0);
   line-height: 1.1;
   text-decoration: none;
@@ -20,9 +20,15 @@
   &::after { content: '→'; transition: transform 0.25s var(--ease); }
   &:hover { transform: translateY(-1px); &::after { transform: translateX(0.25em); } }
   &:active { transform: translateY(1px); }
-  &.ghost { --b-bg: transparent; --b-fg: var(--fg); border-color: var(--line-strong); }
+  // Kontur (Figma „Knopf · Kontur“): Koralle
+  &.ghost { --b-bg: transparent; --b-fg: var(--fg); --b-bd: var(--accent-2); &:hover { --b-bg: color-mix(in srgb, var(--accent-2) 10%, transparent); } }
+  // Signal (Koralle gefüllt) – Standard auf Invertiert/Akzent, sonst per Klasse
+  &.signal { --b-bg: var(--accent-2); --b-fg: #32203f; }
   &.small { min-height: 2.25rem; font-size: var(--step--1); padding: 0.5em 1em; &::after { content: none; } }
   &[download]::after { content: '↓'; }
+}
+.theme-invert, .theme-accent, .theme-foot {
+  .button:not(.ghost), form.form [type='submit'] { --b-bg: var(--accent-2); --b-fg: #32203f; }
 }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 
@@ -37,17 +43,18 @@ button.link, .link {
 .chip {
   display: inline-flex; align-items: center; gap: 0.4em;
   min-height: 2.25rem; padding: 0.35em 0.9em;
-  border: 1px solid var(--line); border-radius: 99px;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill);
   font: 500 var(--step--1) / 1 var(--font-sans);
-  text-decoration: none; background: var(--bg);
+  text-decoration: none; background: transparent;
   transition: border-color 0.2s, background 0.2s;
-  &:hover { border-color: var(--fg); }
+  &:hover { border-color: var(--accent-2); }
+  &[aria-pressed='true'], &.is-active { border: var(--stroke) solid var(--accent-2); }
   &.is-done { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 }
 
 .icon {
   display: inline-grid; place-items: center;
-  width: 2.5rem; height: 2.5rem; border-radius: 99px;
+  width: 2.5rem; height: 2.5rem; border-radius: var(--radius-pill);
   svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; .fill { fill: currentColor; stroke: none; } }
   &:hover { background: var(--surface); }
   &.is-listening { background: var(--fg); color: var(--bg); animation: pulse 1.2s infinite; }
@@ -61,6 +68,6 @@ button.link, .link {
 .badge {
   @include label;
   font-size: var(--step--2);
-  background: var(--fg); color: var(--bg);
-  padding: 0.3em 0.6em; border-radius: 99px;
+  background: var(--accent); color: var(--on-accent);
+  padding: 0.3em 0.75em; border-radius: var(--radius-pill);
 }

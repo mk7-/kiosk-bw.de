@@ -25,6 +25,7 @@ final class CatalogViewHelper extends AbstractViewHelper
         $this->registerArgument('limit', 'int', 'Maximale Anzahl (0 = alle)', false, 0);
         $this->registerArgument('parent', 'int', 'Für type=children: Elternseite', false, 0);
         $this->registerArgument('uid', 'int', 'Einzelner Eintrag', false, 0);
+        $this->registerArgument('order', 'string', 'Reihenfolge: leer = Standard, random = zufällig (je Cache-Lauf)', false, '');
     }
 
     public function render(): mixed
@@ -45,6 +46,9 @@ final class CatalogViewHelper extends AbstractViewHelper
             'children' => array_values(array_filter($this->catalog->all($site), fn(array $e): bool => $e['pid'] === (int)$this->arguments['parent'])),
             default => $this->catalog->pages($site),
         };
+        if ($this->arguments['order'] === 'random') {
+            shuffle($items);
+        }
         $limit = (int)$this->arguments['limit'];
         return $limit > 0 ? array_slice($items, 0, $limit) : $items;
     }

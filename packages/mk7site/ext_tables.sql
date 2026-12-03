@@ -49,3 +49,22 @@ CREATE TABLE tx_mk7site_newsletter (
 	forwarded tinyint(1) unsigned DEFAULT '0' NOT NULL,
 	KEY token (token)
 );
+
+#
+# tt_content: kurze Textfelder der Content Blocks als TEXT statt VARCHAR(255),
+# sonst reißt tt_content das MySQL-Zeilenlimit von 64 KB (Fehler 1118).
+#
+CREATE TABLE tt_content (
+	mk7_label text,
+	mk7_link_label text,
+	mk7_link2_label text,
+	mk7_reg_note text,
+	mk7_org text,
+	mk7_place text,
+	mk7_maker text,
+	mk7_author text,
+	mk7_role text,
+	mk7_date_text text,
+	mk7_kicker text,
+	mk7_title text
+);

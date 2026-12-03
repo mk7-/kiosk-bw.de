@@ -55,7 +55,7 @@ final class MapDataViewHelper extends AbstractViewHelper
                 'region' => $e['region'],
                 'place' => $e['place'] ?: $e['regionLabel'],
                 'date' => $e['startTs'] ? date('d.m.Y', $e['startTs']) : null,
-                'past' => $e['type'] === 'event' && ($e['endTs'] ?: $e['startTs']) < $now,
+                'past' => $e['type'] === 'event' && $e['startTs'] && ($e['endTs'] ?: $e['startTs']) < $now,
             ], static fn(mixed $v): bool => $v !== null && $v !== '' && $v !== false);
         }
         return (string)json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);

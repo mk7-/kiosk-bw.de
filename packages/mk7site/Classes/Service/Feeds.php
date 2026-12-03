@@ -32,7 +32,7 @@ final class Feeds
             . '<updated>' . date(DATE_ATOM, $updated) . '</updated>'
             . '<author><name>' . $x($this->s($site, 'kiosk.brand.organization', $brand)) . '</name></author>';
         foreach (array_slice($items, 0, 50) as $e) {
-            $prefix = $e['type'] === 'event' ? '[' . $e['eventTypeLabel'] . ' · ' . date('d.m.Y', $e['startTs']) . '] ' : '[Use Case] ';
+            $prefix = $e['type'] === 'event' ? '[' . $e['eventTypeLabel'] . ' · ' . ($e['startTs'] ? date('d.m.Y', $e['startTs']) : ($e['dateText'] ?: 'Datum folgt')) . '] ' : '[Use Case] ';
             $out .= '<entry>'
                 . '<title>' . $x($prefix . $e['title']) . '</title>'
                 . '<link rel="alternate" type="text/html" href="' . $x($e['url']) . '"/>'
@@ -126,7 +126,7 @@ final class Feeds
         if ($events !== []) {
             $out .= "## Termine\n\n";
             foreach ($events as $e) {
-                $out .= '- [' . $e['title'] . '](' . $e['markdown'] . '): ' . $e['eventTypeLabel'] . ', ' . date('d.m.Y H:i', $e['startTs']) . ($e['place'] ? ', ' . $e['place'] : '') . "\n";
+                $out .= '- [' . $e['title'] . '](' . $e['markdown'] . '): ' . $e['eventTypeLabel'] . ', ' . ($e['startTs'] ? date('d.m.Y H:i', $e['startTs']) : ($e['dateText'] ?: 'Datum folgt')) . ($e['place'] ? ', ' . $e['place'] : '') . "\n";
             }
             $out .= "\n";
         }
@@ -155,7 +155,7 @@ final class Feeds
             'short_name' => $this->s($site, 'kiosk.brand.name', 'KI-OSK BW'),
             'description' => $this->s($site, 'kiosk.brand.description', ''),
             'lang' => 'de',
-            'start_url' => '/?quelle=app',
+            'start_url' => '/?von=app',
             'display' => 'standalone',
             'background_color' => '#ffffff',
             'theme_color' => '#111111',

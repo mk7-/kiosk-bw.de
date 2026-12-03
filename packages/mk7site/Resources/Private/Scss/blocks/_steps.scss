@@ -2,13 +2,17 @@
 
 main > section.steps > ol.steps {
   margin: 0; padding: 0; list-style: none;
-  li { position: relative; display: grid; gap: 0.4rem; padding-block: 1.5rem; border-top: 1px solid var(--line-strong); }
-  .no { font: 500 var(--step--1) / 1 var(--font-mono); color: var(--muted); }
-  h3 { font-size: var(--step-2); }
+  li { position: relative; display: grid; gap: 0.5rem; padding-block: 1rem 1.25rem; border-top: var(--stroke) solid var(--line-strong); }
+  .no { font: 500 var(--step--2) / 1 var(--font-mono); color: var(--muted); padding-top: 0.35rem; }
+  h3 { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.2; }
+  li > div { font-size: var(--step--1); }
   .meta { @include label; font-size: var(--step--2); color: var(--muted); }
   li > div { color: color-mix(in srgb, var(--fg) 85%, var(--bg)); max-width: 62ch; }
   @include up(m) {
-    &.rows li { grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--gap); .no { grid-row: span 2; padding-top: 0.5rem; } .meta { grid-column: 2; } > div { grid-column: 3; grid-row: 1 / span 2; } }
-    &.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--gap); li { border-top-width: 2px; border-top-color: var(--fg); } }
+    // Zeilen (z. B. Ablauf mit Uhrzeit): Nr./Zeit · Titel · Text
+    &.rows li { grid-template-columns: calc(2 * var(--colw) + var(--gap)) minmax(0, 1fr) minmax(0, 1.25fr); column-gap: var(--gap); align-items: baseline; .no { grid-row: span 2; } .meta { grid-column: 2; } > div { grid-column: 3; grid-row: 1 / span 2; font-size: var(--step--1); } }
+    &.rows:has(.meta) li { .no { display: none; } .meta { grid-column: 1; grid-row: 1; font-family: var(--font-mono); text-transform: none; color: var(--fg); } h3 { grid-column: 2; grid-row: 1; } }
+    // Nebeneinander: Linie oben, Nr., Titel, Text
+    &.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--gap); }
   }
 }

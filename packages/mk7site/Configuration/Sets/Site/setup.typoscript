@@ -89,6 +89,15 @@ page {
 # --------------------------------------------------------------------
 # Content Blocks: gemeinsames Section-Layout + geteilte Partials
 # --------------------------------------------------------------------
+# Störer auf allen Seiten (Site-Setting kiosk.design.sticker = UID eines Störer-Elements)
+lib.sticker = RECORDS
+lib.sticker {
+    if.isTrue = {$kiosk.design.sticker}
+    tables = tt_content
+    source = {$kiosk.design.sticker}
+    dontCheckPid = 1
+}
+
 lib.contentBlock {
     layoutRootPaths.100 = EXT:mk7site/Resources/Private/Layouts/
     partialRootPaths.100 = EXT:mk7site/Resources/Private/Partials/
@@ -171,7 +180,7 @@ lib.parseFunc_RTE {
 # Formulare (EXT:form) als Extbase-Plugin — eingebunden vom Content Block
 # "Formular" und auf Termin-Seiten:  <f:cObject typoscriptObjectPath="lib.form.Newsletter" />
 # --------------------------------------------------------------------
-# Ungecacht (COA_INT): Herkunft (?quelle=) und Vorbelegungen werden pro Aufruf gesetzt,
+# Ungecacht (COA_INT): Herkunft (?von=) und Vorbelegungen werden pro Aufruf gesetzt,
 # nicht einmalig beim Erzeugen des Seitencaches.
 lib.formPlugin {
     CaseEinreichung = EXTBASEPLUGIN

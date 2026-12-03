@@ -1,14 +1,14 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Fuß nach Figma: Farbschema „Fuß“ (immer dunkel) · Beschreibung · Service · Offen für Menschen und Maschinen · Förderlogo</f:comment>
 <footer>
-	<p class="mark"><b>{settings.kiosk.brand.name}</b> {settings.kiosk.brand.claim}<br><span>{settings.kiosk.brand.tagline}</span></p>
-	<address>
-		{settings.kiosk.contact.address -> f:format.nl2br()}<br>
-		<f:if condition="{settings.kiosk.contact.email}"><a href="mailto:{settings.kiosk.contact.email}">{settings.kiosk.contact.email}</a><br></f:if>
-		<f:if condition="{settings.kiosk.contact.phone}"><a href="tel:{settings.kiosk.contact.phone -> f:replace(search: ' ', replace: '')}">{settings.kiosk.contact.phone}</a></f:if>
-	</address>
-	<nav aria-label="Service">
+	<div class="about">
+		<p>{settings.kiosk.brand.description -> f:format.crop(maxCharacters: 110, respectWordBoundaries: 1, append: '.')}</p>
+		<p class="by">Ein Vorhaben von {settings.kiosk.brand.organization}, Stuttgart.</p>
+	</div>
+	<nav aria-labelledby="foot-service">
+		<p id="foot-service">Service</p>
 		<ul role="list">
-			<f:if condition="{settings.kiosk.pages.submit}"><li><f:link.page pageUid="{settings.kiosk.pages.submit}">Case einreichen</f:link.page></li></f:if>
+			<f:if condition="{settings.kiosk.pages.submit}"><li><f:link.page pageUid="{settings.kiosk.pages.submit}">Use Case einreichen</f:link.page></li></f:if>
 			<f:if condition="{settings.kiosk.pages.newsletter}"><li><f:link.page pageUid="{settings.kiosk.pages.newsletter}">Newsletter</f:link.page></li></f:if>
 			<f:if condition="{settings.kiosk.pages.contact}"><li><f:link.page pageUid="{settings.kiosk.pages.contact}">Kontakt</f:link.page></li></f:if>
 			<f:for each="{footerNav}" as="item"><li><a href="{item.link}">{item.title}</a></li></f:for>
@@ -16,19 +16,16 @@
 			<f:if condition="{settings.kiosk.pages.privacy}"><li><f:link.page pageUid="{settings.kiosk.pages.privacy}">Datenschutz</f:link.page></li></f:if>
 		</ul>
 	</nav>
-	<nav aria-label="Offene Daten" class="machine">
-		<p>Offen für Menschen und Maschinen</p>
+	<nav aria-labelledby="foot-open" class="machine">
+		<p id="foot-open">Offen für Menschen und Maschinen</p>
 		<ul role="list">
+			<li><a href="/llms-full.txt">Alle Cases als Markdown</a></li>
 			<li><a href="/llms.txt">llms.txt</a></li>
-			<li><a href="/llms-full.txt">llms-full.txt</a></li>
 			<li><a href="/api/cases.json">cases.json</a></li>
-			<li><a href="/api/openapi.json">OpenAPI</a></li>
-			<li><a href="/feed.xml">Atom-Feed</a></li>
-			<li><a href="/termine.ics">iCal</a></li>
-			<li><a href="/sitemap.xml">Sitemap</a></li>
+			<li><a href="/termine.ics">Kalender abonnieren</a></li>
+			<f:if condition="{settings.kiosk.contact.sourceUrl}"><li><a href="{settings.kiosk.contact.sourceUrl}" rel="noopener">Quellcode · GPL-2.0-or-later</a></li></f:if>
 		</ul>
 	</nav>
-	<p class="funding">{settings.kiosk.contact.funding}</p>
-	<p class="keys"><kbd>⌘K</kbd> Suchen &amp; Fragen · <kbd>?</kbd> Tastenkürzel<f:if condition="{settings.kiosk.design.gridOverlay}"> · <kbd>G</kbd> Raster</f:if></p>
+	<mk7:funding />
 </footer>
 </html>

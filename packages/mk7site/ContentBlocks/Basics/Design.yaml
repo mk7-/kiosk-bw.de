@@ -102,11 +102,8 @@ fields:
         default: m
         items: &spaceItems
           - { label: 'Keiner', value: '0' }
-          - { label: 'XS', value: xs }
-          - { label: 'S', value: s }
-          - { label: 'M', value: m }
-          - { label: 'L', value: l }
-          - { label: 'XL', value: xl }
+          - { label: 'M · Standard (Abschnitt auf Seitenfarbe)', value: m }
+          - { label: 'L · Bühne (Abschnitt mit eigener Fläche)', value: l }
       - identifier: mk7_pb
         prefixField: false
         type: SelectText
@@ -134,8 +131,9 @@ fields:
         items:
           - { label: 'Seite (folgt Hell/Dunkel)', value: '' }
           - { label: 'Gedämpft (Fläche)', value: muted }
-          - { label: 'Invertiert', value: invert }
-          - { label: 'Akzent', value: accent }
+          - { label: 'Invertiert (Violett)', value: invert }
+          - { label: 'Akzent (Aqua)', value: accent }
+          - { label: 'Fuß (immer dunkel)', value: foot }
       - identifier: mk7_parallax
         prefixField: false
         type: SelectText

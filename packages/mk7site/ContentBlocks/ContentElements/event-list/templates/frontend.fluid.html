@@ -1,27 +1,41 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Termine (Figma 5.17): Termin-Zeilen mit Linie in Koralle; erste Zeile optional groß; „Datum folgt“ ohne Anmeldeknopf.</f:comment>
 <f:layout name="Section" />
 <f:section name="Main">
 	<f:render partial="Head" arguments="{data: data}" />
 	<f:variable name="events" value="{mk7:catalog(type: 'event', when: data.when)}" />
+	<f:variable name="now" value="{f:format.date(date: 'now', format: 'U')}" />
 	<ol class="events" role="list">
 		<f:variable name="shown" value="0" />
 		<f:for each="{events}" as="e">
 			<f:if condition="!{data.event_type} || {data.event_type} == {e.eventType}">
 				<f:if condition="!{data.event_limit} || {shown} < {data.event_limit}">
+					<f:variable name="large" value="0" />
+					<f:if condition="{data.first_large} && {shown} == 0 && {data.when} != 'past'"><f:variable name="large" value="1" /></f:if>
 					<f:variable name="shown" value="{shown + 1}" />
-					<li class="{e.eventType}" itemscope itemtype="https://schema.org/Event">
-						<time datetime="{e.start}" itemprop="startDate" content="{e.start}">
-							<b>{e.startTs -> f:format.date(format: 'd')}</b>
-							<span>{e.startTs -> f:format.date(pattern: 'MMM yyyy', locale: 'de-DE')}</span>
-						</time>
+					<f:variable name="open" value="0" />
+					<f:if condition="{e.registration} && !{e.tbd} && {data.when} != 'past' && (!{e.regDeadlineTs} || {e.regDeadlineTs} > {now})"><f:variable name="open" value="1" /></f:if>
+					<li class="{e.eventType}{f:if(condition: '{large} == 1', then: ' large')}" itemscope itemtype="https://schema.org/Event">
+						<f:if condition="{e.tbd}">
+							<f:then><p class="date"><b class="num" aria-hidden="true">–</b><span>{e.dateText -> mk7:or(alternative: 'Datum folgt')}</span></p></f:then>
+							<f:else>
+								<time class="date" datetime="{e.start}" itemprop="startDate" content="{e.start}">
+									<b class="num">{e.startTs -> f:format.date(format: 'd')}</b>
+									<span>{e.startTs -> f:format.date(pattern: 'MMM yyyy', locale: 'de-DE')}</span>
+								</time>
+							</f:else>
+						</f:if>
 						<div>
-							<p class="label">{e.eventTypeLabel}<f:if condition="{e.place}"> · <span itemprop="location" itemscope itemtype="https://schema.org/Place"><span itemprop="name">{e.place}</span><meta itemprop="address" content="{e.address -> mk7:or(alternative: e.regionLabel)}"></span></f:if></p>
+							<p class="label">{e.eventTypeLabel}<f:if condition="{e.place}"> · <span itemprop="location" itemscope itemtype="https://schema.org/Place"><span itemprop="name">{e.place}</span><meta itemprop="address" content="{e.address -> mk7:or(alternative: e.regionLabel)}"></span></f:if><f:if condition="{e.tbd}"> · {e.dateText -> mk7:or(alternative: 'Datum folgt')}</f:if></p>
 							<h3 itemprop="name"><a href="{e.path}" class="stretched" itemprop="url">{e.title}</a></h3>
-							<p>{e.summary}</p>
+							<p class="summary">{e.summary}</p>
 						</div>
 						<p class="actions">
-							<f:if condition="{e.registration} && {data.when} != 'past'"><span class="badge">Anmeldung offen</span></f:if>
-							<a href="{e.path}.ics" class="ics" download title="In den Kalender (iCal)">+ Kalender</a>
+							<f:if condition="{open} == 1">
+								<f:variable name="regHref"><f:if condition="{e.regUrl}"><f:then>{f:uri.typolink(parameter: e.regUrl)}</f:then><f:else>{e.path}#anmeldung</f:else></f:if></f:variable>
+								<a href="{regHref}" class="{f:if(condition: '{large} == 1', then: 'button small', else: 'more')}">Anmelden</a>
+							</f:if>
+							<f:if condition="!{e.tbd}"><a href="{e.path}.ics" class="ics" download title="In den Kalender (iCal)">+ Kalender</a></f:if>
 						</p>
 					</li>
 				</f:if>

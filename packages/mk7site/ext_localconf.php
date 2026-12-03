@@ -37,7 +37,7 @@ defined('TYPO3') or die();
     // Quellparameter (QR-Codes) und Filter dürfen ohne cHash kommen
     $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] = array_merge(
         $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] ?? [],
-        ['quelle', 'src', 'utm_source', 'utm_medium', 'utm_campaign', 'typ', 'markt', 'region', 'q']
+        ['von', 'quelle', 'src', 'utm_source', 'utm_medium', 'utm_campaign', 'typ', 'markt', 'region', 'q']
     );
 
     // Suchindex/Markdown-Cache leeren, sobald Redaktion Seiten oder Inhalte speichert

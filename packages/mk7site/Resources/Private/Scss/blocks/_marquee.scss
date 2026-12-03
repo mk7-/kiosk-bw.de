@@ -1,10 +1,12 @@
 main > section.marquee {
-  overflow: clip; padding-block: var(--space-xs);
+  overflow: clip; padding-block: 0.6rem;
   > .track {
     grid-column: full; display: flex; width: max-content;
-    font-size: var(--step-4); font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap;
+    font-size: var(--step-3); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1;
+    white-space: nowrap;
     animation: marquee var(--speed, 40s) linear infinite;
-    span { padding-right: 0.3em; }
+    span { display: flex; }
+    i { font-style: normal; padding-right: 1.1em; }
   }
   &:hover > .track { animation-play-state: paused; }
 }

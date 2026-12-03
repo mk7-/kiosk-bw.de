@@ -1,8 +1,10 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Section" />
 <f:section name="Main">
-	<p id="h{data.uid}" class="track" style="--speed: {data.speed -> mk7:or(alternative: 40)}s" aria-label="{data.header}">
-		<span aria-hidden="true">— {data.header} — {data.header} — {data.header} — {data.header} </span><span aria-hidden="true">— {data.header} — {data.header} — {data.header} — {data.header} </span>
+	<f:comment>Mehrere Begriffe mit „|“ trennen (Figma: „Aufdecken | Aufbereiten | …“), ein einzelner Begriff läuft mit Gedankenstrich.</f:comment>
+	<f:variable name="words" value="{data.header -> f:split(separator: '|')}" />
+	<p id="h{data.uid}" class="track" style="--speed: {data.speed -> mk7:or(alternative: 40)}s" aria-label="{data.header -> f:replace(search: '|', replace: '·')}">
+		<f:for each="{0: 1, 1: 2}" as="half"><span aria-hidden="true"><f:for each="{0: 1, 1: 2, 2: 3}" as="rep"><f:for each="{words}" as="w"><f:if condition="{words -> f:count()} == 1">— </f:if><i>{w -> f:format.trim()}</i> </f:for></f:for></span></f:for>
 	</p>
 </f:section>
 </html>

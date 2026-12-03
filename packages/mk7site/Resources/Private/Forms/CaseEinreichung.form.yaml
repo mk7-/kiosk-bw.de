@@ -3,7 +3,7 @@ label: 'Case einreichen'
 type: Form
 prototypeName: standard
 renderingOptions:
-  submitButtonLabel: 'Use Case einreichen'
+  submitButtonLabel: 'Einreichen'
   fluidAdditionalAttributes:
     class: 'form form--submit'
 finishers:
@@ -62,16 +62,15 @@ renderables:
             label: 'Name'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
-              fluidAdditionalAttributes: { autocomplete: name, required: required }
+              fluidAdditionalAttributes: { autocomplete: name, required: required, placeholder: 'Vor- und Nachname' }
             validators:
               - identifier: NotEmpty
           - identifier: organisation
             type: Text
-            label: 'Organisation'
+            label: 'Organisation oder „solo“'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
-              fluidAdditionalAttributes: { autocomplete: organization, required: required, placeholder: 'oder „solo“' }
-              elementDescription: 'Ohne Organisation einfach „solo“ eintragen.'
+              fluidAdditionalAttributes: { autocomplete: organization, required: required, placeholder: 'Büro, Studio, Verlag …' }
             validators:
               - identifier: NotEmpty
       - identifier: row-contact
@@ -82,7 +81,7 @@ renderables:
             label: 'Ort'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
-              fluidAdditionalAttributes: { autocomplete: address-level2, required: required }
+              fluidAdditionalAttributes: { autocomplete: address-level2, required: required, placeholder: 'Stadt' }
             validators:
               - identifier: NotEmpty
           - identifier: email
@@ -90,7 +89,7 @@ renderables:
             label: 'E-Mail'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
-              fluidAdditionalAttributes: { autocomplete: email, inputmode: email, required: required }
+              fluidAdditionalAttributes: { autocomplete: email, inputmode: email, required: required, placeholder: 'name@beispiel.de' }
             validators:
               - identifier: NotEmpty
               - identifier: EmailAddress
@@ -98,7 +97,7 @@ renderables:
         type: SingleSelect
         label: 'Teilmarkt'
         properties:
-          prependOptionLabel: '— bitte wählen —'
+          prependOptionLabel: 'Elf Teilmärkte und „weiß nicht“'
           fluidAdditionalAttributes: { required: required }
           # Die elf Teilmärkte ergänzt FormTaxonomyOptions aus Taxonomy::MARKET; hier nur die Zusatzoption
           options:
@@ -110,59 +109,49 @@ renderables:
         label: 'Was macht deine KI-Anwendung?'
         properties:
           fluidAdditionalAttributes:
-            placeholder: 'Werkzeug, Ablauf, Ergebnis … Stichworte reichen.'
+            placeholder: 'Ein paar Sätze. Du kannst auch diktieren.'
             rows: '6'
             required: required
             autocapitalize: 'sentences'
-          elementDescription: 'Diktieren statt Tippen: Mikrofon auf der Handy-Tastatur antippen.'
         validators:
           - identifier: NotEmpty
           - identifier: StringLength
             options: { minimum: 20, maximum: 8000 }
-      - identifier: link
-        type: Url
-        label: 'Link (optional)'
-        properties:
-          fluidAdditionalAttributes: { inputmode: url, placeholder: 'https://' }
-      - identifier: file
-        type: FileUpload
-        label: 'Datei (optional, z. B. Foto, PDF, Präsentation)'
-        properties:
-          saveToFileMount: '1:/user_upload/einreichungen/'
-          allowedMimeTypes:
-            - application/pdf
-            - image/jpeg
-            - image/png
-            - image/webp
-            - image/heic
-            - application/vnd.openxmlformats-officedocument.presentationml.presentation
-            - application/vnd.openxmlformats-officedocument.wordprocessingml.document
-          elementDescription: 'Max. 15 MB.'
-        validators:
-          - identifier: FileSize
-            options: { minimum: '0K', maximum: '15M' }
-      - identifier: conditions
-        type: Fieldset
-        label: 'Bitte bestätigen'
+      - identifier: row-extras
+        type: GridRow
         renderables:
-          - identifier: check_bw
-            type: Checkbox
-            label: 'Sitz in Baden-Württemberg'
+          - identifier: link
+            type: Url
+            label: 'Link (freiwillig)'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
+              fluidAdditionalAttributes: { inputmode: url, placeholder: 'https://' }
+          - identifier: file
+            type: FileUpload
+            label: 'Datei (freiwillig)'
+            properties:
+              gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
+              saveToFileMount: '1:/user_upload/einreichungen/'
+              allowedMimeTypes:
+                - application/pdf
+                - image/jpeg
+                - image/png
+                - image/webp
+                - image/heic
+                - application/vnd.openxmlformats-officedocument.presentationml.presentation
+                - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+              elementDescription: 'Max. 15 MB.'
             validators:
-              - identifier: NotEmpty
-          - identifier: check_size
-            type: Checkbox
-            label: 'Höchstens 250 Leute'
-            validators:
-              - identifier: NotEmpty
-          - identifier: check_students
-            type: Checkbox
-            label: 'Kein Studierendenprojekt'
-            validators:
-              - identifier: NotEmpty
+              - identifier: FileSize
+                options: { minimum: '0K', maximum: '15M' }
+      - identifier: check_criteria
+        type: Checkbox
+        label: 'Sitz in Baden-Württemberg, höchstens 250 Leute, kein Studierendenprojekt.'
+        validators:
+          - identifier: NotEmpty
       - identifier: consent
         type: Checkbox
-        label: 'Ich willige ein, dass KI-OSK BW meine Angaben zur Prüfung verarbeitet und mich per E-Mail für Rückfragen kontaktiert. <a href="{privacy}">Datenschutzerklärung</a>'
+        label: 'Ich willige in die Verarbeitung und eine Rückfrage per Mail ein. <a href="{privacy}">Datenschutzerklärung</a>'
         validators:
           - identifier: NotEmpty
       - identifier: notice

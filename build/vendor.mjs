@@ -28,7 +28,11 @@ copy('node_modules/leaflet/dist/leaflet-src.esm.js', 'Js/vendor/leaflet.mjs', (s
 copy('node_modules/leaflet/dist/leaflet.css', 'Css/vendor/leaflet.css');
 copy('node_modules/leaflet/LICENSE', 'Js/vendor/LICENSE-Leaflet.txt');
 
-// Geist Sans + Geist Mono (OFL) als Variable Fonts
-copy('node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2', 'Fonts/Geist-Variable.woff2');
-copy('node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2', 'Fonts/GeistMono-Variable.woff2');
-copy('node_modules/geist/LICENSE.txt', 'Fonts/LICENSE-Geist.txt');
+// Schibsted Grotesk + JetBrains Mono (OFL) als Variable Fonts, lateinisch + latin-ext
+for (const [pkg, name] of [['schibsted-grotesk', 'SchibstedGrotesk'], ['jetbrains-mono', 'JetBrainsMono']]) {
+  const dir = `node_modules/@fontsource-variable/${pkg}/`;
+  copy(dir + `files/${pkg}-latin-wght-normal.woff2`, `Fonts/${name}-latin.woff2`);
+  copy(dir + `files/${pkg}-latin-ext-wght-normal.woff2`, `Fonts/${name}-latin-ext.woff2`);
+  copy(dir + 'LICENSE', `Fonts/LICENSE-${name}.txt`);
+}
+// PP Stylo (Pangram Pangram, kommerzielle Weblizenz): Datei PPStylo-Black.woff2 von Hand nach Fonts/ legen

@@ -19,8 +19,10 @@ export function header() {
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
   update();
 
-  const firstHero = $('main > section.hero.cover:first-child');
-  if (firstHero?.querySelector('figure.visual')) {
+  // Heller Header über dunklem Seitenanfang: Cover-Hero mit Bild oder erster Abschnitt invertiert/Fuß
+  const first = $('main > section:first-child');
+  const firstHero = first && ((first.matches('.hero.cover') && first.querySelector('figure.visual')) || first.matches('.theme-invert, .theme-foot')) ? first : null;
+  if (firstHero) {
     html.classList.add('on-dark');
     new IntersectionObserver(([e]) => html.classList.toggle('on-dark', e.isIntersecting), { rootMargin: '-60px 0px -100% 0px' }).observe(firstHero);
   }
