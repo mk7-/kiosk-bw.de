@@ -1,12 +1,14 @@
 @use '../mixins' as *;
 
-// Raster-Karte BW (Figma „Karte“): Aqua-Fläche, weiße Landpunkte, Einträge in Koralle — Marker setzt map.js
+// Raster-Karte BW (Figma „Karte“): Landpunkte als ein Pfad, Einträge in Koralle darüber — Marker setzt map.js
+// Kein eigener Hintergrund: Fläche kommt vom Modul (Farbschema). Landpunkte weiß auf Akzent/dunkel, sonst leicht getönt.
 figure.map {
+  --map-land: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  .theme-accent &, .theme-invert &, .theme-foot & { --map-land: #fafafa; }
   position: relative;
   margin: 0;
   svg.bw { display: block; width: 100%; height: auto; overflow: visible; }
-  .sea { fill: var(--accent); }
-  .land { fill: none; stroke: #fafafa; stroke-width: 12; stroke-linecap: round; }
+  .land { fill: none; stroke: var(--map-land); stroke-width: 12; stroke-linecap: round; }
   .route { fill: none; stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.7; }
   .marker {
     cursor: pointer; outline: none;
