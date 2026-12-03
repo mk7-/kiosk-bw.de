@@ -38,6 +38,8 @@ body > dialog.palette             Suche · „Frag KI-OSK“ · Sprachsteuerung
   Daten in den Seiteneigenschaften. Die acht Abschnitte sind feste RTE-Felder (`Taxonomy::RASTER`), Tiefe „Landkarte“ = Kurzseite.
   Teilmärkte, Regionen usw. nur in `Domain/Taxonomy` pflegen (Formulare lesen sie über `FormTaxonomyOptions`).
   `Service/Catalog` verbindet Seite (URL/SEO) und Element (Daten) für Listen, Karte, Markdown, API und MCP.
+* **Karte**: SVG-Umriss ohne Drittanfragen; „Detailkarte laden“ lädt Leaflet (lokal, `npm run vendor`) und
+  basemap.de-Kacheln (BKG) erst nach Klick, Einwilligung in `localStorage` (`kiosk:map-tiles`), Setting `kiosk.map.tiles`.
 * **Raster**: `main > section` ist ein CSS-Grid mit `--cols` Spalten (12–24, Site-Setting) plus Rand-
   und Vollbreiten-Spuren. Start/Ende je Block → `--cs/--ce` → `grid-column: col var(--cs) / col var(--ce)`.
   Taste **G** blendet das Raster ein.

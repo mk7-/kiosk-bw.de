@@ -25,6 +25,9 @@ categories:
   kiosk.analytics:
     label: 'Web-Analyse (Matomo)'
     parent: kiosk
+  kiosk.map:
+    label: 'Karte'
+    parent: kiosk
 
 settings:
   # ------------------------------------------------------------------ Marke
@@ -285,3 +288,11 @@ settings:
     type: int
     default: 0
     category: kiosk.analytics
+
+  # ------------------------------------------------------------------ Karte
+  kiosk.map.tiles:
+    label: 'Detailkarte (basemap.de) nach Einwilligung anbieten'
+    description: 'Standard ist die SVG-Karte ohne Abrufe bei Dritten. Mit Klick auf „Detailkarte laden“ werden Kacheln von basemap.de (BKG) geladen; die Einwilligung merkt sich der Browser und ist widerrufbar.'
+    type: bool
+    default: true
+    category: kiosk.map

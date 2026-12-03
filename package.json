@@ -16,6 +16,7 @@
     "flickity": "^3.0.0",
     "flickity-fade": "^2.0.0",
     "geist": "^1.7.2",
+    "leaflet": "^1.9.4",
     "locomotive-scroll": "^5.0.1",
     "qrcode-generator": "^1.5.2"
   }

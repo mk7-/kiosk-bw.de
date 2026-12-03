@@ -4,7 +4,7 @@
 	<f:render partial="Head" arguments="{data: data}" />
 	<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
 	<figure class="map" data-map="{data.uid}"{f:if(condition: data.route, then: ' data-route')}>
-		<f:render partial="Map/Base" arguments="{uid: data.uid}" />
+		<f:render partial="Map/Base" arguments="{uid: data.uid, settings: settings}" />
 		<figcaption>
 			<f:if condition="{data.layers} != 'events'"><span class="legend case">Use Case</span></f:if>
 			<f:if condition="{data.layers} != 'cases'"><span class="legend event">Tour-Station / Workshop</span></f:if>

@@ -9,7 +9,7 @@
 	</f:if>
 	<f:if condition="{data.show_map}">
 		<figure class="map" data-map="{data.uid}" data-filter-target="cases{data.uid}">
-			<f:render partial="Map/Base" arguments="{uid: data.uid}" />
+			<f:render partial="Map/Base" arguments="{uid: data.uid, settings: settings}" />
 			<figcaption>
 				<span class="legend case">Use Case</span>
 				<f:if condition="{data.map_events}"><span class="legend event">Tour-Station / Workshop</span></f:if>
