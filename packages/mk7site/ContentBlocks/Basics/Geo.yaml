@@ -48,3 +48,24 @@ fields:
         max: 12
         label: 'Längengrad (lng)'
         placeholder: '9.1829'
+  - identifier: palette_map_cell
+    type: Palette
+    label: 'Kartenpunkt (optional)'
+    description: 'Nur ausfüllen, wenn der Punkt auf der Raster-Karte woanders sitzen soll. Leer/0 = automatisch aus den Koordinaten. Gezählt wird von links oben: X 1–39, Y 1–44.'
+    fields:
+      - identifier: mk7_map_x
+        prefixField: false
+        type: Number
+        label: 'X (Spalte, 1–39)'
+        range:
+          lower: 0
+          upper: 39
+        default: 0
+      - identifier: mk7_map_y
+        prefixField: false
+        type: Number
+        label: 'Y (Zeile, 1–44)'
+        range:
+          lower: 0
+          upper: 44
+        default: 0

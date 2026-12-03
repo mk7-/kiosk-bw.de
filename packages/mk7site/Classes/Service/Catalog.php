@@ -168,6 +168,8 @@ final class Catalog
             'address' => (string)($row['mk7_address'] ?? ''),
             'lat' => self::coord($row['mk7_lat'] ?? null),
             'lng' => self::coord($row['mk7_lng'] ?? null),
+            'mapX' => (int)($row['mk7_map_x'] ?? 0),
+            'mapY' => (int)($row['mk7_map_y'] ?? 0),
             'eventType' => (string)($row['mk7_kind'] ?? ''),
             'eventTypeLabel' => Taxonomy::label('eventType', $row['mk7_kind'] ?? ''),
             'startTs' => $start,

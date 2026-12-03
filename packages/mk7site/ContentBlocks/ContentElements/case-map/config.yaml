@@ -1,7 +1,7 @@
 name: mk7/case-map
 typeName: mk7_case_map
 title: 'Karte Baden-Württemberg'
-description: 'SVG-Karte mit allen verorteten Use Cases und Tour-Stationen – klickbare Marker mit Kurzinfo. Keine Kartenkacheln, keine Drittanbieter.'
+description: 'Raster-Karte Baden-Württemberg: Use Cases und Termine färben ihren Punkt, Klick zeigt Kurzinfo. Keine Kartenkacheln, keine Drittanbieter.'
 group: mk7
 prefixFields: true
 prefixType: vendor

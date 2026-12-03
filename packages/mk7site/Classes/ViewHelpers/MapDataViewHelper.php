@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Mk7\Mk7site\ViewHelpers;
 
 use Mk7\Mk7site\Service\Catalog;
+use Mk7\Mk7site\Service\MapGrid;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-/** Marker-Daten (JSON, script-sicher) für die BW-Karte: Use Cases und/oder Termine */
+/** Marker-Daten (JSON, script-sicher) für die Raster-Karte: Use Cases und/oder Termine mit Rasterpunkt x/y */
 final class MapDataViewHelper extends AbstractViewHelper
 {
     protected $escapeOutput = false;
@@ -38,7 +39,8 @@ final class MapDataViewHelper extends AbstractViewHelper
         $now = time();
         $out = [];
         foreach ($items as $e) {
-            if ($e['lat'] === null || $e['lng'] === null) {
+            $cell = MapGrid::cell($e['lat'], $e['lng'], $e['mapX'], $e['mapY']);
+            if ($cell === null) {
                 continue;
             }
             $out[] = array_filter([
@@ -46,8 +48,8 @@ final class MapDataViewHelper extends AbstractViewHelper
                 't' => $e['type'],
                 'title' => $e['title'],
                 'url' => $e['path'],
-                'lat' => $e['lat'],
-                'lng' => $e['lng'],
+                'x' => $cell[0],
+                'y' => $cell[1],
                 'sum' => mb_strimwidth($e['summary'], 0, 160, '…'),
                 'apptype' => $e['apptype'],
                 'apptypeLabel' => $e['apptypeLabel'],

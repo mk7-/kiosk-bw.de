@@ -64,7 +64,7 @@ export default function filter() {
 
     // Karte → Liste: Marker-Hover hebt Eintrag hervor
     section?.addEventListener('kiosk:marker', (e) => {
-      items.forEach((li) => li.classList.toggle('is-hot', +li.dataset.id === e.detail.id));
+      items.forEach((li) => li.classList.toggle('is-hot', e.detail.ids.includes(+li.dataset.id)));
     });
   });
 }
