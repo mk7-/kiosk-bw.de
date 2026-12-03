@@ -20,7 +20,7 @@ categories:
     label: 'Newsletter'
     parent: kiosk
   kiosk.ai:
-    label: 'KI-Suche, Voice & Agenten'
+    label: 'Suche, Voice & Agenten'
     parent: kiosk
   kiosk.analytics:
     label: 'Web-Analyse (Matomo)'
@@ -252,30 +252,10 @@ settings:
 
   # ------------------------------------------------------------------ AI
   kiosk.ai.ask:
-    label: '„Frag KI-OSK“ (KI-Antworten in der Suche) aktivieren'
-    description: 'Nutzt den in „AI Foundation“ (ns_t3af) eingerichteten Provider – EU-Anbieter oder lokales Ollama empfohlen. Ohne Provider: extraktive Antwort aus den Use Cases.'
+    label: '„Frag KI-OSK“ in der Suche anbieten'
+    description: 'Fragen in normaler Sprache, Antwort aus den Plattform-Inhalten mit Quellen. Ohne KI-Modell und ohne Drittanbieter – läuft komplett auf dem eigenen Server.'
     type: bool
     default: true
-    category: kiosk.ai
-  kiosk.ai.provider:
-    label: 'AI-Foundation-Provider (Identifier, leer = Standard)'
-    type: string
-    default: ''
-    category: kiosk.ai
-  kiosk.ai.maxTokens:
-    label: 'Maximale Antwortlänge (Tokens)'
-    type: int
-    default: 700
-    category: kiosk.ai
-  kiosk.ai.rateLimit:
-    label: 'Anfragen pro Besucher:in und Stunde'
-    type: int
-    default: 20
-    category: kiosk.ai
-  kiosk.ai.systemPrompt:
-    label: 'Systemanweisung für KI-Antworten'
-    type: text
-    default: 'Du bist der Assistent der Plattform KI-OSK BW. Antworte auf Deutsch, knapp, konkret und ausschließlich auf Basis der bereitgestellten Quellen. Nenne zu jeder Aussage die passende Quelle als [n]. Wenn die Quellen die Frage nicht beantworten, sage das offen und schlage passende Use Cases oder Termine vor.'
     category: kiosk.ai
   kiosk.ai.voice:
     label: 'Sprachsuche & Sprachnavigation anbieten'

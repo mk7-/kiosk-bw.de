@@ -1,6 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-  Command Palette (⌘K / Strg+K / „/“): Sofortsuche im lokalen Index, „Frag KI-OSK“ (KI-Antwort mit Quellen),
+  Command Palette (⌘K / Strg+K / „/“): Sofortsuche im lokalen Index, „Frag KI-OSK“ (Antwort aus den Plattform-Inhalten mit Quellen, ohne KI-Modell),
   Sprachsuche & Sprachbefehle, Schnellaktionen. Native <dialog>, voll per Tastatur bedienbar.
 </f:comment>
 <dialog class="palette" aria-label="Suchen und Fragen" data-palette
@@ -28,7 +28,7 @@
 	<footer class="hints">
 		<span><kbd>↑</kbd><kbd>↓</kbd> wählen</span>
 		<span><kbd>↵</kbd> öffnen</span>
-		<f:if condition="{settings.kiosk.ai.ask}"><span><kbd>⇧</kbd><kbd>↵</kbd> KI fragen</span></f:if>
+		<f:if condition="{settings.kiosk.ai.ask}"><span><kbd>⇧</kbd><kbd>↵</kbd> Fragen</span></f:if>
 		<span><kbd>⌘</kbd><kbd>↵</kbd> Markdown</span>
 		<f:if condition="{settings.kiosk.ai.voice}"><span class="voice-hint" hidden>🎙 „Zeige Use Cases Musik“, „Gehe zu Termine“, „Dunkler Modus“, „Vorlesen“</span></f:if>
 	</footer>

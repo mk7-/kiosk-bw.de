@@ -10,7 +10,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Kompakter Volltextindex (Seiten, Use Cases, Termine) — wird vom Browser einmalig
- * geladen (Command Palette ⌘K, Sprachsuche) und serverseitig für „Frag KI-OSK“ genutzt.
+ * geladen (Command Palette ⌘K, Sprachsuche) und serverseitig für „Frag KI-OSK“ (ohne KI-Modell) genutzt.
  */
 final class SearchIndex
 {

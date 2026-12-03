@@ -7,7 +7,7 @@ import { listen, parseCommand, voiceSupported } from '@mk7/site/modules/voice.js
 /**
  * Command Palette: ⌘K · Strg+K · „/“
  *  – Sofortsuche im lokalen Index (/api/index.json, einmal geladen, offline-fähig)
- *  – „Frag KI-OSK“: Antwort mit Quellen (/api/ask, Provider via AI Foundation)
+ *  – „Frag KI-OSK“: Antwort aus den Plattform-Inhalten mit Quellen (/api/ask, ohne KI-Modell)
  *  – Sprachsuche & -befehle, Schnellaktionen
  */
 const dlg = $('[data-palette]');
@@ -26,7 +26,7 @@ const isQuestion = (q) => /\?\s*$/.test(q) || /^(wie|was|wo|wer|welche|welcher|w
 const typeLabel = { case: 'Use Case', event: 'Termin', page: 'Seite', action: 'Aktion', ask: 'KI' };
 
 const actions = () => [
-  { t: 'action', title: 'Frag KI-OSK …', sum: 'Stell eine Frage in normaler Sprache – Antwort mit Quellen aus den Use Cases', run: () => { input.focus(); input.placeholder = 'Deine Frage, z. B. „Wie setzen Verlage KI-Agenten ein?“'; }, keys: 'frage ki antwort ask chat' },
+  { t: 'action', title: 'Frag KI-OSK …', sum: 'Stell eine Frage in normaler Sprache – Antwort mit Quellen aus den Use Cases', run: () => { input.focus(); input.placeholder = 'Deine Frage, z. B. „Wie setzen Verlage KI-Agenten ein?“'; }, keys: 'frage antwort ask' },
   { t: 'action', title: 'Use Cases filtern', url: dlg.dataset.cases, keys: 'use cases liste filter karte' },
   { t: 'action', title: 'Termine & Tour', url: dlg.dataset.events, keys: 'termine tour workshop kalender anmeldung' },
   { t: 'action', title: 'Eigenen Use Case einreichen', url: dlg.dataset.submit, keys: 'einreichen melden formular qr' },
@@ -84,7 +84,7 @@ async function search(q) {
   const hits = d.map((doc) => ({ doc, s: score(doc, ts) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 12)
     .map(({ doc }) => ({ ...doc, snippetHtml: snippet(doc.sum && terms(doc.sum).some((x) => ts.includes(x)) ? doc.sum : doc.text || doc.sum, ts) }));
   const acts = actions().filter((a) => ts.length && ts.every((t) => norm(a.title + ' ' + a.keys).includes(t)));
-  const ask = dlg.dataset.ask === '1' ? [{ t: 'ask', title: `„${q.trim()}“ fragen`, sum: 'KI-Antwort aus den Use Cases, mit Quellen' }] : [];
+  const ask = dlg.dataset.ask === '1' ? [{ t: 'ask', title: `„${q.trim()}“ fragen`, sum: 'Antwort aus den Use Cases, mit Quellen' }] : [];
   return isQuestion(q) || !hits.length ? [...ask, ...hits, ...acts] : [...hits, ...acts, ...ask];
 }
 
@@ -147,7 +147,7 @@ export async function ask(question) {
   try {
     const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ q: question }), signal: askController.signal });
     const data = await res.json();
-    const label = { ai: 'KI-Antwort · auf Basis der Plattform-Inhalte', extract: 'Aus den Use Cases', search: 'Treffer' }[data.mode] || 'Antwort';
+    const label = { extract: 'Aus den Use Cases', search: 'Treffer' }[data.mode] || 'Antwort';
     const src = (data.sources || []).map((s) => `<a class="chip" href="${escapeHtml(s.url)}">[${s.n}] ${escapeHtml(s.title)}</a>`).join('');
     answer.className = 'answer';
     answer.innerHTML = `<p class="label">${label}</p>${mdLite(data.answer || '', data.sources || [])}${src ? `<p class="sources">${src}</p>` : ''}
@@ -157,7 +157,7 @@ export async function ask(question) {
   } catch (e) {
     if (e.name === 'AbortError') return;
     answer.className = 'answer';
-    answer.innerHTML = '<p>Die KI-Antwort ist gerade nicht verfügbar – die Suchtreffer unten helfen weiter.</p>';
+    answer.innerHTML = '<p>Die Antwort ist gerade nicht verfügbar – die Suchtreffer unten helfen weiter.</p>';
   }
 }
 

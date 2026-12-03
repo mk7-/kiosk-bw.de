@@ -34,14 +34,6 @@ defined('TYPO3') or die();
         'options' => ['defaultLifetime' => 86400],
     ];
 
-    // Rate-Limit „Frag KI-OSK“ (nur Hash aus IP + Stunde, keine Klardaten)
-    $GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations']['mk7site_ratelimit'] ??= [
-        'frontend' => VariableFrontend::class,
-        'backend' => \TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend::class,
-        'groups' => ['system'],
-        'options' => ['defaultLifetime' => 3700],
-    ];
-
     // Quellparameter (QR-Codes) und Filter dürfen ohne cHash kommen
     $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] = array_merge(
         $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] ?? [],

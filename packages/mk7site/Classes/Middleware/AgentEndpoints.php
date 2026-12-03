@@ -68,7 +68,7 @@ final class AgentEndpoints implements MiddlewareInterface
                 ]),
                 $tail === '/api/index.json' => $this->json(['docs' => $this->index->documents($site)], 600),
                 $tail === '/api/search' => $this->json(['query' => $this->q($request), 'results' => $this->index->search($site, $this->q($request), 12)], 60),
-                $tail === '/api/ask' => $this->json($this->ask->ask($site, $this->q($request), $this->clientKey($request)), 0),
+                $tail === '/api/ask' => $this->json($this->ask->ask($site, $this->q($request)), 0),
                 $tail === '/api/openapi.json' => $this->json($this->openApi($site)),
                 $tail === '/api/newsletter/confirm' => $this->confirm($site, $request),
                 str_ends_with($tail, '.ics') => $this->eventIcs($site, $request, $routing, substr($tail, 0, -4)),
@@ -145,11 +145,6 @@ final class AgentEndpoints implements MiddlewareInterface
         return trim((string)($body['q'] ?? $request->getQueryParams()['q'] ?? ''));
     }
 
-    private function clientKey(ServerRequestInterface $request): string
-    {
-        return (string)($request->getServerParams()['REMOTE_ADDR'] ?? 'anon');
-    }
-
     private function text(string $body, string $type, array $headers = []): ResponseInterface
     {
         $response = new Response('php://temp', 200, $headers + [
@@ -183,7 +178,7 @@ final class AgentEndpoints implements MiddlewareInterface
                 '/api/cases.json' => $get('Alle Use Cases (Anwendungstyp, Teilmarkt, Region, Koordinaten, Markdown-URL)'),
                 '/api/events.json' => $get('Kommende und vergangene Termine'),
                 '/api/search' => $get('Volltextsuche', $q),
-                '/api/ask' => $get('Frage in natürlicher Sprache, Antwort mit Quellen', $q),
+                '/api/ask' => $get('Frage in natürlicher Sprache, Antwort aus den Plattform-Inhalten mit Quellen (ohne KI-Modell)', $q),
                 '/llms.txt' => $get('Übersicht für Sprachmodelle'),
                 '/llms-full.txt' => $get('Alle Inhalte als Markdown'),
                 '/termine.ics' => $get('Alle Termine als iCalendar'),
