@@ -1,8 +1,11 @@
-base: 'https://kiosk-bw.ddev.site/'
-rootPageId: 1
-websiteTitle: 'KI-OSK BW'
+base: /
 dependencies:
   - mk7site/site
+errorHandling:
+  -
+    errorCode: 404
+    errorHandler: Page
+    errorContentSource: 't3://page?uid=163'
 languages:
   -
     title: Deutsch
@@ -13,9 +16,5 @@ languages:
     navigationTitle: Deutsch
     flag: de
     hreflang: de-DE
-errorHandling:
-  -
-    errorCode: 404
-    errorHandler: Page
-    errorContentSource: 't3://page?uid=104'
-routes: {  }
+rootPageId: 1
+websiteTitle: 'KI-OSK BW'

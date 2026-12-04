@@ -8,7 +8,8 @@ if (getenv('IS_DDEV_PROJECT') === 'true') {
         'SYS' => [
             'devIPmask' => '*',
             'displayErrors' => 1,
-            'trustedHostsPattern' => '(.*\\.)?kiosk-bw\\.ddev\\.site',
+            // DDEV-Hosts plus beliebige ngrok-Tunnel (*.ngrok-free.app)
+            'trustedHostsPattern' => '(?:(.*\\.)?kiosk-bw\\.ddev\\.site|[a-z0-9-]+\\.ngrok-free\\.app)',
             'exceptionalErrors' => E_ALL & ~(E_DEPRECATED | E_USER_DEPRECATED | E_NOTICE | E_WARNING),
         ],
         'MAIL' => [
