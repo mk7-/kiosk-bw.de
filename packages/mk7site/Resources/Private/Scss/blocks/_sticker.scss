@@ -3,7 +3,8 @@
 // Störer (Figma „Störer“: Pille / Stempel) – Koralle, außerhalb der Navigation.
 // Fix oben/unten: rückt beim Scrollen (html.is-scrolled) in den freien Rand rechts neben dem Inhalt — nur so weit,
 // wie dort Platz ist (bleibt immer ganz sichtbar, ohne Rand bleibt er stehen). Kein Zurückspringen beim Überfahren,
-// sonst wandert er unter dem Mauszeiger weg und flackert; nur Tastatur-Fokus holt ihn zurück.
+// sonst wandert er unter dem Mauszeiger weg und flackert; nur Tastatur-Fokus holt ihn zurück (:focus-visible —
+// :focus-within griffe schon beim Mausklick und zöge den Link unter dem Zeiger weg, der Klick ginge verloren)
 .sticker {
 	a {
 		display: inline-grid;
@@ -98,7 +99,7 @@
 	}
 
 	// Abstand bis 1rem vor den Fensterrand = so weit darf er höchstens wandern
-	html.is-scrolled &:is(.pos-top, .pos-bottom):not(:focus-within) {
+	html.is-scrolled &:is(.pos-top, .pos-bottom):not(:has(:focus-visible)) {
 		translate: max(0px, calc((100vw - var(--maxw)) / 2 - 1rem)) 0;
 	}
 	@media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,9 @@
+{brand -> f:format.raw()}
+================================
+
+{title -> f:format.raw()}
+
+<f:render section="Main" />
+
+--
+{brand -> f:format.raw()}<f:if condition="{siteUrl}"> · {siteUrl}</f:if>

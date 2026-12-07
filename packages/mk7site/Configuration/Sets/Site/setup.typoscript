@@ -186,14 +186,14 @@ lib.formPlugin {
     CaseEinreichung {
         extensionName = Form
         pluginName = Formframework
-        settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/CaseEinreichung.form.yaml
+        settings.persistenceIdentifier = 1:/form_definitions/CaseEinreichung.form.yaml
     }
     TerminAnmeldung < .CaseEinreichung
-    TerminAnmeldung.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/TerminAnmeldung.form.yaml
+    TerminAnmeldung.settings.persistenceIdentifier = 1:/form_definitions/TerminAnmeldung.form.yaml
     Newsletter < .CaseEinreichung
-    Newsletter.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/Newsletter.form.yaml
+    Newsletter.settings.persistenceIdentifier = 1:/form_definitions/Newsletter.form.yaml
     Kontakt < .CaseEinreichung
-    Kontakt.settings.persistenceIdentifier = EXT:mk7site/Resources/Private/Forms/Kontakt.form.yaml
+    Kontakt.settings.persistenceIdentifier = 1:/form_definitions/Kontakt.form.yaml
 }
 lib.form {
     CaseEinreichung = COA_INT

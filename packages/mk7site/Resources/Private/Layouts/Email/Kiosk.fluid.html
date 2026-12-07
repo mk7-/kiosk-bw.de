@@ -1,0 +1,59 @@
+<!doctype html>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" lang="de">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light">
+	<meta name="supported-color-schemes" content="light">
+	<title>{title}</title>
+	<style>
+		body { margin: 0; padding: 0; background: #a0dadb; }
+		table { border-collapse: collapse; }
+		a { color: #32203f; }
+		p { margin: 0 0 14px; }
+		@media (max-width: 620px) {
+			.pad { padding-left: 22px !important; padding-right: 22px !important; }
+			h1 { font-size: 26px !important; }
+		}
+	</style>
+</head>
+<!-- Formular-Mails KI-OSK BW: Aqua-Grund, helle Karte, violette Schrift, Koralle als Akzent; Fuß dunkel -->
+<body style="margin:0;padding:0;background:#a0dadb;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#a0dadb;">
+	<tr>
+		<td align="center" style="padding:32px 12px;">
+			<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
+				<tr>
+					<td class="pad" style="padding:0 36px 18px;font-family:Helvetica,Arial,sans-serif;color:#32203f;">
+						<span style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">{brand}</span>
+						<f:if condition="{claim}"><br><span style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;">{claim}</span></f:if>
+					</td>
+				</tr>
+				<tr>
+					<td style="background:#fafafa;border-radius:20px;">
+						<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+							<tr>
+								<td class="pad" style="padding:36px 36px 8px;font-family:Helvetica,Arial,sans-serif;color:#32203f;">
+									<div style="width:44px;height:6px;background:#ff564a;border-radius:3px;font-size:0;line-height:0;">&nbsp;</div>
+									<h1 style="margin:18px 0 0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-0.8px;">{title}</h1>
+								</td>
+							</tr>
+							<tr>
+								<td class="pad" style="padding:20px 36px 36px;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#32203f;">
+									<f:render section="Main" />
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td class="pad" style="padding:22px 36px 0;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#32203f;">
+						{brand}<f:if condition="{siteUrl}"> · <a href="{siteUrl}" style="color:#32203f;">{siteHost}</a></f:if>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+</body>
+</html>

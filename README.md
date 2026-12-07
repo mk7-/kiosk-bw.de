@@ -52,9 +52,11 @@ body > dialog.palette             Suche · „Frag KI-OSK“ · Sprachsteuerung
 * **Site Sets & Settings**: alles Konfigurierbare liegt in `Configuration/Sets/Site/settings.definitions.yaml`
   und wird im Backend unter *Sites → Setup → Settings* gepflegt (Marke, Raster, Bewegung, Seiten-IDs,
   Mail, Newsletter, KI, Matomo).
-* **Formulare**: EXT:form, YAML im Sitepackage (`Resources/Private/Forms`), Auto-Discovery über
-  `Configuration/Form/Kiosk/config.yaml`, eigene Finisher `StoreRecord` + `Newsletter`, Absender/Empfänger
-  aus den Site-Settings (PSR-14-Listener).
+* **Formulare**: EXT:form, YAML in `fileadmin/form_definitions/` (Redaktion bearbeitet sie im Modul
+  *Formulare*), Konfiguration `Configuration/Form/Kiosk/config.yaml`, eigene Finisher `StoreRecord` +
+  `Newsletter`, Absender/Empfänger aus den Site-Settings (PSR-14-Listener), Mail-Gestaltung
+  `Templates/Email/Default` + `Layouts/Email/Kiosk`, Uploads mit `saveToFileMount: 'private:/…'` außerhalb
+  von `public/` (`Service/PrivateUploads`).
 * **SCSS**: `Resources/Private/Scss` — Basis, Komponenten, je Content Block ein Partial; kein Framework, kein BEM.
 * **Bilder**: alle Verarbeitungen als WebP (`imageFileConversionFormats`), `srcset` über `f:image.srcset`,
   Poster-Bild für Videos als FAL-Erweiterung (`sys_file_reference.tx_mk7site_poster`).

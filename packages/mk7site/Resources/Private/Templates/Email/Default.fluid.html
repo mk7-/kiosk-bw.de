@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Formular-Mails (EmailToReceiver/EmailToSender) — ersetzt EXT:form Default.
+	Text aus dem Finisher („message“; mit {formValues} an der Stelle der Angaben), danach die Angaben
+	als Liste: Feldname klein darüber, Wert darunter. Felder ohne Beschriftung und Gruppen (Zeilen) entfallen.
+</f:comment>
+<f:layout name="Kiosk" />
+<f:section name="Main">
+	<f:if condition="{messageBefore}"><div style="margin:0 0 22px;">{messageBefore -> f:sanitize.html() -> f:format.html()}</div></f:if>
+	<f:if condition="!{hideFormValues}">
+		<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ddd8e1;">
+			<formvh:renderAllFormValues renderable="{form.formDefinition}" as="formValue">
+				<f:variable name="label" value="{formvh:translateElementProperty(element: formValue.element, property: 'label', languageKey: languageKey)}" />
+				<f:if condition="!{formValue.isSection} && {label}">
+					<tr>
+						<td style="padding:12px 0;border-bottom:1px solid #ddd8e1;font-family:Helvetica,Arial,sans-serif;color:#32203f;">
+							<div style="font-family:'Courier New',monospace;font-size:11px;line-height:1.3;letter-spacing:1px;text-transform:uppercase;color:#6f6677;">{label -> f:format.stripTags()}</div>
+							<div style="margin-top:4px;font-size:16px;line-height:1.45;">
+								<f:if condition="{formValue.value}">
+									<f:then>
+										<f:if condition="{formValue.element.type} == 'Checkbox'">
+											<f:then>ja</f:then>
+											<f:else if="{formValue.isMultiValue}"><f:for each="{formValue.processedValue}" as="value" iteration="i">{value}<f:if condition="!{i.isLast}"><br></f:if></f:for></f:else>
+											<f:else><f:format.nl2br>{formValue.processedValue}</f:format.nl2br></f:else>
+										</f:if>
+									</f:then>
+									<f:else><span style="color:#aba4b2;">–</span></f:else>
+								</f:if>
+							</div>
+						</td>
+					</tr>
+				</f:if>
+			</formvh:renderAllFormValues>
+		</table>
+	</f:if>
+	<f:if condition="{messageAfter}"><div style="margin:22px 0 0;">{messageAfter -> f:sanitize.html() -> f:format.html()}</div></f:if>
+</f:section>
+</html>

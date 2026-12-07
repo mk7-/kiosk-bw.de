@@ -1,0 +1,9 @@
+<f:layout name="Kiosk" />
+<f:section name="Main"><f:if condition="{messageBefore}">{messageBefore -> f:format.stripTags() -> f:format.raw()}
+
+</f:if><f:if condition="!{hideFormValues}"><formvh:renderAllFormValues renderable="{form.formDefinition}" as="formValue"><f:variable name="label" value="{formvh:translateElementProperty(element: formValue.element, property: 'label', languageKey: languageKey)}" /><f:if condition="!{formValue.isSection} && {label}">{label -> f:format.stripTags() -> f:format.raw()}:
+<f:if condition="{formValue.value}"><f:then><f:if condition="{formValue.element.type} == 'Checkbox'"><f:then>ja</f:then><f:else if="{formValue.isMultiValue}"><f:for each="{formValue.processedValue}" as="value">- {value -> f:format.raw()}
+</f:for></f:else><f:else>{formValue.processedValue -> f:format.raw()}</f:else></f:if></f:then><f:else>–</f:else></f:if>
+
+</f:if></formvh:renderAllFormValues></f:if><f:if condition="{messageAfter}">
+{messageAfter -> f:format.stripTags() -> f:format.raw()}</f:if></f:section>

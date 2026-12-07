@@ -12,13 +12,15 @@ use TYPO3\CMS\Form\Event\BeforeEmailFinisherInitializedEvent;
  * Absender und Empfänger der Formular-Mails kommen aus den Site-Settings
  * (kiosk.mail.*) — Redaktion pflegt sie im Settings-Modul, nicht im YAML.
  * Platzhalter in Form-YAML: "{site:receiver}", "{site:from}", "{site:fromName}".
+ * Leerer Absender (so im Form-Editor, der dort nur echte Adressen zulässt) = Absender aus den Site-Settings.
  */
 #[AsEventListener('mk7site/email-finisher-site-settings')]
 final class EmailFinisherFromSiteSettings
 {
     public function __invoke(BeforeEmailFinisherInitializedEvent $event): void
     {
-        $site = $event->getFinisherContext()->getRequest()->getAttribute('site');
+        $request = $event->getFinisherContext()->getRequest();
+        $site = $request->getAttribute('site');
         if (!$site instanceof Site) {
             return;
         }
@@ -30,6 +32,11 @@ final class EmailFinisherFromSiteSettings
             '{site:brand}' => (string)$s->get('kiosk.brand.name', ''),
         ];
         $options = $event->getOptions();
+        foreach (['senderAddress' => '{site:from}', 'senderName' => '{site:fromName}'] as $key => $fallback) {
+            if (trim((string)($options[$key] ?? '')) === '') {
+                $options[$key] = $fallback;
+            }
+        }
         array_walk_recursive($options, static function (mixed &$value) use ($map): void {
             if (is_string($value)) {
                 $value = strtr($value, $map);
@@ -49,6 +56,13 @@ final class EmailFinisherFromSiteSettings
                 $options[$key] = $fixed;
             }
         }
+        // Für das Mail-Template (Templates/Email/Default): Marke, Claim, Website
+        $options['variables'] = array_replace([
+            'brand' => (string)$s->get('kiosk.brand.name', ''),
+            'claim' => (string)$s->get('kiosk.brand.claim', ''),
+            'siteUrl' => rtrim((string)$request->getAttribute('normalizedParams')?->getSiteUrl(), '/'),
+            'siteHost' => (string)$request->getAttribute('normalizedParams')?->getRequestHostOnly(),
+        ], is_array($options['variables'] ?? null) ? $options['variables'] : []);
         $event->setOptions($options);
     }
 }
