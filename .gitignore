@@ -40,3 +40,6 @@ auth.json
 
 # Kommerzielle Schrift (PP Stylo, Lizenz gekauft) – nie ins öffentliche Repository
 /packages/mk7site/Resources/Public/Fonts/PPStylo*
+
+# Formular-Uploads (nicht öffentlicher Speicher, KIOS-14)
+/private/

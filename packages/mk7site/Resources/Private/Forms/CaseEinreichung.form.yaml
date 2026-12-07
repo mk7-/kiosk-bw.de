@@ -131,7 +131,7 @@ renderables:
             label: 'Datei (freiwillig)'
             properties:
               gridColumnClassAutoConfiguration: { viewPorts: { md: { numbersOfColumnsToUse: '6' } } }
-              saveToFileMount: '1:/user_upload/einreichungen/'
+              saveToFileMount: 'private:/einreichungen/'  # nicht öffentlich: Service/PrivateUploads (KIOS-14)
               allowedMimeTypes:
                 - application/pdf
                 - image/jpeg

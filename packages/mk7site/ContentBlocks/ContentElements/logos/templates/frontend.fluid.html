@@ -1,20 +1,33 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:layout name="Section" />
-<f:section name="Main">
-	<f:render partial="Head" arguments="{data: data}" />
-	<f:if condition="{data.logos_funding}"><f:render partial="Funding" /></f:if>
-	<f:if condition="{data.logos}">
-	<ul class="row{f:if(condition: data.logos_mono, then: ' mono')}" role="list">
-		<f:for each="{data.logos}" as="logo">
-			<li itemscope itemtype="https://schema.org/Organization">
-				<meta itemprop="name" content="{logo.name}" />
-				<f:if condition="{logo.link.url}">
-					<f:then><f:link.typolink parameter="{logo.link}" additionalAttributes="{itemprop: 'url'}"><f:image image="{logo.logo.0}" alt="{logo.name}" maxHeight="160" loading="lazy" itemprop="logo" /></f:link.typolink></f:then>
-					<f:else><f:image image="{logo.logo.0}" alt="{logo.name}" maxHeight="160" loading="lazy" itemprop="logo" /></f:else>
-				</f:if>
-			</li>
-		</f:for>
-	</ul>
-	</f:if>
-</f:section>
+<html
+	xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers"
+	data-namespace-typo3-fluid="true">
+	<f:layout name="Section" />
+	<f:section name="Main">
+		<f:render partial="Head" arguments="{data: data}" />
+		<f:if condition="{data.logos_funding}"><f:render partial="Funding" /></f:if>
+		<f:if condition="{data.logos}">
+			<ul class="row{f:if(condition: data.logos_mono, then: ' mono')}" role="list">
+				<f:for each="{data.logos}" as="logo">
+					<li itemscope itemtype="https://schema.org/Organization">
+						<meta itemprop="name" content="{logo.name}" />
+						<f:if condition="{logo.link.url}">
+							<f:then
+								><f:link.typolink parameter="{logo.link}" additionalAttributes="{itemprop: 'url'}"
+									><f:image
+										image="{logo.logo.0}"
+										alt="{logo.name}"
+										maxHeight="160"
+										loading="lazy"
+										itemprop="logo" /></f:link.typolink
+							></f:then>
+							<f:else
+								><f:image image="{logo.logo.0}" alt="{logo.name}" maxHeight="160" loading="lazy" itemprop="logo"
+							/></f:else>
+						</f:if>
+					</li>
+				</f:for>
+			</ul>
+		</f:if>
+	</f:section>
 </html>
