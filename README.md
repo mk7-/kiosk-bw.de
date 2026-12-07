@@ -40,6 +40,12 @@ body > dialog.palette             Suche · „Frag KI-OSK“ · Sprachsteuerung
   `Service/Catalog` verbindet Seite (URL/SEO) und Element (Daten) für Listen, Karte, Markdown, API und MCP.
 * **Karte**: Raster-Karte BW (39 × 44 Punkte, `Partials/Map/Base.fluid.html`), keine Drittanfragen. `Service/MapGrid`
   setzt jeden Eintrag aus lat/lng auf den nächsten Landpunkt; optional fest über „Kartenpunkt X/Y“ (Reiter „Ort & Karte“).
+* **Raster-Scrolly** (`mk7_raster_scrolly`, KIOS-11): Foto oder Raster-SVG → `Service/RasterDots` (Punkte, gecacht,
+  max. 5000) → `mk7:raster` (Inline-SVG). Locomotive meldet per `data-scroll-event-progress="kiosk:raster"` den Weg
+  durchs Fenster, `modules/raster.js` setzt Maske (rechts → links), Punktgröße und Fläche. Stellschrauben oben im Modul.
+* **Vorschau-Schutz** (Middleware `PreviewGate`): Site-Settings *KI-OSK BW → Vorschau-Schutz* an + Code → Besucher sehen
+  eine Code-Seite (`Templates/Preview.fluid.html`, `Scss/preview.scss`), auch für `.md`/API. Cookie 30 Tage, Link
+  `?preview=CODE`, Backend-Login kommt immer durch, Code ändern sperrt alle wieder aus.
 * **Raster**: `main > section` ist ein CSS-Grid mit `--cols` Spalten (12–24, Site-Setting) plus Rand-
   und Vollbreiten-Spuren. Start/Ende je Block → `--cs/--ce` → `grid-column: col var(--cs) / col var(--ce)`.
   Taste **G** blendet das Raster ein.
@@ -69,15 +75,13 @@ body > dialog.palette             Suche · „Frag KI-OSK“ · Sprachsteuerung
 
 Zusätzlich: JSON-LD (Organization, WebSite+SearchAction, WebPage, BreadcrumbList, Event, Article/
 LearningResource, HowTo), Microdata in den Blöcken (FAQPage, HowTo, ItemList, ImageObject/VideoObject,
-Quotation), WebMCP-Tools im Browser (`navigator.modelContext`) und **MCP-Tools** für AI Foundation
-(`kiosk_search`, `kiosk_get_page`, `kiosk_list_cases`, `kiosk_list_events`).
+Quotation) und WebMCP-Tools im Browser (`navigator.modelContext`). Ein serverseitiger MCP-Server ist bewusst
+nicht installiert (AI Foundation am 07.12.2026 entfernt) — Agenten nutzen `.md`, `llms.txt` und `/api/*`.
 
 ## KI-Funktionen
 
-* **Frag KI-OSK**: Retrieval über den eigenen Index, Antwort über **AI Foundation (ns_t3af)** →
-  Provider im Backend unter *AI Universe → AI Foundation* einrichten (EU-Anbieter, z. B. Mistral, oder
-  lokal Ollama). Ohne Provider antwortet die Suche extraktiv aus den Use Cases.
-  Rate-Limit pro gehashter IP/Stunde (Site-Setting).
+* **Frag KI-OSK** (`Service/AskService`): bewusst ohne KI-Modell (KIOS-2) — Antwort extraktiv aus dem
+  eigenen Index (passendste Use Cases/Termine mit Kernaussage und Quellen), ohne Drittanbieter.
 * **Sprache**: Web Speech API (Suche, Befehle wie „Zeige Use Cases Musik“, „Gehe zu Termine“,
   „Dunkler Modus“, „Vorlesen“), Vorlesen per Sprachsynthese des Geräts.
 * **Prompt-Gerüste**: `[PLATZHALTER]` werden zu Eingabefeldern; kopieren oder direkt in ChatGPT,
@@ -85,7 +89,7 @@ Quotation), WebMCP-Tools im Browser (`navigator.modelContext`) und **MCP-Tools**
 
 ## Erweiterungen
 
-`friendsoftypo3/content-blocks`, `league/html-to-markdown`, `nitsan/ns-t3af` (AI Foundation, MCP),
+`friendsoftypo3/content-blocks`, `league/html-to-markdown`,
 `netresearch/nr-passkeys-be` (Passkey-Login Backend), Core: form, seo, redirects, scheduler, …
 Frontend-Bibliotheken (lokal, MIT/OFL): Locomotive Scroll 5 + Lenis, Flickity 3 + Fade,
-qrcode-generator, Geist/Geist Mono.
+qrcode-generator, Schibsted Grotesk/JetBrains Mono.

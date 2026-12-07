@@ -3,7 +3,7 @@
   Seitengerüst:  body > a.skip · body > header · body > main > section.* · body > footer · body > dialog.palette
 </f:comment>
 <f:asset.css identifier="mk7-main" href="EXT:mk7site/Resources/Public/Css/main.css" priority="1" />
-<f:asset.script identifier="mk7-boot" priority="1" inline="1" useNonce="1">(function(d,w){var h=d.documentElement,t=null;try{t=localStorage.getItem('kiosk-theme')}catch(e){}var def=h.dataset.themeDefault||'auto';var m=t||def;if(m==='auto'){m=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}h.dataset.theme=m;h.classList.replace('no-js','js')})(document,window);</f:asset.script>
+<f:asset.script identifier="mk7-boot" priority="1" inline="1" useNonce="1">(function(d,w){var h=d.documentElement,t=null;try{t=localStorage.getItem('kiosk-theme')}catch(e){}var def=h.dataset.themeDefault||'auto';var m=t||def;if(m==='auto'){m=w.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}h.dataset.theme=m;h.classList.replace('no-js','js');w.addEventListener('load',function(){setTimeout(function(){if(!h.classList.contains('reveal-ok'))h.classList.add('reveal-off')},1200)})})(document,window);</f:asset.script>
 <f:asset.module identifier="@mk7/site/app.js" />
 
 <f:page.headerData>

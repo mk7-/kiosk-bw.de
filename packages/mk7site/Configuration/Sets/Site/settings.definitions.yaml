@@ -25,6 +25,9 @@ categories:
   kiosk.analytics:
     label: 'Web-Analyse (Matomo)'
     parent: kiosk
+  kiosk.preview:
+    label: 'Vorschau-Schutz'
+    parent: kiosk
 
 settings:
   # ------------------------------------------------------------------ Marke
@@ -299,3 +302,21 @@ settings:
     default: 0
     category: kiosk.analytics
 
+  # ------------------------------------------------------------------ Vorschau-Schutz
+  kiosk.preview.enabled:
+    label: 'Website nur mit Vorschau-Code zeigen'
+    description: 'Besucher sehen eine Seite mit Eingabefeld. Angemeldete Backend-Benutzer kommen immer durch. Teilen per Link: https://…/?preview=CODE'
+    type: bool
+    default: false
+    category: kiosk.preview
+  kiosk.preview.code:
+    label: 'Vorschau-Code'
+    description: 'Ändern macht alle bisherigen Freigaben ungültig. Leer = kein Schutz.'
+    type: string
+    default: ''
+    category: kiosk.preview
+  kiosk.preview.message:
+    label: 'Hinweistext auf der Vorschau-Seite'
+    type: text
+    default: 'Hier entsteht gerade etwas Neues. Mit dem Vorschau-Code geht es schon jetzt hinein.'
+    category: kiosk.preview

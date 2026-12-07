@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+  Raster-Scrolly (KIOS-11): Locomotive Scroll beobachtet die Grafik (data-scroll) und meldet ihren Weg
+  durchs Fenster als Ereignis „kiosk:raster“ (0 = kommt unten rein, 1 = oben raus). modules/raster.js
+  rechnet daraus Maske, Punktgröße und Fläche. Ohne Skript / bei reduzierter Bewegung steht das Raster bei 100 %.
+  div.field: violette Fläche (nur Abgang „grow“), div.copy: Textlage — das Skript legt eine helle Kopie darüber.
+</f:comment>
+<f:layout name="Section" />
+<f:section name="Main">
+	<f:variable name="exit" value="{data.exit -> mk7:or(alternative: 'grow')}" />
+	<f:if condition="{exit} == 'grow'">
+		<div class="field" aria-hidden="true"><i style="--g:.26"></i><i style="--g:.4"></i><i style="--g:.55"></i><i class="full"></i></div>
+	</f:if>
+	<f:if condition="{data.assets.0}">
+		<figure class="raster" data-scroll data-scroll-event-progress="kiosk:raster" data-exit="{exit}">
+			<mk7:raster file="{data.assets.0}" cols="{data.raster_cols}" label="{data.assets.0.alternative}" />
+		</figure>
+	</f:if>
+	<div class="copy">
+		<f:render partial="Head" arguments="{data: data}" />
+		<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+		<f:render partial="Links" arguments="{data: data}" />
+	</div>
+</f:section>
+</html>

@@ -1,0 +1,29 @@
+<f:comment>Vorschau-Schutz (Middleware PreviewGate) — eigenständige Seite, Styles in Scss/preview.scss</f:comment><!DOCTYPE html>
+<html lang="{lang}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>{name} · Vorschau</title>
+	<link rel="icon" href="{icon}" type="image/svg+xml">
+	<link rel="stylesheet" href="{css}">
+</head>
+<body>
+	<main>
+		<header class="brand">
+			<h1>{name}</h1>
+			<f:if condition="{claim}"><p>{claim}</p></f:if>
+		</header>
+		<form method="post" action="{action}">
+			<f:if condition="{message}"><p>{message}</p></f:if>
+			<label for="code">Vorschau-Code</label>
+			<div class="field">
+				<input id="code" name="{field}" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}" aria-describedby="code-error">
+				<button type="submit">Öffnen</button>
+			</div>
+			<f:if condition="{error}"><p class="error" id="code-error" role="alert">Der Code stimmt leider nicht.</p></f:if>
+		</form>
+		<f:if condition="{contact}"><p class="contact">Noch keinen Code? <a href="mailto:{contact}">{contact}</a></p></f:if>
+	</main>
+</body>
+</html>

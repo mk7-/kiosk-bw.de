@@ -3,6 +3,19 @@
 // Lokale Entwicklung (DDEV) — auf Produktion durch eigene Werte ersetzen
 if (getenv('IS_DDEV_PROJECT') === 'true') {
     $GLOBALS['TYPO3_CONF_VARS'] = array_replace_recursive($GLOBALS['TYPO3_CONF_VARS'], [
+        // DDEV-Datenbank — settings.php enthält die Live-Zugangsdaten
+        'DB' => [
+            'Connections' => [
+                'Default' => [
+                    'dbname' => 'db',
+                    'driver' => 'mysqli',
+                    'host' => 'db',
+                    'password' => 'db',
+                    'port' => 3306,
+                    'user' => 'db',
+                ],
+            ],
+        ],
         'BE' => ['debug' => true],
         'FE' => ['debug' => true],
         'SYS' => [

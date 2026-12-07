@@ -26,6 +26,8 @@ final class ModifiersViewHelper extends AbstractViewHelper
         'slider_mode' => 'mode-',
         'gallery' => 'gallery-',
         'view' => 'view-',
+        'ground' => 'ground-',
+        'exit' => 'exit-',
     ];
 
     public function initializeArguments(): void

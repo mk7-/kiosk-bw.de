@@ -1,0 +1,165 @@
+// Vorschau-Schutz (Middleware PreviewGate): eigenständige Seite, ohne main.css.
+// Aqua-Grund, violette Schrift, Punktraster wie im Raster-Scrolly — dunkel bei prefers-color-scheme.
+@each $family, $file in ('Schibsted Grotesk': 'SchibstedGrotesk', 'JetBrains Mono': 'JetBrainsMono') {
+  @each $subset in ('latin', 'latin-ext') {
+    @font-face {
+      font-family: $family;
+      src: url('../Fonts/#{$file}-#{$subset}.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+  }
+}
+
+:root {
+  --bg: #a0dadb;
+  --fg: #32203f;
+  --card: #fafafa;
+  --accent: #ff564a;
+  --raster: 11px;
+  color-scheme: light;
+  @media (prefers-color-scheme: dark) {
+    --bg: #170d1e;
+    --fg: #fafafa;
+    --card: #241730;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+// Punktraster: wächst von unten rechts nach oben links, sanft atmend
+body::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: 0;
+  background: radial-gradient(circle, var(--fg) 28%, transparent 30%) 0 0 / var(--raster) var(--raster);
+  mask: radial-gradient(circle at 85% 90%, #000 0, #000 18%, transparent 62%);
+  opacity: 0.9;
+  animation: breathe 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  from { mask-size: 100% 100%; }
+  to { mask-size: 125% 125%; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 30rem);
+  display: grid;
+  gap: 1.75rem;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.5rem; }
+}
+
+.brand {
+  display: grid;
+  gap: 0.35rem;
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 9vw, 4.25rem);
+    font-weight: 750;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  p {
+    margin: 0;
+    font: 500 0.75rem/1.2 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--card);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 60px -30px rgb(23 13 30 / 0.45);
+  > p { margin: 0; }
+}
+
+label {
+  font: 500 0.72rem/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: -0.4rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  border: 2px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 1.05rem/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  transition: border-color 0.2s;
+  &:focus { outline: none; border-color: var(--fg); }
+  &[aria-invalid='true'] { border-color: var(--accent); }
+}
+
+button {
+  flex: none;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--card);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: translate 0.2s, background 0.2s;
+  &:hover { translate: 0 -2px; }
+  &:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+}
+
+.error {
+  color: var(--accent);
+  font-weight: 600;
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  25% { translate: -6px 0; }
+  50% { translate: 5px 0; }
+  75% { translate: -3px 0; }
+}
+
+.contact {
+  font-size: 0.9rem;
+  a { color: inherit; text-underline-offset: 0.25em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,96 @@
+@use '../mixins' as *;
+
+// Raster-Scrolly (KIOS-11): Punktraster, das an der Scroll-Position hängt (modules/raster.js).
+// --dot = Farbe der Punkte und der Fläche, --ground = Grund. Die helle Textlage tauscht beide.
+@mixin ground($bg) {
+  --bg: #{$bg};
+  --fg: #32203f;
+  --muted: color-mix(in srgb, #32203f 72%, #{$bg});
+  --line: color-mix(in srgb, #32203f 22%, transparent);
+  --line-strong: color-mix(in srgb, #32203f 70%, transparent);
+  --surface: color-mix(in srgb, #fff 30%, #{$bg});
+  color-scheme: light;
+}
+
+main > section.raster-scrolly {
+  --dot: var(--fg);
+  --ground: var(--bg);
+  overflow: clip;
+  min-height: 88svh;
+  align-content: center;
+  align-items: center;
+  &.ground-aqua { @include ground(#a0dadb); }
+  &.ground-koralle { @include ground(#ff564a); }
+  &.ground-grau { @include ground(#aba4b2); }
+
+  // violette Fläche: Kreis hinter der Figur, Rand aus drei Punktlagen, innen immer größer, dann voll
+  > .field {
+    grid-area: auto;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    --raster: 5.5px;
+    --ox: 0px;
+    --oy: 0px;
+    > i {
+      position: absolute;
+      inset: 0;
+      clip-path: circle(0 at 50% 50%);
+      background: radial-gradient(circle at center, var(--dot) calc(var(--g) * var(--raster)), transparent calc(var(--g) * var(--raster) + 0.5px));
+      background-size: var(--raster) var(--raster);
+      background-position: var(--ox) var(--oy);
+    }
+    > i.full { background: var(--dot); }
+  }
+
+  > figure.raster {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    // Punkte = Pfade der Länge null mit rundem Ende; Strichstärke = Durchmesser × Spalte (--s) × Größe (--k)
+    path {
+      fill: none;
+      stroke: var(--dot);
+      stroke-linecap: round;
+      stroke-width: calc(var(--d) * var(--s, 1) * var(--k, 1) * 1px);
+    }
+  }
+
+  > .copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-xs);
+    align-content: center;
+    > * { margin: 0; }
+  }
+  // helle Kopie über dem Text, vom Skript angelegt und per clip-path auf die Fläche begrenzt
+  > .copy.light {
+    --fg: var(--ground);
+    --bg: var(--dot);
+    --muted: var(--ground);
+    --line-strong: var(--ground);
+    color: var(--fg);
+    pointer-events: none;
+    clip-path: circle(0 at 50% 50%);
+    z-index: 3;
+  }
+
+  // feste Zeilen, damit die helle Kopie genau über dem Text liegt: mobil Grafik über Text, ab Tablet nebeneinander
+  > figure.raster { grid-row: 1; }
+  > .copy { grid-row: 2; }
+
+  @include up(m) {
+    > .copy { grid-row: 1; }
+    &.media-right {
+      > figure.raster { grid-column: col #{line(0.46)} / content-end; }
+      > .copy { grid-column: content-start / span #{cols(0.46)}; }
+    }
+    &.media-left {
+      > figure.raster { grid-column: content-start / span #{cols(0.54)}; }
+      > .copy { grid-column: col #{line(0.58)} / content-end; }
+    }
+  }
+}

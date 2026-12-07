@@ -167,6 +167,18 @@
 ### End: Browser caching of resource files ###
 
 
+### Begin: Nur *.php als PHP ausführen ###
+
+# Manche Hoster (z. B. All-Inkl) führen auch „datei.php.txt“ oder „bild.php.jpg“ als PHP aus.
+# Solche Dateien werden hier als reiner Text ausgeliefert (Install-Tool-Prüfung „Unexpected server response“).
+<FilesMatch "\.php\.[^/]+$">
+	SetHandler default-handler
+	ForceType text/plain
+</FilesMatch>
+
+### End: Nur *.php als PHP ausführen ###
+
+
 ### Begin: MIME types ###
 
 # Proper MIME types for all files

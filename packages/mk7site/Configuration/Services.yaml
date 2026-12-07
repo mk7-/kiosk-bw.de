@@ -4,11 +4,6 @@ services:
     autoconfigure: true
     public: false
 
-  _instanceof:
-    NITSAN\NsT3AF\Mcp\Contract\McpToolHandlerInterface:
-      tags: ['mcp.tool']
-      public: true
-
   Mk7\Mk7site\:
     resource: '../Classes/*'
 
@@ -19,10 +14,6 @@ services:
   Mk7\Mk7site\Service\Catalog:
     public: true
   Mk7\Mk7site\Service\NewsletterService:
-    public: true
-
-  Mk7\Mk7site\Mcp\Tool\:
-    resource: '../Classes/Mcp/Tool/*'
     public: true
 
   cache.mk7site:

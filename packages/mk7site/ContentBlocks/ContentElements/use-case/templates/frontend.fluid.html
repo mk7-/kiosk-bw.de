@@ -72,7 +72,7 @@
 	</section>
 </f:if>
 
-<f:if condition="({full} && {data.mk7_prompt}) || {data.mk7_onepager.url} || {data.mk7_workshop.url}">
+<f:if condition="{full} && ({data.mk7_prompt} || {data.mk7_onepager.url} || {data.mk7_workshop.url})">
 	<section class="use-case-adapt w-limited pt-l pb-l theme-muted" id="material" aria-labelledby="material-title-{data.uid}">
 		<hgroup>
 			<p class="label">Nachnutzen</p>

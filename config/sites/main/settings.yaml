@@ -1,15 +1,15 @@
 kiosk:
   pages:
-    cases: 136
-    events: 143
-    submit: 157
-    submitThanks: 158
-    newsletter: 159
-    contact: 160
-    imprint: 161
-    privacy: 162
-    submissionStorage: 164
-    newsletterStorage: 164
+    cases: 166
+    events: 173
+    submit: 187
+    submitThanks: 188
+    newsletter: 189
+    contact: 190
+    imprint: 191
+    privacy: 192
+    submissionStorage: 194
+    newsletterStorage: 194
   design:
-    sticker: 218
+    sticker: 291
     displayFont: true

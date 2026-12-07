@@ -27,6 +27,7 @@ lazy('[data-palette]', '@mk7/site/modules/palette.js');
 lazy('.prompt', '@mk7/site/modules/prompt.js');
 lazy('form.filter', '@mk7/site/modules/filter.js');
 lazy('figure.map', '@mk7/site/modules/map.js');
+lazy('figure.raster', '@mk7/site/modules/raster.js');
 lazy('section.carousel', '@mk7/site/modules/carousel.js');
 lazy('[data-embed], video[data-ambient], figure.zoom', '@mk7/site/modules/media.js');
 lazy('[data-count]', '@mk7/site/modules/facts.js');

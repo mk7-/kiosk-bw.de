@@ -337,7 +337,7 @@ final class DemoContentCommand extends Command
             ['title' => 'Agentische Systeme', 'text' => 'KI erledigt Aufgaben in mehreren Schritten.'],
         ]]);
         $this->ce($a, 'mk7_quote', ['bodytext' => 'Ein Kiosk ist da, wo die Leute sind. Was über die Theke geht, nimmt man mit.', 'mk7_author' => 'KI um die Ecke', 'mk7_role' => '', 'mk7_theme' => 'accent', 'mk7_pt' => 'l', 'mk7_pb' => 'l']);
-        $this->ce($a, 'mk7_text_media', ['mk7_label' => 'Wer dahinter steht', 'header' => 'Christian Vögtlin', 'bodytext' => '<p>Gründer von structureffect, Stuttgart. Drei Sätze folgen. (Platzhalter)</p><p><small>Die Marke bleibt bei structureffect, damit der KI-osk nach 2027 weiterläuft.</small></p>', 'mk7_media_pos' => 'left', 'mk7_media_size' => 'half', 'mk7_ratio' => '4/3', 'mk7_valign' => 'start'], files: ['assets' => ['imp-3']]);
+        $this->ce($a, 'mk7_raster_scrolly', ['mk7_label' => 'Wer dahinter steht', 'header' => 'Christian Vögtlin', 'bodytext' => '<p>Gründer von structureffect, Stuttgart. Drei Sätze folgen. (Platzhalter)</p><p><small>Die Marke bleibt bei structureffect, damit der KI-osk nach 2027 weiterläuft.</small></p>', 'mk7_ground' => 'aqua', 'mk7_media_pos' => 'right', 'mk7_exit' => 'grow', 'mk7_pt' => 'l', 'mk7_pb' => 'l', 'mk7_reveal' => ''], files: ['assets' => ['raster-portrait']]);
         $this->ce($a, 'mk7_text', ['mk7_label' => 'Offen', 'header' => 'Offen heißt offen', 'bodytext' => '<p>Texte unter CC BY 4.0 (Annahme). Quellcode unter GPL-2.0-or-later. Jede Seite gibt es auch als Markdown, dazu <a href="/llms.txt">llms.txt</a>, <a href="/cases.json">cases.json</a> und ein <a href="/termine.ics">Kalender-Abo</a>.</p>', 'mk7_text_cols' => 'aside']);
         $this->ce($a, 'mk7_text', ['mk7_label' => 'Kontakt', 'header' => 'Schreib uns', 'bodytext' => '<p><strong>E-Mail-Adresse folgt</strong></p>', 'mk7_link' => 't3://page?uid=' . $p['contact'], 'mk7_link_label' => 'Zum Kontaktformular', 'mk7_pb' => 'l']);
     }
@@ -418,7 +418,7 @@ final class DemoContentCommand extends Command
                 $data['sys_file_reference'][$refId] = [
                     'uid_local' => $this->files[$name],
                     'pid' => $pid,
-                    'alternative' => str_starts_with($name, 'logo') ? '' : 'Abstraktes Schwarz-Weiß-Motiv (Platzhalterbild)',
+                    'alternative' => match (true) { str_starts_with($name, 'logo') => '', $name === 'raster-portrait' => 'Porträt von Christian Vögtlin als Punktraster', default => 'Abstraktes Schwarz-Weiß-Motiv (Platzhalterbild)' },
                 ];
                 $refs[] = $refId;
             }
@@ -498,6 +498,8 @@ final class DemoContentCommand extends Command
                 }
             }
         }
+        // Raster-Porträt (Prototyp von Christian, KIOS-11) für den Raster-Scrolly
+        copy(__DIR__ . '/../../Resources/Private/Demo/raster-portrait.svg', $dir . 'raster-portrait.svg');
         // SVGs: Linien-Backdrop (Hero), Marke (Callout), Logo-Platzhalter
         file_put_contents($dir . 'kiosk-lines.svg', $this->svgLines());
         file_put_contents($dir . 'kiosk-mark.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="currentColor" stroke-width="1.5">' . implode('', array_map(static fn(int $r): string => '<circle cx="640" cy="400" r="' . $r . '"/>', range(40, 640, 40))) . '</g></svg>');

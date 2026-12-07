@@ -1,43 +1,113 @@
-@use '../mixins' as *;
+@use "../mixins" as *;
 
 // Störer (Figma „Störer“: Pille / Stempel) – Koralle, außerhalb der Navigation.
-// Fix oben/unten: rückt beim Scrollen (html.is-scrolled) zur Seite hinaus, kommt beim Überfahren/Fokus zurück.
+// Fix oben/unten: rückt beim Scrollen (html.is-scrolled) in den freien Rand rechts neben dem Inhalt — nur so weit,
+// wie dort Platz ist (bleibt immer ganz sichtbar, ohne Rand bleibt er stehen). Kein Zurückspringen beim Überfahren,
+// sonst wandert er unter dem Mauszeiger weg und flackert; nur Tastatur-Fokus holt ihn zurück.
 .sticker {
-  a {
-    display: inline-grid; justify-items: center; align-content: center; gap: 0.15rem;
-    background: var(--accent-2); color: var(--on-accent-2);
-    border-radius: var(--radius-pill);
-    text-decoration: none; text-align: center; line-height: 1.1;
-    box-shadow: 0 14px 30px -16px rgb(23 13 30 / 0.55);
-    transition: transform 0.35s var(--ease), box-shadow 0.35s;
-    &:hover { transform: rotate(-2deg) scale(1.03); }
-    &:focus-visible { outline: var(--stroke) solid var(--fg); outline-offset: 4px; }
-  }
-  small { @include label; font-size: var(--step--2); }
-  b { font-weight: 550; font-size: var(--step-0); }
-  i { font-style: normal; font-weight: 500; }
+	a {
+		display: inline-grid;
+		justify-items: center;
+		align-content: center;
+		gap: 0.15rem;
+		background: var(--accent-2);
+		color: var(--on-accent-2);
+		border-radius: var(--radius-pill);
+		text-decoration: none;
+		text-align: center;
+		line-height: 1.1;
+		box-shadow: 0 14px 30px -16px rgb(23 13 30 / 0.55);
+		transition:
+			transform 0.35s var(--ease),
+			box-shadow 0.35s;
+		&:hover {
+			transform: rotate(-2deg) scale(1.03);
+		}
+		&:focus-visible {
+			outline: var(--stroke) solid var(--fg);
+			outline-offset: 4px;
+		}
+	}
+	small {
+		@include label;
+		font-size: var(--step--2);
+	}
+	b {
+		font-weight: 550;
+		font-size: var(--step-0);
+	}
+	i {
+		font-style: normal;
+		font-weight: 500;
+	}
 
-  &.form-stamp a { min-width: 13.5rem; min-height: 5.25rem; padding: 0.8rem 1.6rem; b { font-size: var(--step-1); letter-spacing: -0.01em; } }
-  &.form-pill a { grid-auto-flow: column; gap: 0.55em; min-height: 3.25rem; padding: 0.75em 1.35em; }
+	&.form-stamp a {
+		min-width: 13.5rem;
+		min-height: 5.25rem;
+		padding: 0.8rem 1.6rem;
+		b {
+			font-size: var(--step-1);
+			letter-spacing: -0.01em;
+		}
+	}
+	&.form-pill a {
+		grid-auto-flow: column;
+		gap: 0.55em;
+		min-height: 3.25rem;
+		padding: 0.75em 1.35em;
+	}
 
-  // Positionen
-  &:is(.pos-top, .pos-bottom, .pos-right) {
-    position: fixed; z-index: 45; right: max(var(--gutter), calc((100% - var(--maxw)) / 2));
-    transition: translate 0.5s var(--ease);
-    html.menu-open & { visibility: hidden; }
-  }
-  &.pos-top { top: calc(var(--header-h) + 1rem); }
-  &.pos-bottom { bottom: 1.25rem; }
-  &.pos-right { right: 0; top: 50%; a { border-radius: var(--radius-pill) 0 0 var(--radius-pill); } }
+	// Positionen
+	&:is(.pos-top, .pos-bottom, .pos-right) {
+		position: fixed;
+		z-index: 45;
+		right: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+		transition: translate 0.5s var(--ease);
+		html.menu-open & {
+			visibility: hidden;
+		}
+	}
+	&.pos-top {
+		top: calc(var(--header-h) + 1rem);
+	}
+	&.pos-bottom {
+		bottom: 1.25rem;
+	}
+	&.pos-right {
+		right: 0;
+		top: 50%;
+		a {
+			border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+		}
+	}
 
-  // Handy: Stempel kompakt und unten, damit er Hero und Titel nicht verdeckt
-  @include down(m) {
-    &.form-stamp a { min-width: 0; min-height: 0; padding: 0.55rem 1.1rem; b { font-size: var(--step-0); } }
-    &.pos-top { top: auto; bottom: 1rem; }
-  }
+	// Handy: Stempel kompakt und unten, damit er Hero und Titel nicht verdeckt
+	@include down(m) {
+		&.form-stamp a {
+			min-width: 0;
+			min-height: 0;
+			padding: 0.55rem 1.1rem;
+			b {
+				font-size: var(--step-0);
+			}
+		}
+		&.pos-top {
+			top: auto;
+			bottom: 1rem;
+		}
+	}
 
-  html.is-scrolled &:is(.pos-top, .pos-bottom):not(:hover, :focus-within) { translate: calc(100% + var(--gutter) - 2.75rem) 0; }
-  html.is-scrolled &.pos-right:not(:hover, :focus-within) { translate: calc(100% - 2.75rem) 0; }
-  @media (prefers-reduced-motion: reduce) { &, a { transition: none; } }
+	// Abstand bis 1rem vor den Fensterrand = so weit darf er höchstens wandern
+	html.is-scrolled &:is(.pos-top, .pos-bottom):not(:focus-within) {
+		translate: max(0px, calc((100vw - var(--maxw)) / 2 - 1rem)) 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		&,
+		a {
+			transition: none;
+		}
+	}
 }
-main > section.sticker { justify-items: start; }
+main > section.sticker {
+	justify-items: start;
+}

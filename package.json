@@ -4,7 +4,7 @@
   "description": "Build-Werkzeuge für mk7site: SCSS → CSS, Vendor-Dateien lokal ins Sitepackage kopieren (keine CDNs).",
   "scripts": {
     "vendor": "node build/vendor.mjs",
-    "css": "sass --no-source-map --no-error-css --style=compressed packages/mk7site/Resources/Private/Scss/main.scss:packages/mk7site/Resources/Public/Css/main.css packages/mk7site/Resources/Private/Scss/rte.scss:packages/mk7site/Resources/Public/Css/rte.css packages/mk7site/Resources/Private/Scss/backend.scss:packages/mk7site/Resources/Public/Css/backend.css",
+    "css": "sass --no-source-map --no-error-css --style=compressed packages/mk7site/Resources/Private/Scss/main.scss:packages/mk7site/Resources/Public/Css/main.css packages/mk7site/Resources/Private/Scss/rte.scss:packages/mk7site/Resources/Public/Css/rte.css packages/mk7site/Resources/Private/Scss/backend.scss:packages/mk7site/Resources/Public/Css/backend.css packages/mk7site/Resources/Private/Scss/preview.scss:packages/mk7site/Resources/Public/Css/preview.css",
     "css:dev": "sass --embed-source-map packages/mk7site/Resources/Private/Scss/main.scss:packages/mk7site/Resources/Public/Css/main.css",
     "watch": "sass --watch --embed-source-map packages/mk7site/Resources/Private/Scss/main.scss:packages/mk7site/Resources/Public/Css/main.css",
     "build": "npm run vendor && npm run css"

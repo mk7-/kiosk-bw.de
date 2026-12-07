@@ -8,6 +8,7 @@ import { $$, html, reducedMotion } from '@mk7/site/modules/util.js';
 export let scroller = null;
 
 export default async function scroll() {
+  html.classList.add('reveal-ok'); // Signal ans Boot-Skript: Einblenden ist in Arbeit
   const smooth = html.dataset.smooth === '1' && !reducedMotion();
   const parallax = html.dataset.parallax === '1' && !reducedMotion();
   if (!parallax) $$('[data-scroll-speed]').forEach((el) => el.removeAttribute('data-scroll-speed'));

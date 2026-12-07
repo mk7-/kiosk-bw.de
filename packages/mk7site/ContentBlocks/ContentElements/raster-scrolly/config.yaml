@@ -1,0 +1,61 @@
+name: mk7/raster-scrolly
+typeName: mk7_raster_scrolly
+title: 'Raster-Scrolly'
+description: 'Text mit Punktraster-Grafik, die beim Scrollen von rechts nach links aufgeht und beim Wegscrollen wächst und die Fläche füllt oder sich wieder schließt (KIOS-11).'
+group: mk7
+prefixFields: true
+prefixType: vendor
+basics:
+  - mk7/design
+fields:
+  - identifier: mk7/head
+    type: Basic
+  - identifier: bodytext
+    useExistingField: true
+    label: 'Text'
+    enableRichtext: true
+  - identifier: mk7/cta
+    type: Basic
+  - identifier: assets
+    useExistingField: true
+    label: 'Grafik: freigestelltes Foto (PNG mit Transparenz am besten) oder Raster-SVG'
+    description: 'Fotos werden in Punkte umgerechnet: dunkel = großer Punkt, hell oder transparent = kein Punkt. Ein Raster-SVG (Punkte als Pfade mit stroke-width oder als Kreise) wird direkt übernommen. Der Alternativtext der Datei beschreibt die Grafik für Screenreader.'
+    maxitems: 1
+    allowed: png,jpg,jpeg,webp,gif,svg
+  - identifier: palette_raster
+    type: Palette
+    label: 'Raster & Bewegung'
+    fields:
+      - identifier: ground
+        type: SelectText
+        label: 'Grund'
+        default: aqua
+        items:
+          - { label: 'Aqua', value: aqua }
+          - { label: 'Koralle', value: koralle }
+          - { label: 'Grau', value: grau }
+          - { label: 'Farbschema der Section (Reiter Gestaltung)', value: section }
+      - identifier: media_pos
+        type: SelectText
+        label: 'Grafik'
+        default: right
+        items:
+          - { label: 'Rechts', value: right }
+          - { label: 'Links', value: left }
+      - identifier: raster_cols
+        type: SelectText
+        label: 'Rasterweite (nur bei Fotos)'
+        default: '115'
+        items:
+          - { label: 'Fein (150 Spalten)', value: '150' }
+          - { label: 'Standard (115 Spalten)', value: '115' }
+          - { label: 'Grob (80 Spalten)', value: '80' }
+      - type: Linebreak
+      - identifier: exit
+        type: SelectText
+        label: 'Beim Wegscrollen'
+        default: grow
+        items:
+          - { label: 'Punkte wachsen, Fläche läuft violett zu', value: grow }
+          - { label: 'Maske schließt das Raster wieder nach links', value: mask }
+          - { label: 'Raster bleibt stehen', value: stay }

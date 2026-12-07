@@ -12,7 +12,6 @@
         "league/html-to-markdown": "^5.1",
         "mk7/mk7site": "@dev",
         "netresearch/nr-passkeys-be": "^1.0",
-        "nitsan/ns-t3af": "^2.0",
         "typo3/cms-backend": "^14",
         "typo3/cms-belog": "^14",
         "typo3/cms-beuser": "^14",
