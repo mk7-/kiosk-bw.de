@@ -275,9 +275,9 @@ settings:
   # ------------------------------------------------------------------ AI
   kiosk.ai.ask:
     label: '„Frag KI-OSK“ in der Suche anbieten'
-    description: 'Fragen in normaler Sprache, Antwort aus den Plattform-Inhalten mit Quellen. Ohne KI-Modell und ohne Drittanbieter – läuft komplett auf dem eigenen Server.'
+    description: 'Fragen in normaler Sprache, Antwort aus den Plattform-Inhalten mit Quellen. Ohne KI-Modell und ohne Drittanbieter – läuft komplett auf dem eigenen Server. Vorerst aus, bis es eine echte KI dafür gibt.'
     type: bool
-    default: true
+    default: false
     category: kiosk.ai
   kiosk.ai.readAloud:
     label: 'Vorlesefunktion anbieten (lokal, Sprachsynthese des Geräts)'

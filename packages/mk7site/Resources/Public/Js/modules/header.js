@@ -5,16 +5,28 @@ import { $, html } from '@mk7/site/modules/util.js';
 export function header() {
   const bar = $('body > header');
   if (!bar) return;
-  let last = scrollY;
+  // Schwellen gegen Zittern: Weiches Scrollen federt beim Ausrollen um Bruchteile zurück — der Header
+  // kommt erst nach SHOW px am Stück nach oben und geht erst nach HIDE px am Stück nach unten.
+  const SHOW = 40, HIDE = 8;
+  let turn = scrollY; // Umkehrpunkt: tiefste Stelle (Header sichtbar) bzw. höchste Stelle (Header weg)
   let ticking = false;
   const update = () => {
     const y = scrollY;
     html.classList.toggle('is-scrolled', y > 8);
     html.classList.toggle('is-scrolled-half', y > innerHeight / 2); // z. B. Störer „blendet aus“ erst nach 50vh
-    if (!html.classList.contains('menu-open') && !bar.contains(document.activeElement)) {
-      html.classList.toggle('is-hidden', y > last && y > 240);
+    const hidden = html.classList.contains('is-hidden');
+    if (y <= 240) {
+      html.classList.remove('is-hidden');
+      turn = y;
+    } else if (!html.classList.contains('menu-open') && !bar.contains(document.activeElement)) {
+      if (hidden) {
+        turn = Math.max(turn, y);
+        if (turn - y >= SHOW) { html.classList.remove('is-hidden'); turn = y; }
+      } else {
+        turn = Math.min(turn, y);
+        if (y - turn >= HIDE) { html.classList.add('is-hidden'); turn = y; }
+      }
     }
-    last = y;
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });

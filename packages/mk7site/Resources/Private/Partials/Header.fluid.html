@@ -24,12 +24,14 @@
 		</ul>
 	</nav>
 	<p class="tools">
-		<button type="button" class="icon" data-palette-open data-mod aria-keyshortcuts="Control+K Meta+K /" title="Suchen & Fragen (⌘K)">
+		<button type="button" class="icon" data-palette-open data-mod aria-keyshortcuts="Control+K Meta+K /" title="{f:if(condition: settings.kiosk.ai.ask, then: 'Suchen &amp; Fragen', else: 'Suchen')} (⌘K)">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-			<span class="visually-hidden">Suchen und Fragen</span>
+			<span class="visually-hidden">{f:if(condition: settings.kiosk.ai.ask, then: 'Suchen und Fragen', else: 'Suchen')}</span>
 		</button>
+		<f:comment>⌘K-Knopf vorübergehend ausgeblendet – der Hinweis steht unten in der Suche
 		<button type="button" class="kbd" data-palette-open data-mod title="Befehle &amp; Suche (⌘K)" aria-hidden="true" tabindex="-1">⌘K
 		</button>
+		</f:comment>
 		<button type="button" class="icon" data-theme-toggle title="Hell / Dunkel">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>
 			<span class="visually-hidden">Farbschema wechseln</span>

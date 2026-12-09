@@ -36,7 +36,7 @@ const actions = () => [
   { t: 'action', title: 'Termine abonnieren (iCal)', url: '/termine.ics', keys: 'ical kalender abo ics' },
   { t: 'action', title: 'Für KI-Agenten: llms.txt', url: '/llms.txt', keys: 'llms agent api json maschinen openapi' },
   { t: 'action', title: 'Newsletter', url: dlg.dataset.newsletter, keys: 'newsletter abonnieren email' },
-].filter((a) => a.url || a.run);
+].filter((a) => (a.url || a.run) && (a.keys !== 'frage antwort ask' || dlg.dataset.ask === '1'));
 
 async function loadIndex() {
   if (docs) return docs;

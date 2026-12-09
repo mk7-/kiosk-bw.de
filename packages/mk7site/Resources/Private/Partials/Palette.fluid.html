@@ -3,7 +3,7 @@
   Command Palette (⌘K / Strg+K / „/“): Sofortsuche im lokalen Index, „Frag KI-OSK“ (Antwort aus den Plattform-Inhalten mit Quellen, ohne KI-Modell),
   Schnellaktionen. Native <dialog>, voll per Tastatur bedienbar.
 </f:comment>
-<dialog class="palette" aria-label="Suchen und Fragen" data-palette
+<dialog class="palette" aria-label="{f:if(condition: settings.kiosk.ai.ask, then: 'Suchen und Fragen', else: 'Suchen')}" data-palette
 	data-ask="{f:if(condition: settings.kiosk.ai.ask, then: '1', else: '0')}"
 	data-cases="{f:if(condition: settings.kiosk.pages.cases, then: '{f:uri.page(pageUid: settings.kiosk.pages.cases)}')}"
 	data-events="{f:if(condition: settings.kiosk.pages.events, then: '{f:uri.page(pageUid: settings.kiosk.pages.events)}')}"
@@ -12,10 +12,10 @@
 	data-contact="{f:if(condition: settings.kiosk.pages.contact, then: '{f:uri.page(pageUid: settings.kiosk.pages.contact)}')}"
 	data-home="{f:uri.page(pageUid: site.rootPageId)}">
 	<form method="dialog" role="search" class="bar">
-		<label for="palette-q" class="visually-hidden">Suchbegriff oder Frage</label>
+		<label for="palette-q" class="visually-hidden">{f:if(condition: settings.kiosk.ai.ask, then: 'Suchbegriff oder Frage', else: 'Suchbegriff')}</label>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
 		<input id="palette-q" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search"
-			placeholder="Suchen oder fragen: „Wie nutzen Theater KI?“" aria-controls="palette-results" aria-autocomplete="list">
+			placeholder="{f:if(condition: settings.kiosk.ai.ask, then: 'Suchen oder fragen: „Wie nutzen Theater KI?“', else: 'Suchen: Use Cases, Termine, Seiten …')}" aria-controls="palette-results" aria-autocomplete="list">
 		<button type="submit" class="icon" value="close" title="Schließen (Esc)"><span aria-hidden="true">Esc</span><span class="visually-hidden">Schließen</span></button>
 	</form>
 	<div class="answer" data-answer hidden aria-live="polite"></div>
@@ -25,12 +25,13 @@
 		<span><kbd>↵</kbd> öffnen</span>
 		<f:if condition="{settings.kiosk.ai.ask}"><span><kbd>⇧</kbd><kbd>↵</kbd> Fragen</span></f:if>
 		<span data-mod><kbd>⌘</kbd><kbd>↵</kbd> Markdown</span>
+		<span data-mod class="open-hint"><kbd>⌘</kbd><kbd>K</kbd> öffnet die Suche überall</span>
 	</footer>
 </dialog>
 <dialog class="shortcuts" data-shortcuts aria-labelledby="shortcuts-title">
 	<h2 id="shortcuts-title">Tastenkürzel</h2>
 	<dl>
-		<div><dt data-mod><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Suchen &amp; Fragen</dd></div>
+		<div><dt data-mod><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>{f:if(condition: settings.kiosk.ai.ask, then: 'Suchen &amp; Fragen', else: 'Suchen')}</dd></div>
 		<div><dt><kbd>g</kbd> <kbd>h</kbd></dt><dd>Startseite</dd></div>
 		<div><dt><kbd>g</kbd> <kbd>c</kbd></dt><dd>Use Cases</dd></div>
 		<div><dt><kbd>g</kbd> <kbd>t</kbd></dt><dd>Termine</dd></div>
