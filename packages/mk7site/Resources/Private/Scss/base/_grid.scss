@@ -1,4 +1,4 @@
-@use '../mixins' as *;
+@use "../mixins" as *;
 
 // ---------------------------------------------------------------------
 // Das Raster. Jede Section unter <main> IST das Grid:
@@ -10,58 +10,76 @@
 // ---------------------------------------------------------------------
 main > section,
 .grid-overlay {
-  --colw: calc((var(--maxw) - (var(--cols) - 1) * var(--gap)) / var(--cols));
-  display: grid;
-  grid-template-columns:
-    [full-start] minmax(0, 1fr)
-    [wide-start] var(--gutter)
-    [content-start] repeat(var(--cols), [col] minmax(0, var(--colw)))
-    [col content-end] var(--gutter)
-    [wide-end] minmax(0, 1fr)
-    [full-end];
-  column-gap: var(--gap);
-  align-content: start;
-  position: relative;
+	--colw: calc((var(--maxw) - (var(--cols) - 1) * var(--gap)) / var(--cols));
+	display: grid;
+	grid-template-columns:
+		[full-start] minmax(0, 1fr)
+		[wide-start] var(--gutter)
+		[content-start] repeat(var(--cols), [col] minmax(0, var(--colw)))
+		[col content-end] var(--gutter)
+		[wide-end] minmax(0, 1fr)
+		[full-end];
+	column-gap: var(--gap);
+	align-content: start;
+	position: relative;
 }
 
 // Standard: alles in der Inhaltsspalte
-main > section > * { grid-column: content; min-width: 0; }
+main > section > * {
+	grid-column: content;
+	min-width: 0;
+}
 
 // Breite
-main > section.w-wide > * { grid-column: wide; }
-main > section.w-full > :is(figure, .media, .backdrop, .slides, .track, .map) { grid-column: full; }
+main > section.w-wide > * {
+	grid-column: wide;
+}
+main > section.w-full > :is(figure, .media, .backdrop, .slides, .track, .map) {
+	grid-column: full;
+}
 
 // Start/Ende aus dem Backend (ab Tablet; mobil immer volle Inhaltsbreite)
 @include up(m) {
-  main > section[style*='--cs'] > * { grid-column: col var(--cs) / col var(--ce); }
+	main > section[style*="--cs"] > * {
+		grid-column: col var(--cs) / col var(--ce);
+	}
 }
 
 // Flex-Anordnung: Kinder fließen nebeneinander, umbrechend
 main > section.flex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s) var(--gap);
-  align-items: flex-start;
-  @include inset;
-  > * { flex: 1 1 18rem; }
-  > hgroup { flex-basis: 100%; }
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-s) var(--gap);
+	align-items: flex-start;
+	@include inset;
+	> * {
+		flex: 1 1 18rem;
+	}
+	> hgroup {
+		flex-basis: 100%;
+	}
 }
 
 // Raster-Overlay (Taste G) — zeigt die Spalten des aktuellen Rasters
 .grid-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  pointer-events: none;
-  > i {
-    grid-row: 1;
-    height: 100vh;
-    background: color-mix(in srgb, #ff2d55 9%, transparent);
-    outline: 1px solid color-mix(in srgb, #ff2d55 30%, transparent);
-  }
-  > b {
-    position: fixed; right: 1rem; bottom: 1rem;
-    font: 500 var(--step--1) / 1 var(--font-mono);
-    background: #ff2d55; color: #fff; padding: 0.4rem 0.6rem; border-radius: 99px;
-  }
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	pointer-events: none;
+	> i {
+		grid-row: 1;
+		height: 100vh;
+		background: color-mix(in srgb, #ff2d55 9%, transparent);
+		outline: 1px solid color-mix(in srgb, #ff2d55 30%, transparent);
+	}
+	> b {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		font: 500 var(--step--1) / 1 var(--font-mono);
+		background: #ff2d55;
+		color: #fff;
+		padding: 0.4rem 0.6rem;
+		border-radius: 99px;
+	}
 }
