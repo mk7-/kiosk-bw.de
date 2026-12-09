@@ -16,10 +16,13 @@ use TYPO3\CMS\Form\Event\AfterFormIsBuiltEvent;
  * in der Formular-YAML stehen nur formularspezifische Zusatzoptionen (z. B. „weiß nicht“), die ans Ende kommen.
  * Platzhalter {privacy} in Labels → Link auf die Datenschutzseite (Site-Setting kiosk.pages.privacy).
  * Case-Einreichung: ist kiosk.pages.submitThanks gesetzt, leitet das Formular nach dem Absenden dorthin weiter.
+ * Versteckte Felder „source“/„event“ ohne Label bekommen eins – die Redaktions-Mail zeigt nur Felder mit Label (KIOS-15).
  */
 #[AsEventListener('mk7site/form-taxonomy-options')]
 final class FormTaxonomyOptions
 {
+    private const HIDDEN_LABELS = ['source' => 'Herkunft', 'event' => 'Termin'];
+
     public function __invoke(AfterFormIsBuiltEvent $event): void
     {
         $form = $event->form;
@@ -39,6 +42,9 @@ final class FormTaxonomyOptions
         }
         foreach ($form->getElements() as $element) {
             $label = $element->getLabel();
+            if ($label === '' && $element->getType() === 'Hidden' && isset(self::HIDDEN_LABELS[$element->getIdentifier()])) {
+                $element->setLabel(self::HIDDEN_LABELS[$element->getIdentifier()]);
+            }
             if (str_contains($label, '{privacy}')) {
                 $element->setLabel(str_replace('{privacy}', $privacy > 0 ? 't3://page?uid=' . $privacy : '/datenschutz', $label));
             }

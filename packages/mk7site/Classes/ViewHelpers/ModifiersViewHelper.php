@@ -17,6 +17,7 @@ final class ModifiersViewHelper extends AbstractViewHelper
         'text_pos' => 'pos-',
         'height' => 'height-',
         'scrim' => 'scrim-',
+        'visual_width' => 'visual-',
         'media_pos' => 'media-',
         'media_size' => 'size-',
         'valign' => 'valign-',

@@ -3,10 +3,10 @@
 main > section.steps > ol.steps {
   margin: 0; padding: 0; list-style: none;
   li { position: relative; display: grid; gap: 0.5rem; padding-block: 1rem 1.25rem; border-top: var(--stroke) solid var(--line-strong); }
-  .no { font: 500 var(--step--2) / 1 var(--font-mono); color: var(--muted); padding-top: 0.35rem; }
+  .no { font: 500 var(--step--1) / 1 var(--font-mono); color: var(--muted); padding-top: 0.35rem; }
   h3 { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.2; }
   li > div { font-size: var(--step--1); }
-  .meta { @include label; font-size: var(--step--2); color: var(--muted); }
+  .meta { @include label; font-size: var(--step--1); color: var(--muted); }
   li > div { color: color-mix(in srgb, var(--fg) 85%, var(--bg)); max-width: 62ch; }
   @include up(m) {
     // Zeilen (z. B. Ablauf mit Uhrzeit): Nr./Zeit · Titel · Text
@@ -15,4 +15,9 @@ main > section.steps > ol.steps {
     // Nebeneinander: Linie oben, Nr., Titel, Text
     &.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--gap); }
   }
+}
+
+// Titel, Zusatz und Text in einer Größe, max. 1.05rem
+main > section.steps > ol.steps {
+  li :is(h3, .meta), li > div, &.rows li > div { font-size: var(--card-fs); }
 }

@@ -25,7 +25,7 @@ form.form {
     border: var(--stroke) solid var(--line-strong);
     border-radius: var(--radius);
     transition: border-color 0.2s, box-shadow 0.2s;
-    &:focus { outline: none; border-color: var(--accent-2); }
+    &:focus { outline: none; border-color: var(--fg); } // Fokus Violett, Koralle nur für Fehler
     &::placeholder { color: var(--muted); opacity: 0.8; }
   }
   textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
@@ -37,16 +37,19 @@ form.form {
   .form-check, .checkbox { label { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-weight: 400; font-size: var(--step--1); line-height: 1.45; cursor: pointer; } }
   input[type='checkbox'] {
     appearance: none; width: 1.5rem; height: 1.5rem; margin: 0;
-    border: var(--stroke) solid var(--accent-2); border-radius: 50%; background: var(--bg);
+    border: var(--stroke) solid var(--line-strong); border-radius: 50%; background: var(--bg);
     display: grid; place-content: center; cursor: pointer;
-    &::after { content: ''; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent-2); transform: scale(0); transition: transform 0.15s; }
+    &::after { content: ''; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--fg); transform: scale(0); transition: transform 0.15s; }
     &:checked::after { transform: scale(1); }
     &:focus-visible { outline: var(--stroke) solid var(--fg); outline-offset: 2px; }
   }
 
-  .field-help { font-size: var(--step--2); color: var(--muted); }
+  .field-help { font-size: var(--step--1); color: var(--muted); }
   .field-error, .error { font-size: var(--step--1); color: var(--fg); font-weight: 600; &::before { content: '! '; } }
   .has-error :is(input, select, textarea) { border-color: var(--accent-2); }
+
+  // Hinweis oben, sobald ein Feld fehlt (Figma 07 „Formular mit Fehler“)
+  .form-alert { padding: 1.1rem 1.4rem; border: var(--stroke) solid var(--accent-2); font-weight: 500; &:focus { outline: none; } }
 
   .actions, nav.form-navigation { margin-top: 0.5rem; }
   .btn-group { display: flex; gap: 0.75rem; }

@@ -12,13 +12,11 @@
   color-scheme: light;
 }
 
-main > section.raster-scrolly {
+// Gemeinsam für Raster-Scrolly und Hero „Punktraster“
+main > section:is(.raster-scrolly, .hero.raster) {
   --dot: var(--fg);
   --ground: var(--bg);
   overflow: clip;
-  min-height: 88svh;
-  align-content: center;
-  align-items: center;
   &.ground-aqua { @include ground(#a0dadb); }
   &.ground-koralle { @include ground(#ff564a); }
   &.ground-grau { @include ground(#aba4b2); }
@@ -77,6 +75,13 @@ main > section.raster-scrolly {
     clip-path: circle(0 at 50% 50%);
     z-index: 3;
   }
+
+}
+
+main > section.raster-scrolly {
+  min-height: 88svh;
+  align-content: center;
+  align-items: center;
 
   // feste Zeilen, damit die helle Kopie genau über dem Text liegt: mobil Grafik über Text, ab Tablet nebeneinander
   > figure.raster { grid-row: 1; }

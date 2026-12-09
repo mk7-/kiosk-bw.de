@@ -20,7 +20,7 @@ main > section.accordion {
     &:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
   }
   details[open] > summary::after { content: '–'; }
-  .answer { padding: 0 0 1.25rem; font-size: var(--step--1); color: var(--muted); display: grid; gap: 1rem; max-width: 68ch; color: color-mix(in srgb, var(--fg) 85%, var(--bg)); > div > * + * { margin-top: 0.8em; } }
+  .answer { padding: 0 0 1.25rem; font-size: var(--card-fs); color: var(--muted); display: grid; gap: 1rem; max-width: 68ch; color: color-mix(in srgb, var(--fg) 85%, var(--bg)); > div > * + * { margin-top: 0.8em; } }
   details::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
   details[open]::details-content { block-size: auto; }
 }

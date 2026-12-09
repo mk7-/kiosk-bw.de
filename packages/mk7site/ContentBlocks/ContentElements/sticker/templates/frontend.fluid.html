@@ -4,7 +4,7 @@
   Vorgaben je Zustand; Etikett, Titel und Ziel lassen sich überschreiben.
 </f:comment>
 <f:switch expression="{data.state}">
-	<f:case value="anschauen"><f:variable name="kicker" value="Anschauen" /><f:variable name="title" value="Use Case entdecken" /><f:variable name="target" value="{f:uri.page(pageUid: settings.kiosk.pages.cases)}" /></f:case>
+	<f:case value="anschauen"><f:variable name="kicker" value="Anschauen" /><f:variable name="title" value="Use Cases entdecken" /><f:variable name="target" value="{f:uri.page(pageUid: settings.kiosk.pages.cases)}" /></f:case>
 	<f:case value="teilnehmen">
 		<f:variable name="kicker" value="Teilnehmen" /><f:variable name="title" value="Nächstes Event" />
 		<f:variable name="next" value="{mk7:catalog(type: 'event', when: 'upcoming', limit: 1)}" />
@@ -16,10 +16,11 @@
 <f:variable name="kicker" value="{data.kicker -> mk7:or(alternative: kicker)}" />
 <f:variable name="title" value="{data.title -> mk7:or(alternative: title)}" />
 <f:variable name="href"><f:if condition="{data.link.url}"><f:then>{f:uri.typolink(parameter: data.link)}</f:then><f:else>{target}</f:else></f:if></f:variable>
+<f:variable name="mods"> form-{data.form -> mk7:or(alternative: 'stamp')} size-{data.sticker_size -> mk7:or(alternative: 'normal')} scroll-{data.on_scroll -> mk7:or(alternative: 'move')}</f:variable>
 <f:if condition="{title} && {href}">
 	<f:if condition="{data.position} == 'inline'">
-		<f:then><section id="c{data.uid}" class="sticker form-{data.form -> mk7:or(alternative: 'stamp')} pos-inline"><f:render section="Link" arguments="{_all}" /></section></f:then>
-		<f:else><aside id="c{data.uid}" class="sticker form-{data.form -> mk7:or(alternative: 'stamp')} pos-{data.position -> mk7:or(alternative: 'top')}" aria-label="{kicker -> mk7:or(alternative: title)}"><f:render section="Link" arguments="{_all}" /></aside></f:else>
+		<f:then><section id="c{data.uid}" class="sticker{mods} pos-inline"><f:render section="Link" arguments="{_all}" /></section></f:then>
+		<f:else><aside id="c{data.uid}" class="sticker{mods} pos-{data.position -> mk7:or(alternative: 'top')}" aria-label="{kicker -> mk7:or(alternative: title)}"><f:render section="Link" arguments="{_all}" /></aside></f:else>
 	</f:if>
 </f:if>
 <f:section name="Link"><a href="{href}" data-sticker="{data.state}"><f:if condition="{kicker} && {data.form} != 'pill'"><small>{kicker}</small></f:if><b>{title}</b><i aria-hidden="true">→</i></a></f:section>

@@ -48,6 +48,7 @@
   --step-3: clamp(1.9375rem, 1.486rem + 1.925vw, 3.2188rem);      // 31 → 51,5
   --step-4: clamp(2.5rem, 1.708rem + 3.38vw, 4.75rem);            // 40 → 76
   --step-5: clamp(3.0625rem, 1.797rem + 5.399vw, 6.6562rem);      // 49 → 106,5
+  --card-fs: clamp(0.9375rem, 0.9rem + 0.25vw, 1.05rem);          // Cards, Steps, Facts · 15 → 16,8
 
   // Abschnittsabstände: in der Redaktion nur M (Seitenfarbe) und L (eigene Fläche)
   --space-0: 0px;

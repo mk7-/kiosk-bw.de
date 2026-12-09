@@ -10,7 +10,7 @@ main > section.use-case {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     border-top: var(--stroke) solid var(--line-strong);
     > div { padding: 0.9rem 1rem 0.9rem 0; border-bottom: var(--stroke) solid var(--line); }
-    dt { @include label; font-size: var(--step--2); color: var(--muted); margin-bottom: 0.3rem; }
+    dt { @include label; font-size: var(--step--1); color: var(--muted); margin-bottom: 0.3rem; }
     dd { font-weight: 500; small { color: var(--muted); font-weight: 400; } }
   }
   > figure.visual { margin-top: var(--space-xs); }
@@ -32,7 +32,7 @@ main > section.use-case-raster {
   }
   nav.toc {
     ol { margin-top: 0.75rem; display: grid; gap: 0.15rem; }
-    a { display: flex; gap: 0.6rem; padding: 0.35rem 0; text-decoration: none; color: var(--muted); font-size: var(--step--1); transition: color 0.2s; &::before { content: attr(data-no); min-width: 2ch; font-family: var(--font-mono); font-size: var(--step--2); padding-top: 0.15em; } }
+    a { display: flex; gap: 0.6rem; padding: 0.35rem 0; text-decoration: none; color: var(--muted); font-size: var(--step--1); transition: color 0.2s; &::before { content: attr(data-no); min-width: 2ch; font-family: var(--font-mono); font-size: var(--step--1); padding-top: 0.15em; } }
     a:hover, a.is-current { color: var(--fg); }
     @include down(l) { display: none; }
   }

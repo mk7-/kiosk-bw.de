@@ -4,15 +4,30 @@
 	<f:if condition="{data.svg.0}">
 		<mk7:svg file="{data.svg.0}" class="backdrop" />
 	</f:if>
+	<f:if condition="{data.hero_mode} == 'raster'">
+		<f:then>
+			<f:comment>Raster: Grafik geht nach dem Laden auf, beim Wegscrollen wie im Raster-Scrolly; Text in div.copy (helle Kopie vom Skript)</f:comment>
+			<f:render partial="Raster" arguments="{data: data, intro: 'load'}" />
+			<div class="copy">
+				<f:render partial="Head" arguments="{data: data}" />
+				<f:if condition="{data.bodytext}"><div class="text lead"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+				<f:render partial="Links" arguments="{data: data}" />
+			</div>
+		</f:then>
+		<f:else><f:render section="Standard" arguments="{_all}" /></f:else>
+	</f:if>
+	<f:if condition="{data.scroll_hint}">
+		<a class="scroll-hint" href="#c{data.uid}-end" aria-label="Weiter nach unten scrollen"><span aria-hidden="true">↓</span></a>
+		<i id="c{data.uid}-end" class="anchor"></i>
+	</f:if>
+</f:section>
+
+<f:section name="Standard">
 	<f:if condition="{data.assets.0}">
 		<f:render partial="Media" arguments="{file: data.assets.0, class: 'visual', eager: 1, parallax: data.mk7_parallax, sizes: '{f:if(condition: \'{data.hero_mode} == split\', then: \'(min-width: 64rem) 50vw, 100vw\', else: \'100vw\')}'}" />
 	</f:if>
 	<f:render partial="Head" arguments="{data: data}" />
 	<f:if condition="{data.bodytext}"><div class="text lead"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
 	<f:render partial="Links" arguments="{data: data}" />
-	<f:if condition="{data.scroll_hint}">
-		<a class="scroll-hint" href="#c{data.uid}-end" aria-label="Weiter nach unten scrollen"><span aria-hidden="true">↓</span></a>
-		<i id="c{data.uid}-end" class="anchor"></i>
-	</f:if>
 </f:section>
 </html>

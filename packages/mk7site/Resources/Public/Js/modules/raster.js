@@ -6,6 +6,9 @@ import { $$, html, reducedMotion } from '@mk7/site/modules/util.js';
  * „kiosk:raster“ mit dem Weg der Grafik durchs Fenster: 0 = Oberkante kommt unten rein, 1 = Unterkante oben raus.
  *
  *  Auftritt:  Maske von rechts nach links, Spalte für Spalte wachsen die Punkte von 0 auf 100 %.
+ *  Hero (data-intro="load"): liegt beim Laden schon im Bild — das Aufgehen läuft einmal von selbst ab,
+ *             der Abgang hängt direkt an scrollY (0 = Seitenanfang, 1 = Grafik oben raus) — Locomotive zählt
+ *             bei Elementen, die schon beim Laden sichtbar sind, ab der Ladeposition, das wäre nicht verlässlich.
  *  Abgang:    grow  → Punkte wachsen bis 650 %, violette Fläche läuft als Raster-Kreis zu (helle Textlage bleibt lesbar)
  *             mask  → die Maske läuft weiter und schließt das Raster wieder nach links
  *             stay  → Raster bleibt stehen
@@ -15,6 +18,8 @@ const IN = [0.1, 0.38];   // von wo bis wo das Raster aufgeht
 const OUT = [0.58, 0.9];  // von wo bis wo der Abgang läuft — dazwischen steht das Bild bei 100 %
 const BAND = 0.35;        // weiche Kante der Maske, Anteil der Bildbreite
 const GROW = 6.5;         // Endgröße der Punkte beim Abgang „grow“
+const INTRO = 1400;       // Hero (data-intro="load"): Dauer des Aufgehens nach dem Laden in ms
+const HERO_OUT = [0.03, 0.7]; // Hero: Abgang, Anteil des Scrollwegs bis die Grafik oben raus ist
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const part = (p, [a, b]) => clamp((p - a) / (b - a));
@@ -74,15 +79,18 @@ function setup(fig) {
   // Mitte der Figur = Schwerpunkt der Punkte (nach Größe gewichtet), in viewBox-Einheiten
   let sx = 0, sy = 0, sw = 0;
   svg.querySelectorAll('path').forEach((p) => {
-    const m = /M([\d.]+) ([\d.]+)/.exec(p.getAttribute('d'));
     const d = parseFloat(p.style.getPropertyValue('--d')) || 0;
-    if (m) { sx += m[1] * d; sy += m[2] * d; sw += d; }
+    for (const m of p.getAttribute('d').matchAll(/M([\d.]+) ([\d.]+)/g)) { sx += m[1] * d; sy += m[2] * d; sw += d; }
   });
   const vb = svg.viewBox.baseVal;
   const mx = sw ? sx / sw : vb.width / 2;
   const my = sw ? sy / sw : vb.height / 2;
 
   let cx = 0, cy = 0, rmax = 0, ring = 30, lx = 0, ly = 0, last = 0.5, lastR = -1, lastK = -1;
+  const intro = fig.dataset.intro === 'load';
+  let introT = intro ? 0 : 1;
+  let out = OUT;
+  let span = 1; // Hero: Scrollweg, bis die Grafik oben raus ist
 
   function measure() {
     const s = svg.getBoundingClientRect();
@@ -91,6 +99,10 @@ function setup(fig) {
     cx = s.left - r.left + mx * scale;
     cy = s.top - r.top + my * scale;
     rmax = Math.hypot(Math.max(cx, r.width - cx), Math.max(cy, r.height - cy));
+    if (intro) {
+      span = Math.max(1, s.top + scrollY + s.height);
+      out = HERO_OUT;
+    }
     if (field) {
       const pitch = (parseFloat(svg.dataset.pitch) || 5.5) * scale;
       ring = pitch * 4; // ein Ring ist vier Rasterschritte breit
@@ -108,9 +120,10 @@ function setup(fig) {
   }
 
   function draw(p) {
+    if (intro) p = clamp(scrollY / span);
     last = p;
-    const e = part(p, IN);
-    const a = exit === 'stay' ? 0 : part(p, OUT);
+    const e = intro ? ease(introT) : part(p, IN);
+    const a = exit === 'stay' ? 0 : part(p, out);
 
     // Maske von rechts nach links: die Kante wandert, dahinter wachsen die Punkte von 0 auf 100 %
     for (const c of cols) {
@@ -138,5 +151,14 @@ function setup(fig) {
   }
 
   measure();
+  if (intro) {
+    const t0 = performance.now();
+    const step = (t) => {
+      introT = clamp((t - t0) / INTRO);
+      draw(last);
+      if (introT < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
   return { draw, measure };
 }

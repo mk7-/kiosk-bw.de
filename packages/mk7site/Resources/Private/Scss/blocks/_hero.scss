@@ -70,6 +70,39 @@ main > section.hero {
   // Type: große Typo, Medium dezent rechts unten
   &.type > figure.visual { grid-row: 1 / -1; grid-column: col #{line(0.6)} / full-end; opacity: 0.18; filter: grayscale(1); z-index: 0; align-self: stretch; :is(img, video) { height: 100%; object-fit: cover; } }
 
+  // Medium innerhalb des Containers statt bis zum Rand
+  &.visual-inset {
+    --vcol: content;
+    &.w-wide { --vcol: wide; }
+    > figure.visual { border-radius: var(--radius); overflow: clip; }
+  }
+  &.visual-inset.cover > figure.visual,
+  &.visual-inset.cover:has(> figure.visual)::after { grid-column: var(--vcol); border-radius: var(--radius); }
+  &.visual-inset.cover:has(> figure.visual) > :is(hgroup, .text, .actions) { padding-inline: var(--space-s); }
+  @include up(m) {
+    &.visual-inset.split > figure.visual { grid-column: col #{line(0.58)} / content-end; border-radius: var(--radius); }
+    &.visual-inset.type > figure.visual { grid-column: col #{line(0.6)} / content-end; }
+  }
+
+  // Punktraster (Raster wie im Raster-Scrolly, Farben/Fläche in _raster-scrolly.scss): Text links, Grafik rechts im Container.
+  // Text und helle Kopie teilen sich dieselben Zeilen, damit die Kopie genau darüber liegt.
+  &.raster {
+    > .copy { grid-row: 3 / span 2; display: grid; gap: clamp(1rem, 2.5vh, 1.75rem); align-content: start; }
+    > .copy .text { max-width: 46ch; }
+    > figure.raster { grid-row: 2; }
+  }
+  @include up(m) {
+    &.raster {
+      align-items: center;
+      > .copy { grid-row: 2 / span 3; grid-column: content-start / span #{cols(0.5)}; }
+      > figure.raster { grid-row: 1 / -1; grid-column: col #{line(0.5)} / content-end; }
+      &:is(.pos-top-right, .pos-center-right, .pos-bottom-right) {
+        > .copy { grid-column: col #{line(0.5)} / content-end; }
+        > figure.raster { grid-column: content-start / span #{cols(0.5)}; }
+      }
+    }
+  }
+
   .scroll-hint {
     grid-row: 5; grid-column: content; justify-self: start; align-self: end; z-index: 2;
     display: grid; place-items: center; width: 3rem; height: 3rem;

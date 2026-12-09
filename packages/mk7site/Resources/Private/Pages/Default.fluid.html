@@ -2,13 +2,10 @@
 <f:layout name="Page" />
 <f:section name="Main">
 	<f:render.contentArea contentArea="{content.main}" />
-	<f:comment>Use Cases und Termine bringen ihre Werkzeugleiste im Inhaltselement mit</f:comment>
+	<f:comment>Seitenwerkzeuge gibt es nur auf Use Cases – das Inhaltselement bringt sie mit</f:comment>
 	<f:variable name="pageEntry" value="{mk7:catalog(type: 'page', uid: page.id)}" />
 	<f:if condition="{pageEntry.type} == 'case'">
 		<f:render partial="Page/Related" arguments="{c: pageEntry, settings: settings}" />
-	</f:if>
-	<f:if condition="{page.id} != {site.rootPageId} && {pageEntry.type} != 'case' && {pageEntry.type} != 'event'">
-		<f:render partial="Page/Tools" arguments="{pageId: page.id, isRoot: 0, title: page.pageRecord.title, settings: settings}" />
 	</f:if>
 </f:section>
 </html>

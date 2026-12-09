@@ -15,6 +15,9 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  */
 final class RasterViewHelper extends AbstractViewHelper
 {
+    /** Punktgrößen in Stufen von 1/20 Rasterschritt */
+    private const STEP = 0.05;
+
     protected $escapeOutput = false;
 
     public function __construct(private readonly RasterDots $dots) {}
@@ -35,11 +38,21 @@ final class RasterViewHelper extends AbstractViewHelper
         }
         $label = trim((string)$this->arguments['label']);
         $a11y = $label !== '' ? 'role="img" aria-label="' . htmlspecialchars($label) . '"' : 'aria-hidden="true"';
-        $svg = sprintf('<svg viewBox="0 0 %s %s" data-pitch="%s" %s focusable="false">', $raster['w'], $raster['h'], RasterDots::PITCH, $a11y);
+        // Kompakt: Koordinaten in Rasterschritten, Punktgrößen in Stufen, gleich große Punkte einer Spalte in einem Pfad
+        $p = RasterDots::PITCH;
+        $num = static fn(float $v): string => rtrim(rtrim(number_format($v, 1, '.', ''), '0'), '.');
+        $svg = sprintf('<svg viewBox="0 0 %s %s" data-pitch="1" %s focusable="false">', $num($raster['w'] / $p), $num($raster['h'] / $p), $a11y);
         foreach ($raster['cols'] as $col) {
-            $svg .= '<g data-x="' . $col['x'] . '">';
+            $sizes = [];
             foreach ($col['dots'] as [$x, $y, $d]) {
-                $svg .= '<path style="--d:' . $d . '" d="M' . $x . ' ' . $y . 'h.01"/>';
+                $step = (string)(round($d / $p / self::STEP) * self::STEP);
+                $sizes[$step] = ($sizes[$step] ?? '') . 'M' . $num($x / $p) . ' ' . $num($y / $p) . 'h.01';
+            }
+            $svg .= '<g data-x="' . $col['x'] . '">';
+            foreach ($sizes as $d => $path) {
+                if ((float)$d > 0) {
+                    $svg .= '<path style="--d:' . ltrim($d, '0') . '" d="' . $path . '"/>';
+                }
             }
             $svg .= '</g>';
         }

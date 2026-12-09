@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Wie EXT:form Page, dazu oben ein Hinweis, sobald nach dem Absenden ein Feld fehlt oder falsch ist
+	(Figma 07 „Formular mit Fehler“). Die Felder selbst markiert Field/Field wie gehabt.
+</f:comment>
+<formvh:renderRenderable renderable="{page}">
+	<f:form.validationResults for="{page.rootForm.identifier}">
+		<f:if condition="{validationResults.flattenedErrors}">
+			<p class="form-alert" role="alert" tabindex="-1">Da fehlt noch etwas. Die Felder sind unten markiert.</p>
+		</f:if>
+	</f:form.validationResults>
+	<f:if condition="{page.label}">
+		<h2>{formvh:translateElementProperty(element: page, property: 'label')}</h2>
+	</f:if>
+	<f:for each="{page.elements}" as="element">
+		<f:render partial="{element.templateName}" arguments="{element: element}" />
+	</f:for>
+</formvh:renderRenderable>
+</html>

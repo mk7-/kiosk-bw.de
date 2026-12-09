@@ -20,7 +20,7 @@ fields:
     label: 'Medien & Position'
   - identifier: assets
     useExistingField: true
-    label: 'Bild oder Video (MP4/WebM, YouTube, Vimeo)'
+    label: 'Bild oder Video (MP4/WebM, YouTube, Vimeo) – bei „Punktraster“: freigestelltes Foto oder Raster-SVG'
     maxitems: 1
     allowed: common-image-types,common-media-types
   - identifier: svg
@@ -36,10 +36,12 @@ fields:
         type: SelectText
         label: 'Variante'
         default: cover
+        onChange: reload
         items:
           - { label: 'Medium vollflächig hinter dem Text', value: cover }
           - { label: 'Text + Medium nebeneinander', value: split }
           - { label: 'Nur Typografie (Medium/SVG dezent)', value: type }
+          - { label: 'Punktraster: Grafik geht beim Laden auf (wie Raster-Scrolly)', value: raster }
       - identifier: text_pos
         type: SelectText
         label: 'Textposition'
@@ -54,6 +56,13 @@ fields:
           - { label: '↙ unten links', value: bottom-left }
           - { label: '↓ unten mittig', value: bottom-center }
           - { label: '↘ unten rechts', value: bottom-right }
+      - identifier: visual_width
+        type: SelectText
+        label: 'Breite des Mediums'
+        default: bleed
+        items:
+          - { label: 'Bis zum Rand', value: bleed }
+          - { label: 'Innerhalb des Containers', value: inset }
       - type: Linebreak
       - identifier: height
         type: SelectText
@@ -75,3 +84,35 @@ fields:
         type: Checkbox
         renderType: checkboxToggle
         label: 'Scroll-Hinweis anzeigen'
+  - identifier: palette_hero_raster
+    type: Palette
+    label: 'Punktraster (nur Variante „Punktraster“)'
+    fields:
+      - identifier: ground
+        type: SelectText
+        displayCond: 'FIELD:mk7_hero_mode:=:raster'
+        label: 'Grund'
+        default: aqua
+        items:
+          - { label: 'Aqua', value: aqua }
+          - { label: 'Koralle', value: koralle }
+          - { label: 'Grau', value: grau }
+          - { label: 'Farbschema der Section (Reiter Gestaltung)', value: section }
+      - identifier: raster_cols
+        type: SelectText
+        displayCond: 'FIELD:mk7_hero_mode:=:raster'
+        label: 'Rasterweite (nur bei Fotos)'
+        default: '115'
+        items:
+          - { label: 'Fein (150 Spalten)', value: '150' }
+          - { label: 'Standard (115 Spalten)', value: '115' }
+          - { label: 'Grob (80 Spalten)', value: '80' }
+      - identifier: exit
+        type: SelectText
+        displayCond: 'FIELD:mk7_hero_mode:=:raster'
+        label: 'Beim Wegscrollen'
+        default: grow
+        items:
+          - { label: 'Punkte wachsen, Fläche läuft violett zu', value: grow }
+          - { label: 'Maske schließt das Raster wieder nach links', value: mask }
+          - { label: 'Raster bleibt stehen', value: stay }

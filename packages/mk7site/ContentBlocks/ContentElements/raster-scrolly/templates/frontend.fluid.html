@@ -7,15 +7,7 @@
 </f:comment>
 <f:layout name="Section" />
 <f:section name="Main">
-	<f:variable name="exit" value="{data.exit -> mk7:or(alternative: 'grow')}" />
-	<f:if condition="{exit} == 'grow'">
-		<div class="field" aria-hidden="true"><i style="--g:.26"></i><i style="--g:.4"></i><i style="--g:.55"></i><i class="full"></i></div>
-	</f:if>
-	<f:if condition="{data.assets.0}">
-		<figure class="raster" data-scroll data-scroll-event-progress="kiosk:raster" data-exit="{exit}">
-			<mk7:raster file="{data.assets.0}" cols="{data.raster_cols}" label="{data.assets.0.alternative}" />
-		</figure>
-	</f:if>
+	<f:render partial="Raster" arguments="{data: data}" />
 	<div class="copy">
 		<f:render partial="Head" arguments="{data: data}" />
 		<f:if condition="{data.bodytext}"><div class="text"><f:format.html>{data.bodytext}</f:format.html></div></f:if>

@@ -18,7 +18,7 @@ fields:
         onChange: reload
         items:
           - { label: 'Mitmachen · Use Case einreichen (Livegang, Call)', value: mitmachen }
-          - { label: 'Anschauen · Use Case entdecken (sobald Cases online sind)', value: anschauen }
+          - { label: 'Anschauen · Use Cases entdecken (sobald Cases online sind)', value: anschauen }
           - { label: 'Teilnehmen · Nächstes Event (vor jeder Station)', value: teilnehmen }
           - { label: 'Eigener Text und Link', value: eigen }
       - type: Linebreak
@@ -46,13 +46,31 @@ fields:
         items:
           - { label: 'Stempel (groß, zweizeilig)', value: stamp }
           - { label: 'Pille (eine Zeile)', value: pill }
+      - identifier: sticker_size
+        type: Select
+        renderType: selectSingle
+        label: 'Größe'
+        default: normal
+        items:
+          - { label: 'Normal', value: normal }
+          - { label: 'Klein', value: small }
       - identifier: position
         type: Select
         renderType: selectSingle
         label: 'Position'
         default: top
         items:
-          - { label: 'Fix oben rechts – rückt beim Scrollen hinaus, kommt beim Überfahren zurück', value: top }
-          - { label: 'Fix unten rechts – rückt beim Scrollen hinaus, kommt beim Überfahren zurück', value: bottom }
+          - { label: 'Fix oben rechts', value: top }
+          - { label: 'Fix unten rechts', value: bottom }
           - { label: 'Fix am rechten Rand – ragt als Lasche hinein', value: right }
           - { label: 'Im Inhalt (an dieser Stelle der Seite)', value: inline }
+      - type: Linebreak
+      - identifier: on_scroll
+        type: Select
+        renderType: selectSingle
+        label: 'Beim Scrollen (nur fix oben/unten)'
+        default: move
+        items:
+          - { label: 'Rückt in den freien Rand rechts', value: move }
+          - { label: 'Blendet nach halber Fensterhöhe aus, oben wieder ein', value: fade }
+          - { label: 'Bleibt stehen', value: stay }

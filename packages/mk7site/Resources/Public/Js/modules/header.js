@@ -10,6 +10,7 @@ export function header() {
   const update = () => {
     const y = scrollY;
     html.classList.toggle('is-scrolled', y > 8);
+    html.classList.toggle('is-scrolled-half', y > innerHeight / 2); // z. B. Störer „blendet aus“ erst nach 50vh
     if (!html.classList.contains('menu-open') && !bar.contains(document.activeElement)) {
       html.classList.toggle('is-hidden', y > last && y > 240);
     }
@@ -21,7 +22,7 @@ export function header() {
 
   // Heller Header über dunklem Seitenanfang: Cover-Hero mit Bild oder erster Abschnitt invertiert/Fuß
   const first = $('main > section:first-child');
-  const firstHero = first && ((first.matches('.hero.cover') && first.querySelector('figure.visual')) || first.matches('.theme-invert, .theme-foot')) ? first : null;
+  const firstHero = first && ((first.matches('.hero.cover:not(.visual-inset)') && first.querySelector('figure.visual')) || first.matches('.theme-invert, .theme-foot')) ? first : null;
   if (firstHero) {
     html.classList.add('on-dark');
     new IntersectionObserver(([e]) => html.classList.toggle('on-dark', e.isIntersecting), { rootMargin: '-60px 0px -100% 0px' }).observe(firstHero);

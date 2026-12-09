@@ -20,6 +20,9 @@ prototypes:
             errorMsgClassAttribute: 'field-error'
             descriptionClassAttribute: 'field-help'
             visuallyHiddenClassAttribute: 'visually-hidden'
+          # Page mit Fehler-Hinweis oben (Resources/Private/Form/Partials/Page)
+          partialRootPaths:
+            100: 'EXT:mk7site/Resources/Private/Form/Partials/'
       # Eigene Finisher im Editor sichtbar (nur Anzeige, Optionen bleiben wie im YAML)
         formEditor:
           propertyCollections:
