@@ -181,7 +181,8 @@ settings:
     default: 0
     category: kiosk.pages
   kiosk.pages.footerNav:
-    label: 'Ordner: Footer-Navigation (Unterseiten)'
+    label: 'Ordner: Links im Fuß (Seiten-ID)'
+    description: 'Seiten, Verweise und externe Links in diesem Ordner erscheinen im Fuß unter „Service“ – Reihenfolge wie im Seitenbaum, versteckte Seiten nicht. Unterordner darin werden zusätzliche Spalten (Ordnertitel = Überschrift).'
     type: int
     default: 0
     category: kiosk.pages
@@ -249,6 +250,13 @@ settings:
     enum:
       local: 'Lokales Double-Opt-in (Export als CSV)'
       forward: 'An Versandlösung weiterleiten (deren Double-Opt-in)'
+      rapidmail: 'rapidmail per API (Double-Opt-in über rapidmail)'
+    category: kiosk.newsletter
+  kiosk.newsletter.rapidmailList:
+    label: 'rapidmail: ID der Empfängerliste'
+    description: 'Die Bestätigungsmail ist in der Liste bei rapidmail hinterlegt. Den API-Zugang trägt der Admin in config/system/settings.php ein (EXTCONF/mk7site/rapidmail), nicht hier.'
+    type: int
+    default: 0
     category: kiosk.newsletter
   kiosk.newsletter.endpoint:
     label: 'Formular-Endpunkt der Versandlösung (POST-URL)'

@@ -10,11 +10,12 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Form\Domain\Finishers\AbstractFinisher;
 
 /**
- * options: { email: elementIdentifier, name: elementIdentifier, condition: elementIdentifier (optional Checkbox) }
+ * options: { email, name, firstName, lastName, source: elementIdentifier; condition: elementIdentifier (optional Checkbox) }
+ * Ziel (lokal, Weiterleitung oder rapidmail) steuert das Site-Setting kiosk.newsletter.mode.
  */
 final class NewsletterFinisher extends AbstractFinisher
 {
-    protected $defaultOptions = ['email' => 'email', 'name' => 'name', 'condition' => '', 'source' => 'source'];
+    protected $defaultOptions = ['email' => 'email', 'name' => 'name', 'firstName' => 'first_name', 'lastName' => 'last_name', 'condition' => '', 'source' => 'source'];
 
     protected function executeInternal()
     {
@@ -27,15 +28,15 @@ final class NewsletterFinisher extends AbstractFinisher
         if (!$site instanceof Site) {
             return null;
         }
-        $name = $values[(string)$this->parseOption('name')] ?? '';
-        if ($name === '' && isset($values['first_name'])) {
-            $name = trim(($values['first_name'] ?? '') . ' ' . ($values['last_name'] ?? ''));
-        }
+        $request = $this->finisherContext->getRequest();
         GeneralUtility::makeInstance(NewsletterService::class)->subscribe(
             $site,
             (string)($values[(string)$this->parseOption('email')] ?? ''),
-            (string)$name,
+            (string)($values[(string)$this->parseOption('name')] ?? ''),
             (string)($values[(string)$this->parseOption('source')] ?? 'formular'),
+            (string)($values[(string)$this->parseOption('firstName')] ?? ''),
+            (string)($values[(string)$this->parseOption('lastName')] ?? ''),
+            (string)($request->getAttribute('normalizedParams')?->getRemoteAddress() ?? ''),
         );
         return null;
     }

@@ -1,31 +1,34 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Fuß nach Figma: Farbschema „Fuß“ (immer dunkel) · Beschreibung · Service · Offen für Menschen und Maschinen · Förderlogo</f:comment>
+<f:comment>Fuß nach Figma: Farbschema „Fuß“ (immer dunkel) · Beschreibung · Service (Ordner kiosk.pages.footerNav) · Förderlogo</f:comment>
 <footer>
 	<div class="about">
 		<p>{settings.kiosk.brand.description -> f:format.crop(maxCharacters: 110, respectWordBoundaries: 1, append: '.')}</p>
 		<p class="by">Ein Vorhaben von {settings.kiosk.brand.organization}, Stuttgart.</p>
+		<p class="by">Eine Website von <a href="https://mk7.de" rel="noopener">mk7.de</a>.</p>
 	</div>
-	<nav aria-labelledby="foot-service">
-		<p id="foot-service">Service</p>
-		<ul role="list">
-			<f:if condition="{settings.kiosk.pages.submit}"><li><f:link.page pageUid="{settings.kiosk.pages.submit}">Use Case einreichen</f:link.page></li></f:if>
-			<f:if condition="{settings.kiosk.pages.newsletter}"><li><f:link.page pageUid="{settings.kiosk.pages.newsletter}">Newsletter</f:link.page></li></f:if>
-			<f:if condition="{settings.kiosk.pages.contact}"><li><f:link.page pageUid="{settings.kiosk.pages.contact}">Kontakt</f:link.page></li></f:if>
-			<f:for each="{footerNav}" as="item"><li><a href="{item.link}">{item.title}</a></li></f:for>
-			<f:if condition="{settings.kiosk.pages.imprint}"><li><f:link.page pageUid="{settings.kiosk.pages.imprint}">Impressum</f:link.page></li></f:if>
-			<f:if condition="{settings.kiosk.pages.privacy}"><li><f:link.page pageUid="{settings.kiosk.pages.privacy}">Datenschutz</f:link.page></li></f:if>
-		</ul>
-	</nav>
-	<nav aria-labelledby="foot-open" class="machine">
-		<p id="foot-open">Offen für Menschen und Maschinen</p>
-		<ul role="list">
-			<li><a href="/llms-full.txt">Alle Use Cases als Markdown</a></li>
-			<li><a href="/llms.txt">llms.txt</a></li>
-			<li><a href="/api/cases.json">cases.json</a></li>
-			<li><a href="/termine.ics">Kalender abonnieren</a></li>
-			<f:if condition="{settings.kiosk.contact.sourceUrl}"><li><a href="{settings.kiosk.contact.sourceUrl}" rel="noopener">Quellcode · GPL-2.0-or-later</a></li></f:if>
-		</ul>
-	</nav>
+	<f:comment>Links aus dem Ordner kiosk.pages.footerNav: Seiten/Verweise darin = „Service“, Unterordner = weitere Spalten</f:comment>
+	<f:if condition="{footerNav}">
+		<f:render section="Column" arguments="{id: 'service', title: 'Service', links: footerNav}" />
+	</f:if>
+	<f:for each="{footerGroups}" as="group">
+		<f:if condition="{group.data.doktype} == 254 && {group.children}">
+			<f:render section="Column" arguments="{id: group.data.uid, title: group.title, links: group.children}" />
+		</f:if>
+	</f:for>
 	<f:render partial="Funding" />
 </footer>
+
+<f:section name="Column">
+	<nav aria-labelledby="foot-{id}">
+		<p id="foot-{id}">{title}</p>
+		<ul role="list">
+			<f:for each="{links}" as="item">
+				<li><f:if condition="{item.target}">
+					<f:then><a href="{item.link}" target="{item.target}" rel="noopener">{item.title}</a></f:then>
+					<f:else><a href="{item.link}">{item.title}</a></f:else>
+				</f:if></li>
+			</f:for>
+		</ul>
+	</nav>
+</f:section>
 </html>

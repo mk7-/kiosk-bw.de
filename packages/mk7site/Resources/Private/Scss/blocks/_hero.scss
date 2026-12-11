@@ -30,6 +30,15 @@ main > section.hero {
     &:is(.pos-top-right, .pos-center-right, .pos-bottom-right):not([style*='--cs']) > :is(hgroup, .text, .actions) { grid-column: col #{line(0.34)} / content-end; justify-self: end; text-align: right; }
     &:is(.pos-top-center, .pos-center-center, .pos-bottom-center) .actions { justify-content: center; }
     &:is(.pos-top-right, .pos-center-right, .pos-bottom-right) .actions { justify-content: flex-end; }
+    // Headline läuft über die ganze Breite des Elements (Text und Buttons bleiben bei 3/4)
+    &[class*='pos-']:not([style*='--cs']) > hgroup { grid-column: content; }
+    &.w-wide[class*='pos-']:not([style*='--cs']) > hgroup { grid-column: wide; }
+    // Wählbare Breite des Introtexts (tw-*): Anteil an der Breite des Elements
+    &[class*='pos-'][class*=' tw-']:not([style*='--cs']) > .text { grid-column: content; }
+    &.w-wide[class*='pos-'][class*=' tw-']:not([style*='--cs']) > .text { grid-column: wide; }
+    @each $w, $p in (25: 25%, 33: 33.333%, 50: 50%, 66: 66.667%, 75: 75%, 100: 100%) {
+      &.tw-#{$w} .text { width: $p; max-width: $p; }
+    }
   }
 
   // Hintergrund-SVG (inline, färbt sich mit)
@@ -88,16 +97,19 @@ main > section.hero {
   // Text und helle Kopie teilen sich dieselben Zeilen, damit die Kopie genau darüber liegt.
   &.raster {
     > .copy { grid-row: 3 / span 2; display: grid; gap: clamp(1rem, 2.5vh, 1.75rem); align-content: start; }
-    > .copy .text { max-width: 46ch; }
+    @include down(m) { > .copy .text { max-width: 46ch; } }
     > figure.raster { grid-row: 2; }
   }
   @include up(m) {
     &.raster {
       align-items: center;
-      > .copy { grid-row: 2 / span 3; grid-column: content-start / span #{cols(0.5)}; }
+      // .copy läuft über die ganze Breite (liegt über der Grafik, lässt Klicks durch); die Inhalte darin
+      // nehmen standardmäßig 50 % ein, sonst die Breite aus „Breite der Überschrift“ / „Breite des Textes“
+      > .copy { grid-row: 2 / span 3; grid-column: content; pointer-events: none; > * { pointer-events: auto; } }
+      > .copy.light > * { pointer-events: none; }
       > figure.raster { grid-row: 1 / -1; grid-column: col #{line(0.5)} / content-end; }
       &:is(.pos-top-right, .pos-center-right, .pos-bottom-right) {
-        > .copy { grid-column: col #{line(0.5)} / content-end; }
+        > .copy > * { justify-self: end; }
         > figure.raster { grid-column: content-start / span #{cols(0.5)}; }
       }
     }
@@ -112,3 +124,8 @@ main > section.hero {
   }
 }
 @keyframes nudge { 50% { transform: translateY(0.3rem); } }
+
+// Standardbreite der Inhalte im Punktraster-Hero (ohne Gewicht, damit hw-*/tw-* gewinnen)
+@include up(m) {
+  :where(main > section.hero.raster > .copy) > :where(hgroup, .text, .actions) { width: 50%; }
+}

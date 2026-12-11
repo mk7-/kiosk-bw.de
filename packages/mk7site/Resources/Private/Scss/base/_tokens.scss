@@ -31,7 +31,7 @@
   --maxw: 77.25rem;          // 1236 px Inhaltsbreite bei 1440
   --gap: clamp(0.75rem, 0.5079rem + 1.033vw, 1.4375rem);   // 12 → 23 px
   --gutter: clamp(1rem, 0.1197rem + 3.756vw, 3.5rem);      // Rand 40 → 102 px (inkl. Abstand)
-  --header-h: 4.25rem;
+  --header-h: clamp(4.25rem, 3.54rem + 3vw, 6.25rem); // Figma: Handy 68 px, Desktop 100 px
 
   --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -50,14 +50,19 @@
   --step-5: clamp(3.0625rem, 1.797rem + 5.399vw, 6.6562rem);      // 49 → 106,5
   --card-fs: clamp(0.9375rem, 0.9rem + 0.25vw, 1.05rem);          // Cards, Steps, Facts · 15 → 16,8
 
-  // Abschnittsabstände: in der Redaktion nur M (Seitenfarbe) und L (eigene Fläche)
+  // Abstände im Block
   --space-0: 0px;
   --space-xs: clamp(0.75rem, 2vh, 1.5rem);
   --space-s: clamp(1.5rem, 1.324rem + 0.7512vw, 2rem);            // Element · 24 → 32
-  --space-m: clamp(3.5rem, 2.752rem + 3.192vw, 5.625rem);         // M · 56 → 90
-  --space-l: clamp(5rem, 3.592rem + 6.009vw, 9rem);               // L · 80 → 144
-  --space-xl: clamp(6rem, 24vh, 16rem);
   --space-el: var(--space-s);
+
+  // Abschnittsabstände oben/unten (Redaktion: S M L XL) · Desktop 40/80/120/160, Handy 60 %
+  --pad-0: 0px;
+  --pad-s: clamp(1.5rem, 1.1479rem + 1.5023vw, 2.5rem);           // S · 24 → 40
+  --pad-m: clamp(3rem, 2.2958rem + 3.0047vw, 5rem);               // M · 48 → 80
+  --pad-l: clamp(4.5rem, 3.4437rem + 4.507vw, 7.5rem);            // L · 72 → 120
+  --pad-xl: clamp(6rem, 4.5916rem + 6.0094vw, 10rem);             // XL · 96 → 160
+  --space-m: var(--pad-m);
 
   --radius: 0;
   --radius-pill: 99px;

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4b41e4c0eafbd75317bc017ff54bb596",
+    "content-hash": "d9d1d01db780ec4f38906bf09803abd4",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1354,6 +1354,64 @@
             "time": "2026-08-24T11:02:13+00:00"
         },
         {
+            "name": "hn/typo3-mcp-server",
+            "version": "v0.6.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/hauptsacheNet/typo3-mcp-server.git",
+                "reference": "0a29d61cae041fb6abd981281c5a86eb0221a836"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/hauptsacheNet/typo3-mcp-server/zipball/0a29d61cae041fb6abd981281c5a86eb0221a836",
+                "reference": "0a29d61cae041fb6abd981281c5a86eb0221a836",
+                "shasum": ""
+            },
+            "require": {
+                "logiscape/mcp-sdk-php": "^2.0",
+                "php": ">=8.2",
+                "typo3/cms-backend": "^13.4 || ^14.3",
+                "typo3/cms-core": "^13.4 || ^14.3",
+                "typo3/cms-workspaces": "^13.4 || ^14.3"
+            },
+            "require-dev": {
+                "b13/container": "^4.0",
+                "brianium/paratest": "^7.4",
+                "georgringer/news": "^14.0",
+                "typo3/cms-install": "^13.4 || ^14.3",
+                "typo3/testing-framework": "^8.2 || ^9.2"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "mcp_server"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Hn\\McpServer\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Marco Pfeiffer",
+                    "email": "marco@hauptsache.net"
+                }
+            ],
+            "description": "TYPO3 extension that provides a Model Context Protocol (MCP) server for interacting with TYPO3 pages and records",
+            "homepage": "https://github.com/hauptsacheNet/typo3-mcp-server",
+            "support": {
+                "issues": "https://github.com/hauptsacheNet/typo3-mcp-server/issues",
+                "source": "https://github.com/hauptsacheNet/typo3-mcp-server/tree/v0.6.3"
+            },
+            "time": "2026-10-19T20:34:22+00:00",
+            "published-time": "2026-10-20T10:41:51+00:00"
+        },
+        {
             "name": "league/html-to-markdown",
             "version": "5.1.4",
             "source": {
@@ -1441,6 +1499,52 @@
                 }
             ],
             "time": "2026-10-10T16:25:01+00:00"
+        },
+        {
+            "name": "logiscape/mcp-sdk-php",
+            "version": "v2.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/logiscape/mcp-sdk-php.git",
+                "reference": "d3bebb75596964521964170f293a0e68a845c32b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/logiscape/mcp-sdk-php/zipball/d3bebb75596964521964170f293a0e68a845c32b",
+                "reference": "d3bebb75596964521964170f293a0e68a845c32b",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
+                "php": ">=8.1",
+                "psr/log": "^2.0 ||^3.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^10.0"
+            },
+            "suggest": {
+                "ext-pcntl": "For better process handling in CLI environments",
+                "monolog/monolog": "^3.0 - For debugging and logging capabilities"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Mcp\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Model Context Protocol SDK for PHP",
+            "support": {
+                "issues": "https://github.com/logiscape/mcp-sdk-php/issues",
+                "source": "https://github.com/logiscape/mcp-sdk-php/tree/v2.0.4"
+            },
+            "time": "2026-12-08T20:36:37+00:00",
+            "published-time": "2026-12-08T20:40:27+00:00"
         },
         {
             "name": "lolli42/finediff",
@@ -1575,6 +1679,97 @@
             "time": "2026-08-18T06:18:41+00:00"
         },
         {
+            "name": "mk7/aitools",
+            "version": "dev-refactor/own-architecture",
+            "dist": {
+                "type": "path",
+                "url": "packages/mk7_aitools",
+                "reference": "e7164b749cff1552abd41eac03daa29d30287ba1"
+            },
+            "require": {
+                "php": "^8.2",
+                "typo3/cms-backend": "^14.0",
+                "typo3/cms-core": "^14.0",
+                "typo3/cms-extbase": "^14.0",
+                "typo3/cms-fluid": "^14.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.5"
+            },
+            "suggest": {
+                "typo3/cms-redirects": "Creates redirects when the AI optimization module changes a page slug",
+                "typo3/cms-seo": "Provides the fields seo_title and description optimized by the AI optimization module"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "aitools"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "MK7\\Aitools\\": "Classes/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "MK7\\Aitools\\Tests\\": "Tests/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Mario Kober",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Machine translation (DeepL, Google, Claude, OpenAI, Gemini, Cohere) in the TYPO3 localization wizard, bulk translation of whole sites and AI-based SEO optimization of pages.",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
+            "name": "mk7/mk7review",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/mk7review",
+                "reference": "27b0c9325a893ae86fabce3f6dcb4f8b3212beb7"
+            },
+            "require": {
+                "typo3/cms-backend": "^14.0",
+                "typo3/cms-core": "^14.0",
+                "typo3/cms-frontend": "^14.0",
+                "typo3/cms-workspaces": "^14.0"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "mk7review"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Mk7\\Mk7review\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "MK7",
+                    "role": "Developer"
+                }
+            ],
+            "description": "MK7 Review: Freigabe von MCP-Vorschlägen (Workspace) im Frontend und Backend",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
             "name": "mk7/mk7site",
             "version": "dev-main",
             "dist": {
@@ -1611,6 +1806,84 @@
                 }
             ],
             "description": "MK7 Sitepackage für KI-OSK BW (kiosk-bw.de) — TYPO3 v14",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
+            "name": "mk7/toolbox",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/mk7_toolbox",
+                "reference": "f8c4c658fd37ac8f9181230b3153f1c20156aa08"
+            },
+            "require": {
+                "ext-zlib": "*",
+                "php": ">=8.2",
+                "typo3/cms-backend": "^14.3",
+                "typo3/cms-core": "^14.3",
+                "typo3/cms-frontend": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "mk7_toolbox"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "MK7\\Toolbox\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "MK7 Toolbox for TYPO3: SQL and project backups, cookie consent and tracking, large media optimization and backend feedback.",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
+            "name": "mk7/typo3-fleet-ship",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/mk7_fleet_ship",
+                "reference": "cd7ddf4ad59ef8174b2e3c98879c10ca427905ba"
+            },
+            "require": {
+                "ext-sodium": "*",
+                "php": ">=8.2",
+                "typo3/cms-backend": "^14.3",
+                "typo3/cms-core": "^14.3"
+            },
+            "suggest": {
+                "mk7/toolbox": "Provides SQL backups for the backup report and remote backups",
+                "typo3/cms-reports": "Adds the TYPO3 status reports to the security report",
+                "typo3/cms-scheduler": "Runs remote jobs via the task \"Execute console commands\" (fleet:jobs)"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "mk7_fleet_ship"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "MK7\\FleetShip\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Mario Kober",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Fleet Ship for TYPO3: reports versions, security, storage, logins, extensions and backups to Fleet Command and runs remote backups on request.",
             "transport-options": {
                 "relative": true
             }
@@ -2945,6 +3218,62 @@
                 }
             ],
             "time": "2026-09-12T19:02:49+00:00"
+        },
+        {
+            "name": "svenjuergens/t3-mcp-addons",
+            "version": "v0.4.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/SvenJuergens/t3-mcp-addons.git",
+                "reference": "e087fa9d4624e4ccff638cb691824dc6fce31463"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/SvenJuergens/t3-mcp-addons/zipball/e087fa9d4624e4ccff638cb691824dc6fce31463",
+                "reference": "e087fa9d4624e4ccff638cb691824dc6fce31463",
+                "shasum": ""
+            },
+            "require": {
+                "hn/typo3-mcp-server": ">=0.6.0 <1.0",
+                "php": ">=8.2",
+                "typo3/cms-backend": "^13.4 || ^14.3",
+                "typo3/cms-core": "^13.4 || ^14.3",
+                "typo3/cms-workspaces": "^13.4 || ^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "t3_mcp_addons"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SvenJuergens\\T3McpAddons\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Sven Juergens",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Additional tools for the TYPO3 MCP server (hn/typo3-mcp-server): workspace preview links and workspace publishing, plus a command for repeated scheduled publishing.",
+            "keywords": [
+                "ai",
+                "mcp",
+                "typo3",
+                "workspaces"
+            ],
+            "support": {
+                "issues": "https://github.com/SvenJuergens/t3-mcp-addons/issues",
+                "source": "https://github.com/SvenJuergens/t3-mcp-addons/tree/v0.4.1"
+            },
+            "time": "2026-11-10T12:06:18+00:00",
+            "published-time": "2026-11-10T12:06:27+00:00"
         },
         {
             "name": "symfony/cache",
@@ -8662,6 +8991,74 @@
             "time": "2026-10-13T09:21:04+00:00"
         },
         {
+            "name": "typo3/cms-workspaces",
+            "version": "v14.3.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/workspaces.git",
+                "reference": "bae6050cf99563c97f9d177619deac17f2b87725"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/workspaces/zipball/bae6050cf99563c97f9d177619deac17f2b87725",
+                "reference": "bae6050cf99563c97f9d177619deac17f2b87725",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "14.3.9"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "replace": {
+                "typo3/cms-version": "self.version"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "workspaces"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Workspaces\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS Workspaces - Workflows with custom stages and versioning for a better editing and publishing experience.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/c/typo3/cms-workspaces/main/en-us/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-10-13T09:21:04+00:00",
+            "published-time": "2026-10-13T09:28:21+00:00"
+        },
+        {
             "name": "typo3/html-sanitizer",
             "version": "v2.3.2",
             "source": {
@@ -9053,7 +9450,11 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "mk7/mk7site": 20
+        "mk7/aitools": 20,
+        "mk7/mk7review": 20,
+        "mk7/mk7site": 20,
+        "mk7/toolbox": 20,
+        "mk7/typo3-fleet-ship": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

@@ -1,0 +1,39 @@
+<f:layout name="Module" />
+
+<f:section name="Content">
+
+    <f:asset.module identifier="@typo3/backend/settings/editor.js"/>
+    <f:for each="{categories}" as="category">
+        <f:for each="{category.settings}" as="setting">
+            <f:asset.module identifier="{setting.typeImplementation}"/>
+        </f:for>
+        <f:for each="{category.categories}" as="sub">
+            <f:for each="{sub.settings}" as="setting">
+                <f:asset.module identifier="{setting.typeImplementation}"/>
+            </f:for>
+        </f:for>
+    </f:for>
+
+    <h1>Website-Einstellungen</h1>
+    <p class="text-body-secondary">
+        Texte, Kontaktdaten und Schalter für {siteTitle}. Änderungen gelten nach dem Speichern sofort auf der Website.
+    </p>
+
+    <f:if condition="{categories -> f:count()} == 0">
+        <f:then>
+            <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::INFO')}" title="Keine Einstellungen">
+                Für diese Website gibt es keine Einstellungen, die hier gepflegt werden können.
+            </f:be.infobox>
+        </f:then>
+        <f:else>
+            <typo3-backend-settings-editor
+                form-name="sitesettings_form"
+                action-url="{actionUrl}"
+                categories="{categories -> f:format.json()}"
+                custom-form-data="{f:format.json(value: {formToken: formToken, returnUrl: returnUrl})}"
+                mode="basic"
+            ></typo3-backend-settings-editor>
+        </f:else>
+    </f:if>
+
+</f:section>

@@ -10,6 +10,10 @@ kiosk:
     privacy: 192
     submissionStorage: 194
     newsletterStorage: 194
+    footerNav: 197
+  newsletter:
+    mode: rapidmail
+    rapidmailList: 1834
   design:
     sticker: 291
     displayFont: true

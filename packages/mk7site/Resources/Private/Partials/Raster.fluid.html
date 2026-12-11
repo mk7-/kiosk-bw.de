@@ -2,15 +2,16 @@
 <f:comment>
   Punktraster (KIOS-11) für Raster-Scrolly und Hero „Raster“: violette Fläche (nur Abgang „grow“) und die Grafik.
   modules/raster.js liest Weg und Abgang; intro="load" spielt das Aufgehen einmal nach dem Laden ab (Hero oben auf der Seite).
-  Argumente: data, intro (optional)
+  Argumente: data, intro (optional), file (optional, Standard: data.assets.0)
 </f:comment>
 <f:variable name="exit" value="{data.exit -> mk7:or(alternative: 'grow')}" />
 <f:if condition="{exit} == 'grow'">
 	<div class="field" aria-hidden="true"><i style="--g:.26"></i><i style="--g:.4"></i><i style="--g:.55"></i><i class="full"></i></div>
 </f:if>
-<f:if condition="{data.assets.0}">
+<f:variable name="file" value="{f:if(condition: file, then: file, else: data.assets.0)}" />
+<f:if condition="{file}">
 	<figure class="raster" data-scroll data-scroll-event-progress="kiosk:raster" data-exit="{exit}"{f:if(condition: intro, then: ' data-intro="{intro}"')}>
-		<mk7:raster file="{data.assets.0}" cols="{data.raster_cols}" label="{data.assets.0.alternative}" />
+		<mk7:raster file="{file}" cols="{data.raster_cols}" label="{file.alternative}" />
 	</figure>
 </f:if>
 </html>

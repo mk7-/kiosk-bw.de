@@ -23,8 +23,17 @@ prototypes:
           # Page mit Fehler-Hinweis oben (Resources/Private/Form/Partials/Page)
           partialRootPaths:
             100: 'EXT:mk7site/Resources/Private/Form/Partials/'
-      # Eigene Finisher im Editor sichtbar (nur Anzeige, Optionen bleiben wie im YAML)
+      # Eigene Finisher im Editor: in der Auswahl „Finisher hinzufügen“ und mit bearbeitbaren Optionen
         formEditor:
+          editors:
+            900:
+              selectOptions:
+                910:
+                  value: StoreRecord
+                  label: 'Als Datensatz speichern'
+                920:
+                  value: Newsletter
+                  label: 'Newsletter-Anmeldung (rapidmail)'
           propertyCollections:
             finishers:
               900:
@@ -43,7 +52,36 @@ prototypes:
                   100:
                     identifier: header
                     templateName: Inspector-CollectionElementHeaderEditor
-                    label: 'Newsletter-Anmeldung (Double-Opt-in)'
+                    label: 'Newsletter-Anmeldung (rapidmail)'
+                  200:
+                    identifier: email
+                    templateName: Inspector-TextEditor
+                    label: 'Feld E-Mail'
+                    propertyPath: options.email
+                    fieldExplanationText: 'Identifier der Felder aus diesem Formular. Ziel (rapidmail, lokal, Weiterleitung) und rapidmail-Liste stehen in den Site-Einstellungen unter „Newsletter“.'
+                    propertyValidators:
+                      10: NotEmpty
+                  300:
+                    identifier: firstName
+                    templateName: Inspector-TextEditor
+                    label: 'Feld Vorname'
+                    propertyPath: options.firstName
+                  400:
+                    identifier: lastName
+                    templateName: Inspector-TextEditor
+                    label: 'Feld Nachname'
+                    propertyPath: options.lastName
+                  500:
+                    identifier: source
+                    templateName: Inspector-TextEditor
+                    label: 'Feld Herkunft (optional)'
+                    propertyPath: options.source
+                  600:
+                    identifier: condition
+                    templateName: Inspector-TextEditor
+                    label: 'Nur wenn diese Checkbox angehakt ist (optional)'
+                    propertyPath: options.condition
+                    fieldExplanationText: 'Für Formulare mit „Newsletter abonnieren“-Haken, z. B. Termin-Anmeldung. Leer = immer anmelden.'
                   9999:
                     identifier: removeButton
                     templateName: Inspector-RemoveElementEditor
@@ -74,7 +112,14 @@ prototypes:
         implementationClassName: Mk7\Mk7site\Finisher\NewsletterFinisher
         formEditor:
           iconIdentifier: form-finisher
-          label: 'Newsletter-Anmeldung'
+          label: 'Newsletter-Anmeldung (rapidmail)'
+          predefinedDefaults:
+            options:
+              email: email
+              firstName: first_name
+              lastName: last_name
+              source: source
+              condition: ''
       # Mail-Gestaltung KI-OSK BW (Templates/Email/Default + Layouts/Email/Kiosk)
       EmailToReceiver:
         options:

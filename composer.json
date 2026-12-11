@@ -9,9 +9,15 @@
     "require": {
         "php": "^8.5",
         "friendsoftypo3/content-blocks": "^2.4",
+        "hn/typo3-mcp-server": "^0.6",
         "league/html-to-markdown": "^5.1",
+        "mk7/aitools": "@dev",
+        "mk7/mk7review": "@dev",
         "mk7/mk7site": "@dev",
+        "mk7/toolbox": "@dev",
+        "mk7/typo3-fleet-ship": "@dev",
         "netresearch/nr-passkeys-be": "^1.0",
+        "svenjuergens/t3-mcp-addons": "^0.4",
         "typo3/cms-backend": "^14",
         "typo3/cms-belog": "^14",
         "typo3/cms-beuser": "^14",
@@ -33,6 +39,7 @@
         "typo3/cms-setup": "^14",
         "typo3/cms-tstemplate": "^14",
         "typo3/cms-viewpage": "^14",
+        "typo3/cms-workspaces": "^14.3",
         "typo3/minimal": "^14"
     },
     "config": {

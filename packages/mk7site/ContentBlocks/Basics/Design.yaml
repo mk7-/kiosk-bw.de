@@ -102,8 +102,10 @@ fields:
         default: m
         items: &spaceItems
           - { label: 'Keiner', value: '0' }
-          - { label: 'M · Standard (Abschnitt auf Seitenfarbe)', value: m }
-          - { label: 'L · Bühne (Abschnitt mit eigener Fläche)', value: l }
+          - { label: 'S · 40', value: s }
+          - { label: 'M · 80 (Standard)', value: m }
+          - { label: 'L · 120', value: l }
+          - { label: 'XL · 160', value: xl }
       - identifier: mk7_pb
         prefixField: false
         type: SelectText

@@ -7,9 +7,9 @@ main > section {
   row-gap: clamp(1.25rem, 3vh, 2.25rem);
 }
 
-@each $size in (0, xs, s, m, l, xl) {
-  .pt-#{$size} { padding-top: var(--space-#{$size}); }
-  .pb-#{$size} { padding-bottom: var(--space-#{$size}); }
+@each $size in (0, s, m, l, xl) {
+  .pt-#{$size} { padding-top: var(--pad-#{$size}); }
+  .pb-#{$size} { padding-bottom: var(--pad-#{$size}); }
 }
 // Der erste Block schiebt sich unter den fixen Header
 main > section:first-child { padding-top: calc(var(--header-h) + var(--space-m)); }

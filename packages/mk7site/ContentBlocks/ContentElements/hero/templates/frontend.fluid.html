@@ -1,20 +1,25 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Section" />
 <f:section name="Main">
-	<f:if condition="{data.svg.0}">
-		<mk7:svg file="{data.svg.0}" class="backdrop" />
-	</f:if>
 	<f:if condition="{data.hero_mode} == 'raster'">
 		<f:then>
-			<f:comment>Raster: Grafik geht nach dem Laden auf, beim Wegscrollen wie im Raster-Scrolly; Text in div.copy (helle Kopie vom Skript)</f:comment>
-			<f:render partial="Raster" arguments="{data: data, intro: 'load'}" />
+			<f:comment>
+				Raster: Grafik geht nach dem Laden auf, beim Wegscrollen wie im Raster-Scrolly; Text in div.copy (helle Kopie vom Skript).
+				Quelle ist „Bild oder Video“; ist das leer, wird eine SVG aus „Hintergrund-SVG“ zum Raster (kein zusätzlicher Hintergrund).
+			</f:comment>
+			<f:variable name="rasterFile" value="{f:if(condition: data.assets.0, then: data.assets.0, else: data.svg.0)}" />
+			<f:if condition="{data.assets.0} && {data.svg.0}"><mk7:svg file="{data.svg.0}" class="backdrop" /></f:if>
+			<f:render partial="Raster" arguments="{data: data, intro: 'load', file: rasterFile}" />
 			<div class="copy">
 				<f:render partial="Head" arguments="{data: data}" />
 				<f:if condition="{data.bodytext}"><div class="text lead"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
 				<f:render partial="Links" arguments="{data: data}" />
 			</div>
 		</f:then>
-		<f:else><f:render section="Standard" arguments="{_all}" /></f:else>
+		<f:else>
+			<f:if condition="{data.svg.0}"><mk7:svg file="{data.svg.0}" class="backdrop" /></f:if>
+			<f:render section="Standard" arguments="{_all}" />
+		</f:else>
 	</f:if>
 	<f:if condition="{data.scroll_hint}">
 		<a class="scroll-hint" href="#c{data.uid}-end" aria-label="Weiter nach unten scrollen"><span aria-hidden="true">↓</span></a>

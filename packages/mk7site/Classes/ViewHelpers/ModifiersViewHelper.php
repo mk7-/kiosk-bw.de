@@ -24,6 +24,8 @@ final class ModifiersViewHelper extends AbstractViewHelper
         'variant' => '',
         'text_cols' => 'textcols-',
         'card_cols' => 'cols-',
+        'mk7_head_width' => 'hw-',
+        'text_width' => 'tw-',
         'slider_mode' => 'mode-',
         'gallery' => 'gallery-',
         'view' => 'view-',

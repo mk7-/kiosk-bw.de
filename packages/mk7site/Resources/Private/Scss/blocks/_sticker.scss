@@ -32,6 +32,7 @@
 	small {
 		@include label;
 		font-size: var(--step--1);
+		letter-spacing: 0.06em;
 	}
 	b {
 		font-weight: 550;
@@ -47,7 +48,7 @@
 		min-height: 5.25rem;
 		padding: 0.8rem 1.6rem;
 		b {
-			font-size: var(--step-1);
+			font-size: calc(var(--step-1) * 0.92);
 			letter-spacing: -0.01em;
 		}
 	}
@@ -88,10 +89,14 @@
 		}
 	}
 	&.pos-top {
-		top: calc(var(--header-h) + 1rem);
+		top: calc(var(--header-h) + 3.5rem);
 	}
 	&.pos-bottom {
 		bottom: 1.25rem;
+		@include up(m) {
+			bottom: 5.5rem;
+			right: 5.5rem;
+		}
 	}
 	&.pos-right {
 		right: 0;
@@ -120,6 +125,17 @@
 	// Abstand bis 1rem vor den Fensterrand = so weit darf er höchstens wandern
 	html.is-scrolled &.scroll-move:is(.pos-top, .pos-bottom):not(:has(:focus-visible)) {
 		translate: max(0px, calc((100vw - var(--maxw)) / 2 - 1rem)) 0;
+	}
+	// unten steht er fest 5.5rem vom Rand (ab Tablet): wandert bis 1rem vor den Rand
+	@include up(m) {
+		html.is-scrolled &.scroll-move.pos-bottom:not(:has(:focus-visible)) {
+			translate: 4.5rem 0;
+		}
+	}
+	// Rechts im Anschnitt: fährt beim Scrollen 150px weiter in den Rand, beim Überfahren wieder heraus
+	// (er kommt dem Mauszeiger entgegen, also kein Flackern)
+	html.is-scrolled &.scroll-move.pos-right:not(:hover, :has(:focus-visible)) {
+		translate: 150px 0;
 	}
 	// Ausblenden: nach 50vh Scrollweg; Tastatur-Fokus holt ihn zurück
 	html.is-scrolled-half &.scroll-fade:is(.pos-top, .pos-bottom):not(:has(:focus-visible)) {

@@ -17,15 +17,14 @@ body > header {
   html.is-hidden & { transform: translateY(-100%); }
   html.on-dark:not(.is-scrolled) & { color: #fff; .tools .kbd { color: #fff; } }
 
-  .brand { display: flex; align-items: baseline; gap: 0.6rem; text-decoration: none; flex: 1 1 0; }
-  .wordmark { display: inline-flex; align-items: baseline; gap: 0.6rem; font-size: 1.3rem; letter-spacing: -0.03em; b { font-weight: 650; } i { @include label; font-size: var(--step--2); font-style: normal; } }
-  .logo { height: 1.9rem; width: auto; }
-  .claim { @include label; font-size: var(--step--2); color: inherit; @include down(m) { display: none; } }
+  // Figma „Kopf“: Wortmarke 211 × 40 (Koralle), Navigation Mono-Versalien, Werkzeuge 24 px mit 24 px Abstand
+  .brand { display: flex; align-items: center; text-decoration: none; flex: 1 1 0; }
+  .logo { display: block; height: clamp(1.75rem, 1.5rem + 1.12vw, 2.5rem); width: auto; color: var(--accent-2); fill: currentColor; }
 
   nav {
-    > ul { display: flex; gap: clamp(0.75rem, 2vw, 2rem); }
+    > ul { display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
     li { position: relative; }
-    a { text-decoration: none; font-weight: 500; font-size: var(--step--1); padding: 0.5rem 0; display: inline-block; }
+    a { text-decoration: none; font: 500 var(--step--1) / 1.55 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 0.5rem 0; display: inline-block; }
     a[aria-current='page'], li.active > a { text-decoration: underline; text-underline-offset: 0.35em; }
     li ul {
       position: absolute; top: 100%; left: -1rem; min-width: 15rem;
@@ -38,8 +37,11 @@ body > header {
     li:is(:hover, :focus-within) > ul { opacity: 1; visibility: visible; translate: 0 0; }
     li li { padding: 0 1rem; }
   }
-  .tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.15rem; flex: 1 1 0; color: var(--accent-2); }
-  .tools .icon:hover { background: color-mix(in srgb, var(--accent-2) 12%, transparent); }
+  // Knopf 2.5rem (Trefferfläche), Icon 24 px — negativer Rand, damit die Icons 24 px Abstand haben und rechts bündig sind
+  .tools { display: flex; align-items: center; justify-content: flex-end; gap: calc(1.5rem - (2.5rem - 24px)); flex: 1 1 0; margin-right: calc((24px - 2.5rem) / 2); }
+  .tools .icon svg { width: 24px; height: 24px; }
+  .tools .icon svg.solid { fill: currentColor; stroke: none; }
+  .tools .icon:hover { background: var(--surface); }
   .tools .kbd {
     font: 500 var(--step--2) / 1 var(--font-mono); color: var(--fg);
     border: 1.5px solid var(--accent-2); border-radius: var(--radius-pill); padding: 0.35em 0.6em; margin-inline: 0.25rem;
@@ -57,7 +59,7 @@ body > header {
       clip-path: inset(0 0 100% 0);
       transition: clip-path 0.55s var(--ease);
       > ul { flex-direction: column; gap: 0.25rem; }
-      a { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.03em; padding: 0.2rem 0; }
+      a { font: 650 var(--step-3) / 1.2 var(--font-sans); letter-spacing: -0.03em; text-transform: none; padding: 0.2rem 0; }
       li ul { position: static; opacity: 1; visibility: visible; translate: none; border: 0; box-shadow: none; padding: 0 0 0.75rem 0.15rem; background: none; li { padding: 0; } a { font-size: var(--step-1); font-weight: 450; } }
     }
     html.menu-open & nav { clip-path: inset(0); }

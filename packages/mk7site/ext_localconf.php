@@ -50,4 +50,15 @@ defined('TYPO3') or die();
 
     // Backend-Feinschliff
     $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['mk7site'] = 'EXT:mk7site/Resources/Public/Css/backend.css';
+
+    // Newsletter (rapidmail): jede Anmeldung samt API-Antwort in eine eigene Logdatei
+    // (var/log/typo3_newsletter_*.log), Fehler zusätzlich ins Backend-Modul „Protokoll“
+    $GLOBALS['TYPO3_CONF_VARS']['LOG']['Mk7']['Mk7site']['Service']['NewsletterService']['writerConfiguration'] = [
+        \Psr\Log\LogLevel::INFO => [
+            \TYPO3\CMS\Core\Log\Writer\FileWriter::class => ['logFileInfix' => 'newsletter'],
+        ],
+        \Psr\Log\LogLevel::ERROR => [
+            \TYPO3\CMS\Core\Log\Writer\DatabaseWriter::class => [],
+        ],
+    ];
 })();

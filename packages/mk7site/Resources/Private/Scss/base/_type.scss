@@ -78,3 +78,10 @@ kbd {
   margin: 0 0.25em 0.35em 0;
   &.fill, &.badge-like { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 }
+
+// Wählbare Breite der Überschrift (Basic „mk7/head“ → section.hw-*), Anteil am Platz des Kopfes, ab Tablet
+@include up(m) {
+  @each $w, $p in (25: 25%, 33: 33.333%, 50: 50%, 66: 66.667%, 75: 75%, 100: 100%) {
+    main > section.hw-#{$w} hgroup.head { width: $p; max-width: $p; }
+  }
+}

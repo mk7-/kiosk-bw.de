@@ -13,6 +13,19 @@ fields:
     useExistingField: true
     label: 'Text'
     enableRichtext: true
+  - identifier: text_width
+    type: SelectText
+    label: 'Breite des Textes'
+    description: 'Anteil an der Breite des Elements, ab Tablet; mobil immer volle Breite.'
+    default: ''
+    items:
+      - { label: 'Standard', value: '' }
+      - { label: '25 %', value: '25' }
+      - { label: '33 %', value: '33' }
+      - { label: '50 %', value: '50' }
+      - { label: '66 %', value: '66' }
+      - { label: '75 %', value: '75' }
+      - { label: '100 %', value: '100' }
   - identifier: mk7/cta
     type: Basic
   - identifier: tab_hero_media
@@ -25,7 +38,7 @@ fields:
     allowed: common-image-types,common-media-types
   - identifier: svg
     type: File
-    label: 'Hintergrund-SVG (wird inline gerendert, färbt sich mit dem Farbschema)'
+    label: 'Hintergrund-SVG (wird inline gerendert, färbt sich mit dem Farbschema) – bei „Punktraster“ ohne Bild wird sie zum Raster'
     maxitems: 1
     allowed: svg
   - identifier: palette_hero_layout

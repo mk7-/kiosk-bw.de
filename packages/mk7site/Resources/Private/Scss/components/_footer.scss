@@ -12,7 +12,7 @@ body > footer {
   @include up(m) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @include up(l) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-  .about { color: var(--muted); max-width: 32ch; .by { margin-top: 0.75em; } }
+  .about { color: var(--muted); max-width: 32ch; .by { margin-top: 0.75em; } .by + .by { margin-top: 0.2em; } .by a { color: inherit; } }
   nav p { @include label; font-size: var(--step--2); color: var(--muted); margin-bottom: 0.6rem; }
   nav li + li { margin-top: 0.35rem; }
   nav a { text-decoration: none; &:hover { text-decoration: underline; } }

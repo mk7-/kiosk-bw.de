@@ -17,6 +17,8 @@ Thumbs.db
 /var/
 
 # Lokale Konfiguration und Zugangsdaten
+/env-vars.php
+# TYPO3 schreibt settings.php selbst (Schlüssel, Pfade, Mailversand) – je Server, nicht ins Repo
 /config/system/settings.php
 .env
 .env.*
@@ -40,6 +42,12 @@ auth.json
 
 # Kommerzielle Schrift (PP Stylo, Lizenz gekauft) – nie ins öffentliche Repository
 /packages/mk7site/Resources/Public/Fonts/PPStylo*
+
+# Eigene MK7-Extensions (noch nicht öffentlich) – nur lokal bzw. auf dem Server, nie ins öffentliche Repository
+/packages/mk7_aitools/
+/packages/mk7_fleet_ship/
+/packages/mk7_toolbox/
+/packages/mk7review/
 
 # Formular-Uploads (nicht öffentlicher Speicher, KIOS-14)
 /private/

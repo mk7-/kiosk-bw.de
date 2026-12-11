@@ -74,12 +74,24 @@ page {
                 special.range = 0|-1
                 includeNotInMenu = 1
             }
+            # Fuß: Seiten und Verweise direkt im Ordner kiosk.pages.footerNav = Spalte „Service“
             40 = menu
             40 {
                 as = footerNav
                 special = directory
                 special.value = {$kiosk.pages.footerNav}
                 includeNotInMenu = 1
+                if.isTrue = {$kiosk.pages.footerNav}
+            }
+            # optionale Unterordner darin = weitere Spalten (Ordnertitel = Überschrift)
+            41 = menu
+            41 {
+                as = footerGroups
+                special = directory
+                special.value = {$kiosk.pages.footerNav}
+                levels = 2
+                includeNotInMenu = 1
+                excludeDoktypes = 6
                 if.isTrue = {$kiosk.pages.footerNav}
             }
         }
@@ -150,7 +162,7 @@ lib.parseFunc {
 }
 lib.parseFunc_RTE < lib.parseFunc
 lib.parseFunc_RTE {
-    externalBlocks = blockquote, ol, ul, table, pre, h2, h3, h4, h5, hr
+    externalBlocks = blockquote, ol, ul, table, pre
     externalBlocks {
         blockquote.stripNL = 1
         blockquote.callRecursive = 1

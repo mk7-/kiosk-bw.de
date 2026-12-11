@@ -14,8 +14,22 @@ fields:
       - identifier: header
         useExistingField: true
         label: 'Überschrift'
-        description: 'Zeilenumbrüche mit „|“ setzen, z. B. „KI um | die Ecke“.'
+        description: 'Zeilenumbrüche mit Pipe „|“ setzen.'
       - identifier: header_layout
         useExistingField: true
         label: 'Überschrift-Typ'
-        description: 'H1–H5 für die Gliederung der Seite (SEO, Screenreader), Standard H2.'
+        description: 'Standard ist H2.'
+      - identifier: mk7_head_width
+        prefixField: false
+        type: SelectText
+        label: 'Breite der Überschrift'
+        description: '> Tablet, mobil immer volle Breite.'
+        default: ''
+        items:
+          - { label: 'Standard', value: '' }
+          - { label: '25 %', value: '25' }
+          - { label: '33 %', value: '33' }
+          - { label: '50 %', value: '50' }
+          - { label: '66 %', value: '66' }
+          - { label: '75 %', value: '75' }
+          - { label: '100 %', value: '100' }

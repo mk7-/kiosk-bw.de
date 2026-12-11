@@ -1,5 +1,12 @@
 <?php
 
+// Zugangsdaten und Schlüssel aus env-vars.php im Projekt-Root (nicht im Repository, Vorlage env-vars.example.php)
+$envVars = dirname(__DIR__, 2) . '/env-vars.php';
+if (is_file($envVars)) {
+    $GLOBALS['TYPO3_CONF_VARS'] = array_replace_recursive($GLOBALS['TYPO3_CONF_VARS'], (array)require $envVars);
+}
+unset($envVars);
+
 // Lokale Entwicklung (DDEV) — auf Produktion durch eigene Werte ersetzen
 if (getenv('IS_DDEV_PROJECT') === 'true') {
     $GLOBALS['TYPO3_CONF_VARS'] = array_replace_recursive($GLOBALS['TYPO3_CONF_VARS'], [
