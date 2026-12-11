@@ -1,4 +1,4 @@
-# Kopfbereich für Content Blocks: Label („— KI um die Ecke“), Überschrift, Ebene
+# Kopfbereich für Content Blocks: Label („— KI um die Ecke“), Überschrift, Überschrift-Typ
 identifier: mk7/head
 fields:
   - identifier: palette_head
@@ -17,4 +17,5 @@ fields:
         description: 'Zeilenumbrüche mit „|“ setzen, z. B. „KI um | die Ecke“.'
       - identifier: header_layout
         useExistingField: true
-        label: 'Ebene'
+        label: 'Überschrift-Typ'
+        description: 'H1–H5 für die Gliederung der Seite (SEO, Screenreader), Standard H2.'

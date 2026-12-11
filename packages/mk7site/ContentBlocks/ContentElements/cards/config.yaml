@@ -35,7 +35,7 @@ fields:
         required: true
       - identifier: text
         type: Textarea
-        rows: 4
+        enableRichtext: true
         label: 'Text'
       - identifier: link
         type: Link

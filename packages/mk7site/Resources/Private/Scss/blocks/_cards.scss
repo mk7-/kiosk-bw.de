@@ -17,6 +17,12 @@ main > section.cards {
   h3 { font-size: var(--step-1); line-height: 1.15; }
   h3 a { text-decoration: none; }
   p { color: var(--muted); font-size: var(--step--1); }
+  > .text {
+    color: var(--muted); font-size: var(--step--1);
+    > * + * { margin-top: 0.6em; }
+    :is(ul, ol) { padding-left: 1.2em; }
+    a { position: relative; z-index: 2; } // über dem Klickbereich der Karte (.stretched)
+  }
   .meta { display: flex; flex-wrap: wrap; gap: 0.35rem; span { @include label; font-size: var(--step--1); border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); padding: 0.25em 0.7em; } }
   &:hover h3 a { text-decoration: underline; text-underline-offset: 0.2em; }
   &:hover figure.media { transform: scale(0.985); }
@@ -26,5 +32,5 @@ main > section.cards {
 
 // CB Cards: Titel und Text in einer Größe, max. 1.05rem
 main > section.cards .card {
-  :is(h3, p:not(.label)) { font-size: var(--card-fs); }
+  :is(h3, p:not(.label), .text) { font-size: var(--card-fs); }
 }

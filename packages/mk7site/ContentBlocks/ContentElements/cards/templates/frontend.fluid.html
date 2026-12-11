@@ -14,7 +14,7 @@
 						<f:else>{card.title}</f:else>
 					</f:if>
 				</h3>
-				<f:if condition="{card.text}"><p itemprop="description">{card.text -> f:format.nl2br()}</p></f:if>
+				<f:if condition="{card.text}"><div class="text" itemprop="description"><f:format.html>{card.text}</f:format.html></div></f:if>
 			</li>
 		</f:for>
 	</ul>
