@@ -1,97 +1,183 @@
-# KI-OSK BW · kiosk-bw.de
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+    <img src=".github/readme/banner-light.svg" alt="KI-osk BW – KI um die Ecke" width="100%">
+  </picture>
+</p>
 
-Use-Case-Plattform für dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft
-Baden-Württembergs. **TYPO3 14.3 LTS · PHP 8.5 · Content Blocks 2.4 · Sitepackage `mk7site`.**
+<p align="center">
+  <a href="https://kiosk-bw.de"><strong>kiosk-bw.de</strong></a> ·
+  <a href="#funktionen">Funktionen</a> ·
+  <a href="#offen-für-menschen-und-maschinen">Schnittstellen</a> ·
+  <a href="#schnellstart">Schnellstart</a> ·
+  <a href="#lizenz">Lizenz</a>
+</p>
 
-| | |
+<p align="center">
+  <img alt="TYPO3 14.3 LTS" src="https://img.shields.io/badge/TYPO3-14.3_LTS-ff8700?logo=typo3&logoColor=white">
+  <img alt="PHP 8.5" src="https://img.shields.io/badge/PHP-8.5-777bb4?logo=php&logoColor=white">
+  <img alt="Content Blocks" src="https://img.shields.io/badge/Content_Blocks-2.4-32203f">
+  <img alt="Lizenz GPL-2.0-or-later" src="https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-a0dadb">
+  <img alt="Ohne Tracking und Drittanfragen" src="https://img.shields.io/badge/Drittanfragen-keine-ff564a">
+</p>
+
+---
+
+**KI-osk BW** macht sichtbar, wie die Kultur- und Kreativwirtschaft in Baden-Württemberg schon heute mit
+künstlicher Intelligenz arbeitet. Die Plattform sammelt dokumentierte Anwendungen – vom Theater über
+Musik bis Design –, zeigt sie auf einer Landkarte und beschreibt ausgewählte Fälle so genau, dass andere
+sie auf ihre eigene Arbeit übertragen können.
+
+Dieses Repository enthält den vollständigen Code der Website: ein TYPO3-14-Projekt mit eigenem
+Sitepackage, frei unter der **GPL-2.0-or-later**.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.jpg">
+    <img src=".github/readme/home-light.jpg" alt="Startseite von kiosk-bw.de" width="100%">
+  </picture>
+</p>
+
+## Funktionen
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🗂️ Use Cases mit festem Raster</h3>
+      Jeder Fall folgt denselben acht Abschnitten – von der Ausgangslage über die Lösungsarchitektur bis
+      zu Kosten, Stolpersteinen und Datensouveränität. Filter nach Teilmarkt und Region.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🗺️ Raster-Karte Baden-Württemberg</h3>
+      Eine eigene Punktkarte aus 39 × 44 Rasterpunkten, ganz ohne Kartendienst. Die genaue Detailkarte
+      (basemap.de) lädt erst nach Einwilligung.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>💬 „Frag KI-OSK“</h3>
+      Fragen in normaler Sprache, Antworten mit Quellen aus den eigenen Inhalten – bewusst ohne
+      KI-Modell und ohne Drittanbieter, alles auf dem eigenen Server.
+    </td>
+    <td valign="top">
+      <h3>🧩 Prompt-Vorlagen zum Nachnutzen</h3>
+      Platzhalter werden zu Eingabefeldern. Den fertigen Prompt kopieren oder direkt in ChatGPT, Claude,
+      Le Chat oder Perplexity öffnen – verarbeitet wird nichts auf der Plattform.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🔊 Sprache & Vorlesen</h3>
+      Sprachsteuerung („Zeige Use Cases Musik“, „Dunkler Modus“) und Vorlesen über die Sprachsynthese
+      des eigenen Geräts. Befehlspalette mit <kbd>⌘</kbd><kbd>K</kbd> bzw. <kbd>Strg</kbd><kbd>K</kbd>.
+    </td>
+    <td valign="top">
+      <h3>🌗 Hell, dunkel, barrierearm</h3>
+      Farbschema folgt dem System oder der eigenen Wahl, reduzierte Bewegung wird respektiert, semantisches
+      HTML ohne Wrapper-Suppe, Skip-Link und vollständige Tastaturbedienung.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>📝 Einreichen in zwei Minuten</h3>
+      Use Cases, Termin-Anmeldungen und Newsletter über TYPO3-Formulare mit Prüfung im Browser. Uploads
+      landen in einem privaten Speicher außerhalb des Webroots, der Newsletter läuft per API mit
+      Double-Opt-in über rapidmail.
+    </td>
+    <td valign="top">
+      <h3>✍️ Für die Redaktion gebaut</h3>
+      23 Inhaltselemente als Content Blocks mit Backend-Vorschau, frei wählbares Raster je Element,
+      Website-Einstellungen für Texte, Kontakt und Fuß direkt im Backend, Vorschau-Schutz vor dem Start.
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/readme/use-case.jpg" alt="Use-Case-Seite"></td>
+    <td width="50%"><img src=".github/readme/prompt.jpg" alt="Prompt-Vorlage mit Platzhaltern"></td>
+  </tr>
+  <tr>
+    <td><img src=".github/readme/ueber.jpg" alt="Über den KI-osk"></td>
+    <td><img src=".github/readme/einreichen.jpg" alt="Use Case einreichen"></td>
+  </tr>
+</table>
+
+## Offen für Menschen und Maschinen
+
+Alle Inhalte sind nicht nur für Menschen lesbar, sondern auch für Suchmaschinen, Sprachmodelle und Agenten:
+
+| Pfad | Inhalt |
 |---|---|
-| Lokal | https://kiosk-bw.ddev.site · Backend `/typo3` |
-| Sitepackage | `packages/mk7site` (Composer-Pfad-Paket `mk7/mk7site`) |
+| `/{seite}.md` · `Accept: text/markdown` | jede Seite als Markdown |
+| `/llms.txt` · `/llms-full.txt` | Übersicht und Volltext für Sprachmodelle |
+| `/api/cases.json` · `/api/events.json` | strukturierte Daten inklusive Koordinaten |
+| `/api/search?q=` · `/api/ask?q=` | Volltextsuche und „Frag KI-OSK“ |
+| `/api/openapi.json` | OpenAPI-Beschreibung der Schnittstellen |
+| `/feed.xml` · `/termine.ics` | Atom-Feed und Kalender zum Abonnieren |
+
+Dazu JSON-LD (Organization, Event, HowTo, Article …), Microdata in den Inhaltsblöcken und WebMCP-Tools im
+Browser (`navigator.modelContext`).
+
+## Technik
+
+- **TYPO3 14.3 LTS** im Composer-Modus, **PHP 8.5**, MariaDB, lokal mit **DDEV**
+- Sitepackage [`mk7site`](packages/mk7site) mit Site Set, PAGEVIEW und **Content Blocks**
+- Frontend ohne Build-Kette: **SCSS** → CSS, JavaScript als native **ES-Module** über die TYPO3-Importmap
+- Strenge Struktur: `body > main > section.{block}` – jeder Block ist selbst das CSS-Grid
+- Alle Bilder als **WebP**, Schriften und Bibliotheken lokal, **keine Anfragen an Dritte**
+
+Die ausführliche technische Dokumentation steht in [`ENTWICKLUNG.md`](ENTWICKLUNG.md).
 
 ## Schnellstart
 
 ```bash
+cp env-vars.example.php env-vars.php          # Zugangsdaten eintragen (bleibt außerhalb des Repos)
 ddev start
 ddev composer install
 ddev exec vendor/bin/typo3 extension:setup
-npm install && npm run build          # SCSS → CSS, Vendor-Dateien lokal kopieren
-ddev exec vendor/bin/typo3 mk7site:demo   # nur leere Installation: Seitenbaum + Demo-Inhalte
+npm install && npm run build                  # SCSS → CSS, Bibliotheken lokal kopieren
+ddev exec vendor/bin/typo3 mk7site:demo       # leere Installation: Seitenbaum und Demo-Inhalte
 ```
 
-`npm run watch` kompiliert SCSS beim Speichern. Es gibt **keine** Bundler-Pipeline: JavaScript sind
-native ES-Module, die TYPO3 v14 per Importmap ausliefert (`Configuration/JavaScriptModules.php`).
+> [!IMPORTANT]
+> Die `composer.json` verweist auf vier interne Erweiterungen von MK7 (`mk7/aitools`, `mk7/mk7review`,
+> `mk7/toolbox`, `mk7/typo3-fleet-ship`), die nicht Teil dieses Repositorys sind. Die Website braucht sie
+> nicht. Vor dem ersten `composer install` entfernen:
+>
+> ```bash
+> ddev composer remove mk7/aitools mk7/mk7review mk7/toolbox mk7/typo3-fleet-ship
+> ```
 
-## Architektur in Kürze
+> [!NOTE]
+> Zugangsdaten (Datenbank, Schlüssel, API-Zugänge) gehören in `env-vars.php` im Projektordner, Vorlage
+> [`env-vars.example.php`](env-vars.example.php). Diese Datei und
+> `config/system/settings.php` liegen bewusst nicht im Repository.
 
-```
-body > a.skip
-body > header                     Logo, Navigation, ⌘K, Sprache, Hell/Dunkel
-body > main > section.{block}     jeder Content Block = genau eine <section>, die selbst das Raster ist
-body > footer
-body > dialog.palette             Suche · „Frag KI-OSK“ · Sprachsteuerung
-```
+## Lizenz
 
-* **PAGEVIEW** (`Resources/Private/Pages/Default.fluid.html`) mit `f:render.contentArea` und `menu`-Processor.
-* **Content Blocks**: 21 Inhaltselemente (`ContentBlocks/ContentElements`), Basics `mk7/design`
-  (Gestaltung für alle Blöcke), `mk7/head`, `mk7/cta`, `mk7/geo`.
-* **Use Case & Termin** sind Inhaltselemente (`mk7_use_case`, `mk7_event`) auf normalen Seiten – keine
-  Daten in den Seiteneigenschaften. Die acht Abschnitte sind feste RTE-Felder (`Taxonomy::RASTER`), Tiefe „Landkarte“ = Kurzseite.
-  Teilmärkte, Regionen usw. nur in `Domain/Taxonomy` pflegen (Formulare lesen sie über `FormTaxonomyOptions`).
-  `Service/Catalog` verbindet Seite (URL/SEO) und Element (Daten) für Listen, Karte, Markdown, API und MCP.
-* **Karte**: Raster-Karte BW (39 × 44 Punkte, `Partials/Map/Base.fluid.html`), keine Drittanfragen. `Service/MapGrid`
-  setzt jeden Eintrag aus lat/lng auf den nächsten Landpunkt; optional fest über „Kartenpunkt X/Y“ (Reiter „Ort & Karte“).
-* **Raster-Scrolly** (`mk7_raster_scrolly`, KIOS-11): Foto oder Raster-SVG → `Service/RasterDots` (Punkte, gecacht,
-  max. 5000) → `mk7:raster` (Inline-SVG). Locomotive meldet per `data-scroll-event-progress="kiosk:raster"` den Weg
-  durchs Fenster, `modules/raster.js` setzt Maske (rechts → links), Punktgröße und Fläche. Stellschrauben oben im Modul.
-* **Vorschau-Schutz** (Middleware `PreviewGate`): Site-Settings *KI-OSK BW → Vorschau-Schutz* an + Code → Besucher sehen
-  eine Code-Seite (`Templates/Preview.fluid.html`, `Scss/preview.scss`), auch für `.md`/API. Cookie 30 Tage, Link
-  `?preview=CODE`, Backend-Login kommt immer durch, Code ändern sperrt alle wieder aus.
-* **Raster**: `main > section` ist ein CSS-Grid mit `--cols` Spalten (12–24, Site-Setting) plus Rand-
-  und Vollbreiten-Spuren. Start/Ende je Block → `--cs/--ce` → `grid-column: col var(--cs) / col var(--ce)`.
-  Taste **G** blendet das Raster ein.
-* **Site Sets & Settings**: alles Konfigurierbare liegt in `Configuration/Sets/Site/settings.definitions.yaml`
-  und wird im Backend unter *Sites → Setup → Settings* gepflegt (Marke, Raster, Bewegung, Seiten-IDs,
-  Mail, Newsletter, KI, Matomo).
-* **Formulare**: EXT:form, YAML in `fileadmin/form_definitions/` (Redaktion bearbeitet sie im Modul
-  *Formulare*), Konfiguration `Configuration/Form/Kiosk/config.yaml`, eigene Finisher `StoreRecord` +
-  `Newsletter`, Absender/Empfänger aus den Site-Settings (PSR-14-Listener), Mail-Gestaltung
-  `Templates/Email/Default` + `Layouts/Email/Kiosk`, Uploads mit `saveToFileMount: 'private:/…'` außerhalb
-  von `public/` (`Service/PrivateUploads`).
-* **SCSS**: `Resources/Private/Scss` — Basis, Komponenten, je Content Block ein Partial; kein Framework, kein BEM.
-* **Bilder**: alle Verarbeitungen als WebP (`imageFileConversionFormats`), `srcset` über `f:image.srcset`,
-  Poster-Bild für Videos als FAL-Erweiterung (`sys_file_reference.tx_mk7site_poster`).
+Der Code steht unter der **GNU General Public License, Version 2 oder später** (GPL-2.0-or-later) –
+Volltext in [`LICENSE`](LICENSE). Du darfst ihn nutzen, verändern und weitergeben, solange abgeleitete
+Werke unter derselben Lizenz bleiben.
 
-## Maschinenlesbare Schnittstellen (Middleware `AgentEndpoints`)
+Ausgenommen sind:
 
-| Pfad | Inhalt |
+| Bestandteil | Rechte |
 |---|---|
-| `/{seite}.md`, `/index.md` | jede Seite als Markdown (Frontmatter, Raster, Adaption, Prompt) |
-| `Accept: text/markdown` | Content-Negotiation auf jeder Seiten-URL |
-| `/llms.txt`, `/llms-full.txt` | Übersicht bzw. Volltext für Sprachmodelle |
-| `/api/cases.json`, `/api/events.json` | strukturierte Daten inkl. Koordinaten |
-| `/api/index.json`, `/api/search?q=` | Suchindex / Volltextsuche |
-| `/api/ask?q=` (GET/POST) | „Frag KI-OSK“ – Antwort mit Quellen |
-| `/api/openapi.json` | OpenAPI-Beschreibung |
-| `/feed.xml`, `/termine.ics`, `/{termin}.ics` | Atom-Feed, iCal |
-| `/robots.txt`, `/opensearch.xml`, `/site.webmanifest`, `/sitemap.xml` | |
+| Förderlogo Baden-Württemberg | Land Baden-Württemberg – nur im Rahmen der Förderung zu verwenden |
+| Wortmarke „KI-osk BW“ | gehört zum Projekt KI-osk BW – nicht für andere Angebote verwenden |
+| Schriften JetBrains Mono, Schibsted Grotesk | SIL Open Font License 1.1 (Lizenztexte bei den Schriften) |
+| Locomotive Scroll, Lenis, qrcode-generator | MIT |
+| Flickity | GPL-3.0 – im Zusammenspiel gilt für die ausgelieferte Website damit die GPL-3.0 |
+| Schrift PP Stylo | kommerziell lizenziert, **nicht** im Repository |
+| Inhalte der Website (Texte, Bilder, Use Cases) | nicht im Repository; die Lizenz steht beim jeweiligen Use Case |
 
-Zusätzlich: JSON-LD (Organization, WebSite+SearchAction, WebPage, BreadcrumbList, Event, Article/
-LearningResource, HowTo), Microdata in den Blöcken (FAQPage, HowTo, ItemList, ImageObject/VideoObject,
-Quotation) und WebMCP-Tools im Browser (`navigator.modelContext`). Ein serverseitiger MCP-Server ist bewusst
-nicht installiert (AI Foundation am 07.12.2026 entfernt) — Agenten nutzen `.md`, `llms.txt` und `/api/*`.
+## Förderung & Beteiligte
 
-## KI-Funktionen
+<p>
+  <img src="https://img.shields.io/badge/Gefördert_durch-Ministerium_für_Wirtschaft,_Handwerk_und_Tourismus_Baden--Württemberg-32203f" alt="Gefördert durch das Ministerium für Wirtschaft, Handwerk und Tourismus Baden-Württemberg">
+</p>
 
-* **Frag KI-OSK** (`Service/AskService`): bewusst ohne KI-Modell (KIOS-2) — Antwort extraktiv aus dem
-  eigenen Index (passendste Use Cases/Termine mit Kernaussage und Quellen), ohne Drittanbieter.
-* **Sprache**: Web Speech API (Suche, Befehle wie „Zeige Use Cases Musik“, „Gehe zu Termine“,
-  „Dunkler Modus“, „Vorlesen“), Vorlesen per Sprachsynthese des Geräts.
-* **Prompt-Gerüste**: `[PLATZHALTER]` werden zu Eingabefeldern; kopieren oder direkt in ChatGPT,
-  Claude, Le Chat, Perplexity öffnen. Verarbeitung immer beim Nutzenden.
-
-## Erweiterungen
-
-`friendsoftypo3/content-blocks`, `league/html-to-markdown`,
-`netresearch/nr-passkeys-be` (Passkey-Login Backend), Core: form, seo, redirects, scheduler, …
-Frontend-Bibliotheken (lokal, MIT/OFL): Locomotive Scroll 5 + Lenis, Flickity 3 + Fade,
-qrcode-generator, Schibsted Grotesk/JetBrains Mono.
+- **Gefördert** durch das Ministerium für Wirtschaft, Handwerk und Tourismus Baden-Württemberg
+- **Träger:** structureffect, Stuttgart
+- **Technische Umsetzung:** [MK7 · Mario Kober](https://mk7.de)

@@ -1,6 +1,6 @@
 # KI-OSK BW (kiosk-bw.de) — Hinweise für Claude
 
-- TYPO3 14.3 · PHP 8.5 · DDEV (`kiosk-bw`) · Sitepackage `packages/mk7site` · Doku in `README.md`.
+- TYPO3 14.3 · PHP 8.5 · DDEV (`kiosk-bw`) · Sitepackage `packages/mk7site` · Doku in `ENTWICKLUNG.md` (README.md = Repo-Startseite).
 - Frontend-Struktur strikt: `body > header`, `body > main > section.{cb-name}`, keine Wrapper-Container,
   kein Tailwind, kein BEM. Varianten-Klassen setzt `mk7:modifiers` direkt an die Section.
 - Content Blocks: eigene Felder ohne `mk7_` im Identifier (Vendor-Prefix ergänzt es); geteilte Felder in
