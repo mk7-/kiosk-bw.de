@@ -24,9 +24,30 @@ config {
     pageTitleFirst = 1
     pageTitleSeparator = ·
     pageTitleSeparator.noTrimWrap = | | |
+    # Statt websiteTitle (Site-Konfiguration) den Projektnamen aus den Website-Einstellungen anhängen:
+    # „Seitentitel · KI-osk BW“, ohne Seitentitel nur der Name
+    showWebsiteTitle = 0
+    pageTitle.stdWrap {
+        setContentToCurrent = 1
+        cObject = COA
+        cObject {
+            10 = TEXT
+            10.current = 1
+            10.required = 1
+            10.noTrimWrap = || · |
+            20 = TEXT
+            20.value = {$kiosk.brand.name}
+        }
+    }
     sendCacheHeaders = 1
     index_enable = 0
 }
+
+# Startseite: Ihr Titel nennt den Projektnamen schon selbst – kein Anhang
+[page["uid"] == site("rootPageId")]
+    config.pageTitle.stdWrap.cObject.20 >
+    config.pageTitle.stdWrap.cObject.10.noTrimWrap >
+[END]
 
 page = PAGE
 page {

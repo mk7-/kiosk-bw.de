@@ -32,7 +32,7 @@ use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Backend-Modul „Website > Website-Einstellungen“ für Redakteur:innen.
+ * Backend-Modul „MK7 Toolbox > Website-Einstellungen“ für Redakteur:innen.
  *
  * Zeigt den Einstellungs-Editor des Cores (wie „Website > Einrichtung > Einstellungen“, das nur Admins
  * öffnen dürfen), aber nur mit den redaktionellen Bereichen aus EDITABLE. Gespeichert wird wie im Core
