@@ -23,6 +23,11 @@ return [
     'SYS' => [
         // 96 Zeichen hex, je Installation eigener Schlüssel
         'encryptionKey' => '',
+        // Nur wenn ein Reverse Proxy (Load Balancer, Docker/Traefik, Cloudflare …) vor dem Server steht:
+        // dessen IP(s) bzw. Bereich eintragen, sonst sieht TYPO3 statt der Besucher-IP die des Proxys
+        // (u. a. created_ip bei der Newsletter-Anmeldung über rapidmail).
+        // 'reverseProxyIP' => '172.16.0.0/12',
+        // 'reverseProxyHeaderMultiValue' => 'first',
     ],
     'EXTCONF' => [
         'mk7site' => [

@@ -110,13 +110,20 @@ final class NewsletterService
             ]);
             return false;
         }
+        // Nachweis der Einwilligung: öffentliche IP des Besuchers. Eine interne Adresse ist die des Proxys
+        // vor dem Server – dann fehlt reverseProxyIP in env-vars.php (SYS), siehe env-vars.example.php.
+        $ip = trim($ip);
+        if ($ip !== '' && !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            $this->logger->warning('rapidmail: keine öffentliche Besucher-IP, created_ip fehlt – Reverse Proxy in TYPO3 eintragen', ['ip' => $ip]);
+            $ip = '';
+        }
         $data = array_filter([
             'recipientlist_id' => $listId,
             'email' => $email,
             'firstname' => mb_substr($firstName, 0, 255),
             'lastname' => mb_substr($lastName, 0, 255),
             'status' => 'new',
-            'created_ip' => filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '',
+            'created_ip' => $ip,
             'created_host' => $site->getBase()->getHost(),
         ], static fn($v) => $v !== '' && $v !== 0);
         try {
@@ -135,11 +142,14 @@ final class NewsletterService
                     'status' => $status,
                     'recipient' => is_array($body) ? ($body['id'] ?? null) : null,
                     'recipientStatus' => is_array($body) ? ($body['status'] ?? null) : null,
+                    'ipSent' => $ip !== '',
+                    'ipStored' => is_array($body) && !empty($body['created_ip']),
                 ]);
                 return true;
             }
             $detail = mb_substr((string)$response->getBody(), 0, 500);
             if (in_array($status, [409, 422], true) && stripos($detail, 'exist') !== false) {
+                // bestehender Eintrag bleibt unverändert, auch created_ip – für Tests immer eine neue Adresse
                 $this->logger->info('rapidmail: Adresse ist schon in der Liste', ['list' => $listId]);
                 return true;
             }
@@ -170,9 +180,9 @@ final class NewsletterService
             ->subject($brand . ': Bitte Newsletter-Anmeldung bestätigen')
             ->text(
                 ($name ? 'Hallo ' . $name . ",\n\n" : "Hallo,\n\n")
-                . "bitte bestätige deine Anmeldung zum Newsletter von {$brand} mit einem Klick:\n\n{$link}\n\n"
-                . "Wenn du dich nicht angemeldet hast, ignoriere diese E-Mail einfach – es passiert dann nichts.\n\n"
-                . $brand . ' · ' . $s->get('kiosk.brand.claim', '') . "\n" . rtrim((string)$site->getBase(), '/') . "\n"
+                    . "bitte bestätige deine Anmeldung zum Newsletter von {$brand} mit einem Klick:\n\n{$link}\n\n"
+                    . "Wenn du dich nicht angemeldet hast, ignoriere diese E-Mail einfach – es passiert dann nichts.\n\n"
+                    . $brand . ' · ' . $s->get('kiosk.brand.claim', '') . "\n" . rtrim((string)$site->getBase(), '/') . "\n"
             );
         try {
             $this->mailer->send($mail);
