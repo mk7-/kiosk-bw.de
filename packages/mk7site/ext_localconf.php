@@ -44,9 +44,7 @@ defined('TYPO3') or die();
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['clearCachePostProc']['mk7site']
         = \Mk7\Mk7site\Service\CacheFlusher::class . '->flush';
 
-    // Seiten-IDs im Seitenbaum für alle Redakteur:innen
-    $GLOBALS['TYPO3_CONF_VARS']['BE']['defaultUserTSconfig'] =
-        ($GLOBALS['TYPO3_CONF_VARS']['BE']['defaultUserTSconfig'] ?? '') . "\noptions.pageTree.showPageIdWithTitle = 1\n";
+    // User-TSconfig (Seiten-IDs im Seitenbaum, Cache leeren für Redaktion): Configuration/user.tsconfig
 
     // Backend-Feinschliff
     $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['mk7site'] = 'EXT:mk7site/Resources/Public/Css/backend.css';

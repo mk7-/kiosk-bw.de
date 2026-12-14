@@ -39,7 +39,7 @@ config {
             20.value = {$kiosk.brand.name}
         }
     }
-    sendCacheHeaders = 1
+    //sendCacheHeaders = 1
     index_enable = 0
 }
 

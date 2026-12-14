@@ -1,0 +1,12 @@
+# User-TSconfig für alle Backend-Benutzer:innen
+# TYPO3 lädt EXT:mk7site/Configuration/user.tsconfig automatisch (keine Einbindung nötig).
+# Admins sind davon unberührt; einzelne Gruppen/Benutzer können Werte im eigenen TSconfig überschreiben.
+
+options {
+    # Seiten-IDs im Seitenbaum anzeigen
+    pageTree.showPageIdWithTitle = 1
+
+    # Redaktion darf den Frontend-Cache leeren: Blitz-Menü „Frontend-Caches leeren“
+    # und Kontextmenü einer Seite „Cache dieser Seite leeren“. „Alle Caches“ bleibt Admins vorbehalten.
+    clearCache.pages = 1
+}
