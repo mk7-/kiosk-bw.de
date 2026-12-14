@@ -1,10 +1,13 @@
 {
     "name": "structureffect/kiosk-bw",
-    "description": "KI-OSK BW – Use-Case-Plattform kiosk-bw.de",
+    "description": "KI-osk BW – Use-Case-Plattform kiosk-bw.de",
     "type": "project",
     "license": "GPL-2.0-or-later",
     "repositories": [
-        { "type": "path", "url": "packages/*" }
+        {
+            "type": "path",
+            "url": "packages/*"
+        }
     ],
     "require": {
         "php": "^8.5",

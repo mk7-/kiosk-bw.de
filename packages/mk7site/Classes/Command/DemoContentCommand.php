@@ -29,7 +29,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  *   vendor/bin/typo3 mk7site:demo            (nur auf leerer Installation)
  *   vendor/bin/typo3 mk7site:demo --force    (löscht vorhandene Unterseiten vorher)
  */
-#[AsCommand(name: 'mk7site:demo', description: 'Legt Seitenbaum, Demo-Use-Cases, Termine und Inhalte für KI-OSK BW an.')]
+#[AsCommand(name: 'mk7site:demo', description: 'Legt Seitenbaum, Demo-Use-Cases, Termine und Inhalte für KI-osk BW an.')]
 final class DemoContentCommand extends Command
 {
     private const SITE = 'main';
@@ -139,9 +139,16 @@ final class DemoContentCommand extends Command
         $io->section('Site-Settings & Fehlerseite');
         $this->siteWriter->writeSettings(self::SITE, ['kiosk' => [
             'pages' => [
-                'cases' => $p['cases'], 'events' => $p['events'], 'submit' => $p['submit'], 'submitThanks' => $p['thanks'],
-                'newsletter' => $p['newsletter'], 'contact' => $p['contact'], 'imprint' => $p['imprint'],
-                'privacy' => $p['privacy'], 'submissionStorage' => $p['data'], 'newsletterStorage' => $p['data'],
+                'cases' => $p['cases'],
+                'events' => $p['events'],
+                'submit' => $p['submit'],
+                'submitThanks' => $p['thanks'],
+                'newsletter' => $p['newsletter'],
+                'contact' => $p['contact'],
+                'imprint' => $p['imprint'],
+                'privacy' => $p['privacy'],
+                'submissionStorage' => $p['data'],
+                'newsletterStorage' => $p['data'],
             ],
             'design' => ['sticker' => $sticker, 'displayFont' => is_file(GeneralUtility::getFileAbsFileName('EXT:mk7site/Resources/Public/Fonts/PPStylo-Black.woff2'))],
         ]]);
@@ -162,12 +169,19 @@ final class DemoContentCommand extends Command
             'mk7_depth' => $c['mk7_depth'] ?? 'usecase',
             'mk7_summary' => $c['mk7_summary'],
             'mk7_takeaway' => $c['mk7_takeaway'] ?? '',
-            'mk7_apptype' => $c['mk7_apptype'], 'mk7_market' => $c['mk7_market'],
-            'mk7_maker' => $c['mk7_maker'] ?? '', 'mk7_org' => $c['mk7_org'], 'mk7_org_url' => $c['mk7_org_url'] ?? '',
+            'mk7_apptype' => $c['mk7_apptype'],
+            'mk7_market' => $c['mk7_market'],
+            'mk7_maker' => $c['mk7_maker'] ?? '',
+            'mk7_org' => $c['mk7_org'],
+            'mk7_org_url' => $c['mk7_org_url'] ?? '',
             'mk7_checked' => $this->ts($c['mk7_checked'] ?? '2026-12-01 00:00'),
             'mk7_tools' => $c['mk7_tools'] ?? '',
-            'mk7_prompt' => $c['mk7_prompt'] ?? '', 'mk7_license' => 'cc-by-4.0',
-            'mk7_place' => $c['mk7_place'], 'mk7_region' => $c['mk7_region'], 'mk7_lat' => $c['mk7_lat'], 'mk7_lng' => $c['mk7_lng'],
+            'mk7_prompt' => $c['mk7_prompt'] ?? '',
+            'mk7_license' => 'cc-by-4.0',
+            'mk7_place' => $c['mk7_place'],
+            'mk7_region' => $c['mk7_region'],
+            'mk7_lat' => $c['mk7_lat'],
+            'mk7_lng' => $c['mk7_lng'],
         ];
         // Acht feste Abschnitte; „Modelle und Werkzeuge“ fällt in den Demos aus den Werkzeug-Schlagworten
         foreach (array_keys(Taxonomy::RASTER) as $field) {
@@ -183,11 +197,19 @@ final class DemoContentCommand extends Command
     {
         $tbd = ($e['start'] ?? '') === '';
         $this->ce($pid, 'mk7_event', [
-            'header' => $e['title'], 'mk7_summary' => $e['summary'], 'mk7_kind' => $e['type'],
-            'mk7_start' => $tbd ? 0 : $this->ts($e['start']), 'mk7_end' => $tbd || $e['end'] === '' ? 0 : $this->ts($e['end']),
+            'header' => $e['title'],
+            'mk7_summary' => $e['summary'],
+            'mk7_kind' => $e['type'],
+            'mk7_start' => $tbd ? 0 : $this->ts($e['start']),
+            'mk7_end' => $tbd || $e['end'] === '' ? 0 : $this->ts($e['end']),
             'mk7_date_text' => $e['date_text'] ?? '',
-            'mk7_place' => $e['place'], 'mk7_address' => $e['address'], 'mk7_region' => $e['region'],
-            'mk7_lat' => $e['lat'], 'mk7_lng' => $e['lng'], 'mk7_registration' => $e['registration'] ?? 1, 'mk7_reg_note' => $e['note'],
+            'mk7_place' => $e['place'],
+            'mk7_address' => $e['address'],
+            'mk7_region' => $e['region'],
+            'mk7_lat' => $e['lat'],
+            'mk7_lng' => $e['lng'],
+            'mk7_registration' => $e['registration'] ?? 1,
+            'mk7_reg_note' => $e['note'],
             'mk7_reg_url' => $e['reg_url'] ?? '',
             'mk7_reg_deadline' => $tbd ? 0 : $this->ts($e['start']) - 86400 * 2,
         ], files: ['assets' => [$e['image']]]);
@@ -219,8 +241,14 @@ final class DemoContentCommand extends Command
             'header' => 'Künstliche | Intelligenz. | Offen. Sichtbar. | *Konkret.*',
             'header_layout' => 1,
             'bodytext' => '<p>Dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs – als offene Use Cases zum Nachmachen, an Abenden in den Regionen und in Transfer-Workshops.</p>',
-            'mk7_hero_mode' => 'split', 'mk7_text_pos' => 'center-left', 'mk7_height' => 'auto', 'mk7_scrim' => 'none',
-            'mk7_width' => 'full', 'mk7_pt' => '0', 'mk7_pb' => '0', 'mk7_reveal' => '',
+            'mk7_hero_mode' => 'split',
+            'mk7_text_pos' => 'center-left',
+            'mk7_height' => 'auto',
+            'mk7_scrim' => 'none',
+            'mk7_width' => 'full',
+            'mk7_pt' => '0',
+            'mk7_pb' => '0',
+            'mk7_reveal' => '',
         ], files: ['assets' => ['hero']]);
         $this->ce($r, 'mk7_facts', ['mk7_label' => 'Das Projekt 2027', 'header' => 'Fünf Use Cases. | Eine Tour durchs Land.'], collections: ['mk7_facts' => [
             ['value' => '5', 'caption' => 'Use Cases', 'text' => 'dokumentiert, offen und nach einem Raster'],
@@ -418,7 +446,11 @@ final class DemoContentCommand extends Command
                 $data['sys_file_reference'][$refId] = [
                     'uid_local' => $this->files[$name],
                     'pid' => $pid,
-                    'alternative' => match (true) { str_starts_with($name, 'logo') => '', $name === 'raster-portrait' => 'Porträt von Christian Vögtlin als Punktraster', default => 'Abstraktes Schwarz-Weiß-Motiv (Platzhalterbild)' },
+                    'alternative' => match (true) {
+                        str_starts_with($name, 'logo') => '',
+                        $name === 'raster-portrait' => 'Porträt von Christian Vögtlin als Punktraster',
+                        default => 'Abstraktes Schwarz-Weiß-Motiv (Platzhalterbild)'
+                    },
                 ];
                 $refs[] = $refId;
             }
@@ -490,7 +522,15 @@ final class DemoContentCommand extends Command
                 // Plasma-Fraktal → Graustufen → weich + kontrastreich: ruhige, monochrome Platzhalter
                 $cmd = sprintf(
                     '%s -size %dx%d -seed %d plasma:fractal -colorspace Gray -blur 0x%d -sigmoidal-contrast %dx%d%% -modulate %d -quality 84 %s 2>&1',
-                    $magick, $w, $h, $seed, 2 + $seed % 5, 4 + $seed % 4, 35 + $seed % 30, 95 + $seed % 15, escapeshellarg($file)
+                    $magick,
+                    $w,
+                    $h,
+                    $seed,
+                    2 + $seed % 5,
+                    4 + $seed % 4,
+                    35 + $seed % 30,
+                    95 + $seed % 15,
+                    escapeshellarg($file)
                 );
                 exec($cmd, $out, $code);
                 if ($code !== 0) {

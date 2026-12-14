@@ -172,7 +172,7 @@ final class AgentEndpoints implements MiddlewareInterface
         $q = [['name' => 'q', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'string']]];
         return [
             'openapi' => '3.1.0',
-            'info' => ['title' => (string)$site->getSettings()->get('kiosk.brand.name', 'KI-OSK BW') . ' – Open Data API', 'version' => '1.0.0', 'description' => 'Lesender Zugriff auf Use Cases, Termine und Volltextsuche. Alle Seiten zusätzlich als Markdown: URL + .md'],
+            'info' => ['title' => (string)$site->getSettings()->get('kiosk.brand.name', 'KI-osk BW') . ' – Open Data API', 'version' => '1.0.0', 'description' => 'Lesender Zugriff auf Use Cases, Termine und Volltextsuche. Alle Seiten zusätzlich als Markdown: URL + .md'],
             'servers' => [['url' => $base]],
             'paths' => [
                 '/api/cases.json' => $get('Alle Use Cases (Anwendungstyp, Teilmarkt, Region, Koordinaten, Markdown-URL)'),

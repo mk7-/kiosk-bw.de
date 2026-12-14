@@ -162,7 +162,7 @@ final class NewsletterService
     private function sendDoi(Site $site, string $email, string $name, string $token): void
     {
         $s = $site->getSettings();
-        $brand = (string)$s->get('kiosk.brand.name', 'KI-OSK BW');
+        $brand = (string)$s->get('kiosk.brand.name', 'KI-osk BW');
         $link = rtrim((string)$site->getBase(), '/') . '/api/newsletter/confirm?token=' . $token;
         $mail = (new MailMessage())
             ->from(new Address((string)$s->get('kiosk.mail.fromEmail'), (string)$s->get('kiosk.mail.fromName', $brand)))

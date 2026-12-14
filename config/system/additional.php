@@ -36,7 +36,7 @@ if (getenv('IS_DDEV_PROJECT') === 'true') {
             'transport' => 'smtp',
             'transport_smtp_server' => 'localhost:1025',
             'defaultMailFromAddress' => 'noreply@kiosk-bw.ddev.site',
-            'defaultMailFromName' => 'KI-OSK BW (DDEV)',
+            'defaultMailFromName' => 'KI-osk BW (DDEV)',
         ],
         'GFX' => [
             'processor' => 'ImageMagick',

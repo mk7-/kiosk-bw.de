@@ -1,6 +1,6 @@
 categories:
   kiosk:
-    label: 'KI-OSK BW'
+    label: 'KI-osk BW'
   kiosk.brand:
     label: 'Marke & Texte'
     parent: kiosk
@@ -49,7 +49,7 @@ settings:
   kiosk.brand.description:
     label: 'Kurzbeschreibung (Meta-Description-Fallback, llms.txt, JSON-LD)'
     type: text
-    default: 'KI-OSK BW macht dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs sichtbar und nachnutzbar – als offene, strukturierte Use Cases, mit Tour durch die Regionen und Transfer-Workshops.'
+    default: 'KI-osk BW macht dokumentierte KI-Anwendungen aus der Kultur- und Kreativwirtschaft Baden-Württembergs sichtbar und nachnutzbar – als offene, strukturierte Use Cases, mit Tour durch die Regionen und Transfer-Workshops.'
     category: kiosk.brand
   kiosk.brand.logoSvg:
     label: 'Logo als SVG-Code (optional)'
@@ -211,7 +211,7 @@ settings:
   kiosk.contact.address:
     label: 'Adresse (Footer)'
     type: text
-    default: "KI-OSK BW\nStuttgart"
+    default: "KI-osk BW\nStuttgart"
     category: kiosk.contact
   kiosk.contact.sourceUrl:
     label: 'Quellcode (Repository-URL)'
@@ -234,7 +234,7 @@ settings:
   kiosk.mail.fromName:
     label: 'Absender-Name'
     type: string
-    default: 'KI-OSK BW'
+    default: 'KI-osk BW'
     category: kiosk.mail
   kiosk.mail.receiver:
     label: 'Empfänger für Benachrichtigungen (Anmeldung, Einreichung, Kontakt)'
@@ -282,7 +282,7 @@ settings:
 
   # ------------------------------------------------------------------ AI
   kiosk.ai.ask:
-    label: '„Frag KI-OSK“ in der Suche anbieten'
+    label: '„Frag KI-osk“ in der Suche anbieten'
     description: 'Fragen in normaler Sprache, Antwort aus den Plattform-Inhalten mit Quellen. Ohne KI-Modell und ohne Drittanbieter – läuft komplett auf dem eigenen Server. Vorerst aus, bis es eine echte KI dafür gibt.'
     type: bool
     default: false

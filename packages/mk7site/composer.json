@@ -1,10 +1,13 @@
 {
     "name": "mk7/mk7site",
-    "description": "MK7 Sitepackage für KI-OSK BW (kiosk-bw.de) — TYPO3 v14",
+    "description": "MK7 Sitepackage für KI-osk BW (kiosk-bw.de) — TYPO3 v14",
     "license": "GPL-2.0-or-later",
     "type": "typo3-cms-extension",
     "authors": [
-        { "name": "MK7 · Mario Kober", "role": "Developer" }
+        {
+            "name": "MK7 · Mario Kober",
+            "role": "Developer"
+        }
     ],
     "require": {
         "php": "^8.5",

@@ -89,7 +89,7 @@ final class PreviewGate implements MiddlewareInterface
         ));
         $view->assignMultiple([
             'lang' => $language instanceof SiteLanguage ? $language->getLocale()->getLanguageCode() : 'de',
-            'name' => (string)$settings->get('kiosk.brand.name', 'KI-OSK BW'),
+            'name' => (string)$settings->get('kiosk.brand.name', 'KI-osk BW'),
             'claim' => (string)$settings->get('kiosk.brand.claim', ''),
             'message' => (string)$settings->get('kiosk.preview.message', ''),
             'contact' => (string)$settings->get('kiosk.contact.email', ''),

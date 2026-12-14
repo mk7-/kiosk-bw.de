@@ -16,7 +16,7 @@ final class Feeds
 
     public function atom(Site $site): string
     {
-        $brand = $this->s($site, 'kiosk.brand.name', 'KI-OSK BW');
+        $brand = $this->s($site, 'kiosk.brand.name', 'KI-osk BW');
         $base = rtrim((string)$site->getBase(), '/');
         $items = array_merge($this->catalog->cases($site), $this->catalog->events($site, 'upcoming'));
         usort($items, static fn(array $a, array $b): int => $b['updated'] <=> $a['updated']);
@@ -51,7 +51,7 @@ final class Feeds
     /** @param list<array<string, mixed>> $events */
     public function ics(Site $site, array $events): string
     {
-        $brand = $this->s($site, 'kiosk.brand.name', 'KI-OSK BW');
+        $brand = $this->s($site, 'kiosk.brand.name', 'KI-osk BW');
         $host = $site->getBase()->getHost() ?: 'kiosk-bw.de';
         $esc = static fn(string $s): string => addcslashes(str_replace(["\r\n", "\n"], '\\n', $s), ',;\\');
         $utc = static fn(int $ts): string => gmdate('Ymd\THis\Z', $ts);
@@ -95,7 +95,7 @@ final class Feeds
 
     public function llms(Site $site, bool $full = false): string
     {
-        $brand = $this->s($site, 'kiosk.brand.name', 'KI-OSK BW');
+        $brand = $this->s($site, 'kiosk.brand.name', 'KI-osk BW');
         $base = rtrim((string)$site->getBase(), '/');
         $out = '# ' . $brand . "\n\n> " . $this->s($site, 'kiosk.brand.description', '') . "\n\n";
         if ($full) {
@@ -140,7 +140,7 @@ final class Feeds
     public function openSearch(Site $site): string
     {
         $base = rtrim((string)$site->getBase(), '/');
-        $brand = htmlspecialchars($this->s($site, 'kiosk.brand.name', 'KI-OSK BW'), ENT_XML1);
+        $brand = htmlspecialchars($this->s($site, 'kiosk.brand.name', 'KI-osk BW'), ENT_XML1);
         return '<?xml version="1.0" encoding="UTF-8"?><OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">'
             . '<ShortName>' . $brand . '</ShortName><Description>Use Cases und Termine durchsuchen</Description><InputEncoding>UTF-8</InputEncoding><Language>de-de</Language>'
             . '<Url type="text/html" template="' . $base . '/?q={searchTerms}"/>'
@@ -151,8 +151,8 @@ final class Feeds
     public function manifest(Site $site, string $icon): string
     {
         return (string)json_encode([
-            'name' => $this->s($site, 'kiosk.brand.name', 'KI-OSK BW') . ' – ' . $this->s($site, 'kiosk.brand.claim', ''),
-            'short_name' => $this->s($site, 'kiosk.brand.name', 'KI-OSK BW'),
+            'name' => $this->s($site, 'kiosk.brand.name', 'KI-osk BW') . ' – ' . $this->s($site, 'kiosk.brand.claim', ''),
+            'short_name' => $this->s($site, 'kiosk.brand.name', 'KI-osk BW'),
             'description' => $this->s($site, 'kiosk.brand.description', ''),
             'lang' => 'de',
             'start_url' => '/?von=app',
@@ -171,7 +171,7 @@ final class Feeds
     public function robots(Site $site): string
     {
         $base = rtrim((string)$site->getBase(), '/');
-        return "# KI-OSK BW — offenes Wissen: Suchmaschinen und KI-Crawler sind ausdrücklich willkommen.\n"
+        return "# KI-osk BW — offenes Wissen: Suchmaschinen und KI-Crawler sind ausdrücklich willkommen.\n"
             . "User-agent: *\nAllow: /\nDisallow: /typo3/\nDisallow: /api/ask\n\n"
             . "Sitemap: {$base}/sitemap.xml\n"
             . "# LLM-Hinweise: {$base}/llms.txt · Volltext: {$base}/llms-full.txt\n";

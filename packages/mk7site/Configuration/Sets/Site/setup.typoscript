@@ -1,5 +1,5 @@
 # =====================================================================
-# KI-OSK BW · mk7site — Frontend (TYPO3 v14, PAGEVIEW + Content Blocks)
+# KI-osk BW · mk7site — Frontend (TYPO3 v14, PAGEVIEW + Content Blocks)
 # Alle Werte kommen aus den Site-Settings (Backend → Sites → Settings).
 # =====================================================================
 
@@ -66,10 +66,10 @@ page {
     headerData {
         20 = TEXT
         20.value (
-<link rel="alternate" type="application/atom+xml" title="KI-OSK BW · Use Cases & Termine" href="/feed.xml">
-<link rel="alternate" type="text/calendar" title="KI-OSK BW · Termine" href="/termine.ics">
+<link rel="alternate" type="application/atom+xml" title="KI-osk BW · Use Cases & Termine" href="/feed.xml">
+<link rel="alternate" type="text/calendar" title="KI-osk BW · Termine" href="/termine.ics">
 <link rel="help" type="text/plain" title="llms.txt" href="/llms.txt">
-<link rel="search" type="application/opensearchdescription+xml" title="KI-OSK BW" href="/opensearch.xml">
+<link rel="search" type="application/opensearchdescription+xml" title="KI-osk BW" href="/opensearch.xml">
 <link rel="manifest" href="/site.webmanifest">
         )
     }

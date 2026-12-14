@@ -22,10 +22,36 @@ final class MarkdownRenderer
 {
     /** Felder, die nie im Markdown landen (Gestaltung, System) */
     private const SKIP = [
-        'uid', 'pid', 'CType', 'colPos', 'sorting', 'header_layout', 'header_position', 'header_link', 'frame_class', 'layout',
-        'space_before_class', 'space_after_class', 'sectionIndex', 'linkToTop', 'date',
-        'mk7_width', 'mk7_layout', 'mk7_col_start', 'mk7_col_end', 'mk7_pt', 'mk7_pb', 'mk7_minh', 'mk7_theme',
-        'mk7_parallax', 'mk7_reveal', 'mk7_hide', 'header', 'subheader', 'mk7_label', 'bodytext',
+        'uid',
+        'pid',
+        'CType',
+        'colPos',
+        'sorting',
+        'header_layout',
+        'header_position',
+        'header_link',
+        'frame_class',
+        'layout',
+        'space_before_class',
+        'space_after_class',
+        'sectionIndex',
+        'linkToTop',
+        'date',
+        'mk7_width',
+        'mk7_layout',
+        'mk7_col_start',
+        'mk7_col_end',
+        'mk7_pt',
+        'mk7_pb',
+        'mk7_minh',
+        'mk7_theme',
+        'mk7_parallax',
+        'mk7_reveal',
+        'mk7_hide',
+        'header',
+        'subheader',
+        'mk7_label',
+        'bodytext',
     ];
 
     private HtmlConverter $html;
@@ -52,7 +78,7 @@ final class MarkdownRenderer
             return null;
         }
         $this->site = $site;
-        $brand = (string)$site->getSettings()->get('kiosk.brand.name', 'KI-OSK BW');
+        $brand = (string)$site->getSettings()->get('kiosk.brand.name', 'KI-osk BW');
         $out = [];
         if ($withFrontmatter) {
             $out[] = $this->frontmatter($entry, $brand);
@@ -79,7 +105,11 @@ final class MarkdownRenderer
         $fm = [
             'title' => $e['title'],
             'url' => $e['url'],
-            'type' => match ($e['type']) { 'case' => 'use-case', 'event' => 'event', default => 'page' },
+            'type' => match ($e['type']) {
+                'case' => 'use-case',
+                'event' => 'event',
+                default => 'page'
+            },
             'publisher' => $brand,
             'updated' => date('Y-m-d', $e['updated']),
         ];

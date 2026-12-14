@@ -1805,7 +1805,7 @@
                     "role": "Developer"
                 }
             ],
-            "description": "MK7 Sitepackage für KI-OSK BW (kiosk-bw.de) — TYPO3 v14",
+            "description": "MK7 Sitepackage für KI-osk BW (kiosk-bw.de) — TYPO3 v14",
             "transport-options": {
                 "relative": true
             }

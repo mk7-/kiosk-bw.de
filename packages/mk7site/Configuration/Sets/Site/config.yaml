@@ -1,5 +1,5 @@
 name: mk7site/site
-label: 'KI-OSK BW · Sitepackage (mk7site)'
+label: 'KI-osk BW · Sitepackage (mk7site)'
 dependencies:
   - mk7site/content-blocks-bundle
   - typo3/form
