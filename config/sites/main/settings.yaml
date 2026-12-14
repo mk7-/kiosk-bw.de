@@ -10,10 +10,18 @@ kiosk:
     privacy: 192
     submissionStorage: 194
     newsletterStorage: 194
-    footerNav: 197
   newsletter:
     mode: rapidmail
     rapidmailList: 1834
   design:
     sticker: 291
     displayFont: true
+kiosk.brand.description: 'Der KI-osk BW dokumentiert, wie die Kreativwirtschaft in Baden-Württemberg mit KI arbeitet.'
+kiosk.pages.footerNav: 197
+kiosk.contact.email: hallo@kiosk-bw.de
+kiosk.contact.address: Stuttgart
+kiosk.mail.fromEmail: hallo@kiosk-bw.de
+kiosk.mail.fromName: 'KI-osk BW'
+kiosk.mail.receiver: hallo@kiosk-bw.de
+kiosk.ai.readAloud: false
+kiosk.ai.openIn: false
