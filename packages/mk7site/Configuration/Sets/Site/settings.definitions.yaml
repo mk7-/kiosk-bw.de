@@ -215,9 +215,9 @@ settings:
     category: kiosk.contact
   kiosk.contact.sourceUrl:
     label: 'Quellcode (Repository-URL)'
-    description: 'Link „Quellcode · GPL-2.0-or-later“ im Fuß. Leer = ausgeblendet.'
+    description: 'Link „Quellcode · GPL-2.0-or-later“ im Fuß (letzter Eintrag der Spalte „Offen für Menschen und Maschinen“). Leer = ausgeblendet.'
     type: string
-    default: ''
+    default: 'https://github.com/mk7-/kiosk-bw.de'
     category: kiosk.contact
   kiosk.contact.social:
     label: 'Social-Media-Links (eine URL pro Zeile)'
@@ -282,7 +282,7 @@ settings:
 
   # ------------------------------------------------------------------ AI
   kiosk.ai.ask:
-    label: '„Frag KI-osk“ in der Suche anbieten'
+    label: '„Frag KI-OSK“ in der Suche anbieten'
     description: 'Fragen in normaler Sprache, Antwort aus den Plattform-Inhalten mit Quellen. Ohne KI-Modell und ohne Drittanbieter – läuft komplett auf dem eigenen Server. Vorerst aus, bis es eine echte KI dafür gibt.'
     type: bool
     default: false

@@ -1,5 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:mk7="http://typo3.org/ns/Mk7/Mk7site/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Fuß nach Figma: Farbschema „Fuß“ (immer dunkel) · Beschreibung · Service (Ordner kiosk.pages.footerNav) · Förderlogo</f:comment>
+<f:comment>Fuß nach Figma: Farbschema „Fuß“ (immer dunkel) · Beschreibung · Service (Ordner kiosk.pages.footerNav) · Offen für Menschen und Maschinen · Förderlogo</f:comment>
 <footer>
 	<div class="about">
 		<p>{settings.kiosk.brand.description -> f:format.crop(maxCharacters: 110, respectWordBoundaries: 1, append: '.')}</p>
@@ -15,6 +15,22 @@
 			<f:render section="Column" arguments="{id: group.data.uid, title: group.title, links: group.children}" />
 		</f:if>
 	</f:for>
+	<f:comment>Feste Spalte (nicht aus dem Ordner): Daten-Links erst, sobald es Use Cases gibt (KIOS-35), Quellcode-Link immer</f:comment>
+	<f:variable name="hasCases" value="{mk7:catalog(type: 'case', limit: 1)}" />
+	<f:if condition="{hasCases} || {settings.kiosk.contact.sourceUrl}">
+	<nav aria-labelledby="foot-open" class="machine">
+		<p id="foot-open">Offen für Menschen und Maschinen</p>
+		<ul role="list">
+			<f:if condition="{hasCases}">
+			<li><a href="/llms-full.txt">Alle Use Cases als Markdown</a></li>
+			<li><a href="/llms.txt">llms.txt</a></li>
+			<li><a href="/api/cases.json">cases.json</a></li>
+			<li><a href="/termine.ics">Kalender abonnieren</a></li>
+			</f:if>
+			<f:if condition="{settings.kiosk.contact.sourceUrl}"><li><a href="{settings.kiosk.contact.sourceUrl}" rel="noopener">Quellcode · GPL-2.0-or-later</a></li></f:if>
+		</ul>
+	</nav>
+	</f:if>
 	<f:render partial="Funding" />
 </footer>
 
