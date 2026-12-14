@@ -1,87 +1,219 @@
-@use '../mixins' as *;
+@use "../mixins" as *;
 
 // TYPO3 Form Framework — schlank, mobil, groß genug für Daumen (QR am Stand)
 form.form {
-  display: grid;
-  gap: 1.15rem;
-  
-  .row { display: grid; gap: 1.15rem; @include up(m) { grid-template-columns: repeat(12, 1fr); } }
-  .row > [class*='col-'] { grid-column: 1 / -1; }
-  @include up(m) {
-    .row > .col-md-5 { grid-column: span 5; } .row > .col-md-6 { grid-column: span 6; } .row > .col-md-7 { grid-column: span 7; }
-  }
+	display: grid;
+	gap: 1.15rem;
 
-  .form-group, .clearfix { display: grid; gap: 0.4rem; }
-  label, legend { font-weight: 500; font-size: var(--step--1); }
-  .required { color: var(--muted); margin-left: 0.15em; }
+	.row {
+		display: grid;
+		gap: 1.15rem;
+		@include up(m) {
+			grid-template-columns: repeat(12, 1fr);
+		}
+	}
+	.row > [class*="col-"] {
+		grid-column: 1 / -1;
+	}
+	@include up(m) {
+		.row > .col-md-5 {
+			grid-column: span 5;
+		}
+		.row > .col-md-6 {
+			grid-column: span 6;
+		}
+		.row > .col-md-7 {
+			grid-column: span 7;
+		}
+	}
 
-  input:not([type='checkbox'], [type='radio'], [type='submit'], [type='hidden']),
-  select, textarea {
-    width: 100%;
-    min-height: 3.25rem;
-    padding: 0.8rem 1rem;
-    font-size: max(16px, var(--step-0)); // verhindert iOS-Zoom
-    background: var(--bg);
-    border: var(--stroke) solid var(--line-strong);
-    border-radius: var(--radius);
-    transition: border-color 0.2s, box-shadow 0.2s;
-    &:focus { outline: none; border-color: var(--fg); } // Fokus Violett, Koralle nur für Fehler
-    &::placeholder { color: var(--muted); opacity: 0.8; }
-  }
-  textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
-  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1.3rem) 55%, calc(100% - 0.95rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
-  input[type='file'] { padding: 0.65rem; font-size: var(--step--1); }
+	.form-group,
+	.clearfix {
+		display: grid;
+		gap: 0.4rem;
+	}
+	label,
+	legend {
+		font-weight: 500;
+		font-size: var(--step--1);
+	}
+	.required {
+		color: var(--muted);
+		margin-left: 0.15em;
+	}
 
-  // Checkbox
-  .form-check-wrapping-label { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; label { font-weight: 400; font-size: var(--step--1); line-height: 1.45; cursor: pointer; } }
-  .form-check, .checkbox { label { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-weight: 400; font-size: var(--step--1); line-height: 1.45; cursor: pointer; } }
-  input[type='checkbox'] {
-    appearance: none; width: 1.5rem; height: 1.5rem; margin: 0;
-    border: var(--stroke) solid var(--line-strong); border-radius: 50%; background: var(--bg);
-    display: grid; place-content: center; cursor: pointer;
-    &::after { content: ''; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--fg); transform: scale(0); transition: transform 0.15s; }
-    &:checked::after { transform: scale(1); }
-    &:focus-visible { outline: var(--stroke) solid var(--fg); outline-offset: 2px; }
-  }
+	input:not([type="checkbox"], [type="radio"], [type="submit"], [type="hidden"]),
+	select,
+	textarea {
+		width: 100%;
+		min-height: 3.25rem;
+		padding: 0.8rem 1rem;
+		font-size: max(16px, var(--step-0)); // verhindert iOS-Zoom
+		background: var(--bg);
+		border: var(--stroke) solid var(--line-strong);
+		border-radius: var(--radius);
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+		&:focus {
+			outline: none;
+			border-color: var(--fg);
+		} // Fokus Violett, Koralle nur für Fehler
+		&::placeholder {
+			color: var(--muted);
+			opacity: 0.8;
+		}
+	}
+	textarea {
+		min-height: 9rem;
+		resize: vertical;
+		line-height: 1.5;
+	}
+	select {
+		appearance: none;
+		background-image:
+			linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-position:
+			calc(100% - 1.3rem) 55%,
+			calc(100% - 0.95rem) 55%;
+		background-size: 0.35rem 0.35rem;
+		background-repeat: no-repeat;
+		padding-right: 2.5rem;
+	}
+	input[type="file"] {
+		padding: 0.65rem;
+		font-size: var(--step--1);
+	}
 
-  .field-help { font-size: var(--step--1); color: var(--muted); }
-  // Fehler: Koralle-Rand am Feld, Hinweis als Sprechblase darunter (Pfeil zeigt aufs Feld) — modules/forms.js
-  .has-error :is(input, select, textarea) { border-color: var(--accent-2); }
-  .has-error input[type='checkbox'] { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
-  .field-error, .error {
-    display: block;
-    position: relative;
-    justify-self: start;
-    width: fit-content;
-    max-width: 100%;
-    margin-top: 0.7rem;
-    padding: 0.45rem 0.8rem;
-    background: var(--accent-2);
-    color: #fff;
-    border-radius: 0.5rem;
-    font-size: var(--step--1);
-    font-weight: 600;
-    line-height: 1.35;
-    animation: field-error-in 0.25s var(--ease);
-    &::before {
-      content: '';
-      position: absolute;
-      left: 1rem;
-      bottom: 100%;
-      border: 0.4rem solid transparent;
-      border-bottom-color: var(--accent-2);
-    }
-    br:last-child { display: none; }
-  }
-  // Checkbox: Blase unter Haken und Text, Pfeil zeigt auf den Haken
-  .form-check-wrapping-label + .field-error::before, .form-check + .field-error::before { left: 0.35rem; }
+	// Checkbox
+	.form-check-wrapping-label {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.75rem;
+		align-items: start;
+		label {
+			font-weight: 400;
+			font-size: var(--step--1);
+			line-height: 1.45;
+			cursor: pointer;
+		}
+	}
+	.form-check,
+	.checkbox {
+		label {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 0.75rem;
+			align-items: start;
+			font-weight: 400;
+			font-size: var(--step--1);
+			line-height: 1.45;
+			cursor: pointer;
+		}
+	}
+	input[type="checkbox"] {
+		appearance: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin: 0;
+		border: var(--stroke) solid var(--line-strong);
+		border-radius: 50%;
+		background: var(--bg);
+		display: grid;
+		place-content: center;
+		cursor: pointer;
+		&::after {
+			content: "";
+			width: 0.75rem;
+			height: 0.75rem;
+			border-radius: 50%;
+			background: var(--fg);
+			transform: scale(0);
+			transition: transform 0.15s;
+		}
+		&:checked::after {
+			transform: scale(1);
+		}
+		&:focus-visible {
+			outline: var(--stroke) solid var(--fg);
+			outline-offset: 2px;
+		}
+	}
 
-  .actions, nav.form-navigation { margin-top: 0.5rem; }
-  .btn-group { display: flex; gap: 0.75rem; }
+	.field-help {
+		font-size: var(--step--1);
+		line-height: 1.55;
+		color: var(--muted);
+	} // 1.55 = Design-Wert für kleinen Text (KIOS-24)
+	// Fehler: Koralle-Rand am Feld, Hinweis als Sprechblase darunter (Pfeil zeigt aufs Feld) — modules/forms.js
+	.has-error :is(input, select, textarea) {
+		border-color: var(--accent-2);
+	}
+	.has-error input[type="checkbox"] {
+		border-color: var(--accent-2);
+		box-shadow: 0 0 0 1px var(--accent-2);
+	}
+	.field-error,
+	.error {
+		display: block;
+		position: relative;
+		justify-self: start;
+		width: fit-content;
+		max-width: 100%;
+		margin-top: 0.7rem;
+		padding: 0.45rem 0.8rem;
+		background: var(--accent-2);
+		color: #fff;
+		border-radius: 0.5rem;
+		font-size: var(--step--1);
+		font-weight: 600;
+		line-height: 1.35;
+		animation: field-error-in 0.25s var(--ease);
+		&::before {
+			content: "";
+			position: absolute;
+			left: 1rem;
+			bottom: 100%;
+			border: 0.4rem solid transparent;
+			border-bottom-color: var(--accent-2);
+		}
+		br:last-child {
+			display: none;
+		}
+	}
+	// Checkbox: Blase unter Haken und Text, Pfeil zeigt auf den Haken
+	.form-check-wrapping-label + .field-error::before,
+	.form-check + .field-error::before {
+		left: 0.35rem;
+	}
+
+	.actions,
+	nav.form-navigation {
+		margin-top: 0.5rem;
+	}
+	.btn-group {
+		display: flex;
+		gap: 0.75rem;
+	}
 }
-.form-navigation .btn-toolbar { display: flex; gap: 0.75rem; }
-@keyframes field-error-in { from { opacity: 0; translate: 0 -0.25rem; } }
-@media (prefers-reduced-motion: reduce) { form.form :is(.field-error, .error) { animation: none; } }
+.form-navigation .btn-toolbar {
+	display: flex;
+	gap: 0.75rem;
+}
+@keyframes field-error-in {
+	from {
+		opacity: 0;
+		translate: 0 -0.25rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	form.form :is(.field-error, .error) {
+		animation: none;
+	}
+}
 
 // Bestätigung nach dem Absenden
-.form + .lead, section > .lead:only-of-type { max-width: 44rem; }
+.form + .lead,
+section > .lead:only-of-type {
+	max-width: 44rem;
+}
